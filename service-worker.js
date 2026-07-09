@@ -3,13 +3,13 @@ const CACHE_NAME = 'amandigitalcare-cache-v22'; // Incremented cache version to 
 // Essential app shell files to be pre-cached.
 // Other assets will be cached at runtime.
 const URLS_TO_CACHE = [
-  // With the new root scope, we can and should cache the main entry point.
-  '/index.html', 
-  '/Aman-Ai--main/manifest.json',
-  '/Aman-Ai--main/assets/favicon.svg',
-  '/Aman-Ai--main/locales/en.json',
-  '/Aman-Ai--main/assets/icons/icon-192x192.png',
-  '/Aman-Ai--main/assets/icons/icon-512x512.png'
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/assets/favicon.svg',
+  '/assets/favicon.png',
+  '/assets/icon.png',
+  '/assets/logo.svg'
 ];
 
 // Install event: Pre-cache the app shell.
@@ -145,8 +145,8 @@ self.addEventListener('push', event => {
 
   const options = {
     body: data.body,
-    icon: '/Aman-Ai--main/assets/icons/icon-192x192.png',
-    badge: '/Aman-Ai--main/assets/icons/icon-96x96.png'
+    icon: '/assets/icon.png',
+    badge: '/assets/favicon.png'
   };
 
   event.waitUntil(

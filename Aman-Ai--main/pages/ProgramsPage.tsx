@@ -46,21 +46,12 @@ const Modal: React.FC<{
 
 const DonationContent: React.FC<{ onDonated: (method: 'UPI' | 'Crypto') => void, onSkip: () => void }> = ({ onDonated, onSkip }) => {
   const { t } = useLocalization();
-  const [activeTab, setActiveTab] = useState<'upi' | 'crypto'>('upi');
   const [isUpiCopied, setIsUpiCopied] = useState(false);
-  const [isSolCopied, setIsSolCopied] = useState(false);
 
   const handleUpiCopy = () => {
     navigator.clipboard.writeText(UPI_ID).then(() => {
       setIsUpiCopied(true);
       setTimeout(() => setIsUpiCopied(false), 2000);
-    });
-  };
-  
-  const handleSolCopy = () => {
-    navigator.clipboard.writeText(SOLANA_ADDRESS).then(() => {
-      setIsSolCopied(true);
-      setTimeout(() => setIsSolCopied(false), 2000);
     });
   };
 
@@ -69,56 +60,17 @@ const DonationContent: React.FC<{ onDonated: (method: 'UPI' | 'Crypto') => void,
       <h2 className="text-2xl font-bold text-primary-500 dark:text-primary-400 mb-2">{t('programs.modal.donate.title')}</h2>
       <p className="text-base-600 dark:text-base-300 mb-6">{t('programs.modal.donate.text')}</p>
 
-      <div className="flex justify-center mb-6 border-b border-base-200 dark:border-base-800">
-        <button
-          onClick={() => setActiveTab('upi')}
-          className={`px-6 py-2 text-sm font-semibold transition-colors ${activeTab === 'upi' ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400' : 'text-base-500 hover:text-base-700 dark:hover:text-base-300'}`}
-        >
-          {t('programs.modal.donate.upi_tab')}
-        </button>
-        <button
-          onClick={() => setActiveTab('crypto')}
-          className={`px-6 py-2 text-sm font-semibold transition-colors ${activeTab === 'crypto' ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400' : 'text-base-500 hover:text-base-700 dark:hover:text-base-300'}`}
-        >
-          {t('programs.modal.donate.crypto_tab')}
-        </button>
+      <div className="animate-fade-in">
+        <div className="bg-base-100 dark:bg-base-800 p-4 rounded-lg mb-4">
+          <label className="text-sm font-semibold text-base-600 dark:text-base-400">{t('programs.modal.donate.upi_label')}</label>
+          <div className="flex items-center justify-center gap-2 mt-1">
+              <p className="font-mono text-lg text-primary-600 dark:text-primary-400">{UPI_ID}</p>
+              <button onClick={handleUpiCopy} className={`px-3 py-1 text-xs font-semibold rounded-full ${isUpiCopied ? 'bg-accent-500 text-white' : 'bg-base-200 dark:bg-base-700 text-base-700 dark:text-base-200'}`}>
+                  {isUpiCopied ? t('programs.modal.donate.copied_button') : t('programs.modal.donate.copy_button')}
+              </button>
+          </div>
+        </div>
       </div>
-
-      {activeTab === 'upi' && (
-        <div className="animate-fade-in">
-          <div className="bg-base-100 dark:bg-base-800 p-4 rounded-lg mb-4">
-            <label className="text-sm font-semibold text-base-600 dark:text-base-400">{t('programs.modal.donate.upi_label')}</label>
-            <div className="flex items-center justify-center gap-2 mt-1">
-                <p className="font-mono text-lg text-primary-600 dark:text-primary-400">{UPI_ID}</p>
-                <button onClick={handleUpiCopy} className={`px-3 py-1 text-xs font-semibold rounded-full ${isUpiCopied ? 'bg-accent-500 text-white' : 'bg-base-200 dark:bg-base-700 text-base-700 dark:text-base-200'}`}>
-                    {isUpiCopied ? t('programs.modal.donate.copied_button') : t('programs.modal.donate.copy_button')}
-                </button>
-            </div>
-          </div>
-          <p className="text-sm text-base-500 dark:text-base-400 mb-2">{t('programs.modal.donate.scan_qr')}</p>
-          <div className="flex justify-center items-center bg-white p-2 rounded-lg w-[196px] h-[196px] mx-auto">
-            <img src={QR_CODE_URL} alt="UPI QR Code" width="180" height="180" />
-          </div>
-        </div>
-      )}
-
-      {activeTab === 'crypto' && (
-         <div className="animate-fade-in">
-          <div className="bg-base-100 dark:bg-base-800 p-4 rounded-lg mb-4">
-            <label className="text-sm font-semibold text-base-600 dark:text-base-400">{t('programs.modal.donate.sol_address_label')}</label>
-            <div className="flex items-center justify-center gap-2 mt-1 flex-wrap break-all">
-                <p className="font-mono text-md text-primary-600 dark:text-primary-400">{SOLANA_ADDRESS}</p>
-                <button onClick={handleSolCopy} className={`px-3 py-1 text-xs font-semibold rounded-full ${isSolCopied ? 'bg-accent-500 text-white' : 'bg-base-200 dark:bg-base-700 text-base-700 dark:text-base-200'}`}>
-                    {isSolCopied ? t('programs.modal.donate.copied_button') : t('programs.modal.donate.copy_button')}
-                </button>
-            </div>
-          </div>
-          <p className="text-sm text-base-500 dark:text-base-400 mb-2">{t('programs.modal.donate.sol_scan_qr')}</p>
-          <div className="flex justify-center items-center bg-white p-2 rounded-lg w-[196px] h-[196px] mx-auto">
-            <img src={SOLANA_QR_CODE_BASE64} alt="Solana QR Code" width="180" height="180" />
-          </div>
-        </div>
-      )}
 
       <div className="mt-6 p-3 bg-base-100 dark:bg-base-800 rounded-lg text-sm text-base-600 dark:text-base-300 border border-base-200 dark:border-base-700">
         <p>
@@ -134,7 +86,7 @@ const DonationContent: React.FC<{ onDonated: (method: 'UPI' | 'Crypto') => void,
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
-        <button onClick={() => onDonated(activeTab === 'upi' ? 'UPI' : 'Crypto')} className="w-full px-4 py-3 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors">
+        <button onClick={() => onDonated('UPI')} className="w-full px-4 py-3 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors">
           {t('programs.modal.donate.confirm_button')}
         </button>
         <button onClick={onSkip} className="w-full text-sm font-semibold text-base-600 dark:text-base-400 hover:underline">

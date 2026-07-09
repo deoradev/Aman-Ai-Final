@@ -2,6 +2,30 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './Aman-Ai--main/App';
 
+// One-time rescue to clear old broken service worker caches and unregister stale SWs
+const RESCUE_KEY = 'amandigitalcare-sw-rescue-v23';
+try {
+  if (localStorage.getItem(RESCUE_KEY) !== 'true') {
+    localStorage.setItem(RESCUE_KEY, 'true');
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(registrations => {
+        for (const registration of registrations) {
+          registration.unregister();
+        }
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(keys => {
+        Promise.all(keys.map(key => caches.delete(key))).then(() => {
+          window.location.reload();
+        });
+      });
+    }
+  }
+} catch (e) {
+  console.warn('Rescue script warning:', e);
+}
+
 // Global error handling for issues outside of React's scope
 window.addEventListener('error', (event) => {
   console.error('Global error:', {

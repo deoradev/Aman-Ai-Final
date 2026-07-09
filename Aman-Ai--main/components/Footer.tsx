@@ -53,6 +53,9 @@ const Footer: React.FC = () => {
                         <p className="text-[11px] font-medium text-base-500 dark:text-base-400 leading-relaxed max-w-2xl mx-auto opacity-90">
                             {t('footer.copyright', { year: new Date().getFullYear() })}
                         </p>
+                        <p className="text-[11px] font-bold text-base-500 dark:text-base-400 leading-relaxed max-w-2xl mx-auto mt-2 tracking-widest uppercase opacity-90">
+                            A Distinguished Initiative of the Legacy House of Deora & Co.
+                        </p>
                     </div>
                 </div>
             </div>

@@ -20,7 +20,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
   schema, 
   noIndex,
   type = 'website',
-  image = 'https://amandigitalcare.com/assets/icons/og-image.png'
+  image = 'https://amandigitalcare.com/assets/icon.png'
 }) => {
   useEffect(() => {
     // Set Page Title
@@ -38,14 +38,30 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
     };
 
     setMetaTag('name', 'description', description);
-    if (keywords) setMetaTag('name', 'keywords', keywords);
+    
+    // Keywords list fallback
+    const defaultKeywords = "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics, AI therapist, Aman Digital Care, Aman AI, amandigitalcare.com";
+    setMetaTag('name', 'keywords', keywords || defaultKeywords);
+    
+    // Robot Indexing Directives
+    if (noIndex) {
+        setMetaTag('name', 'robots', 'noindex, nofollow');
+    } else {
+        setMetaTag('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+    }
     
     // Open Graph (Social Visibility)
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:image', image);
-    setMetaTag('property', 'og:url', canonicalUrl || window.location.href);
+    
+    // Fallback to amandigitalcare.com with the current location path
+    const currentHash = window.location.hash || '';
+    const cleanPath = currentHash.replace(/^#/, '');
+    const finalCanonical = canonicalUrl || `https://amandigitalcare.com${cleanPath}`;
+    
+    setMetaTag('property', 'og:url', finalCanonical);
     setMetaTag('property', 'og:site_name', 'Aman Digital Care');
     
     // Twitter Card
@@ -56,15 +72,13 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
     setMetaTag('name', 'twitter:image', image);
 
     // Canonical link management
-    if (canonicalUrl) {
-        let linkCanonical = document.querySelector('link[rel="canonical"]');
-        if(!linkCanonical) {
-            linkCanonical = document.createElement('link');
-            linkCanonical.setAttribute('rel', 'canonical');
-            document.head.appendChild(linkCanonical);
-        }
-        linkCanonical.setAttribute('href', canonicalUrl);
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if(!linkCanonical) {
+        linkCanonical = document.createElement('link');
+        linkCanonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(linkCanonical);
     }
+    linkCanonical.setAttribute('href', finalCanonical);
 
     // High-Authority JSON-LD Injection (Knowledge Graph building)
     const scriptId = 'json-ld-schema';

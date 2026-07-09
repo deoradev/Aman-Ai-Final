@@ -549,19 +549,19 @@
     "a_generous_donation": "a kind contribution"
   },
   "seo": {
-    "home": { "title": "Aman Digital Care | AI Recovery", "description": "Free, confidential AI companion for addiction recovery." },
-    "analytics": { "title": "My Insights | Aman AI", "description": "Track your healing progress." },
-    "community": { "title": "Community Wall | Aman AI", "description": "Anonymous shared experiences." },
-    "programs": { "title": "Recovery Programs | Aman AI", "description": "Clinical 90-day paths." },
-    "profile": { "title": "My Profile | Aman AI", "description": "Manage your private data." },
-    "contact": { "title": "Contact Us | Aman AI", "description": "Get in touch with the team." },
-    "live_talk": { "title": "Live Talk | Aman AI", "description": "Voice chat with AI." },
-    "toolkit": { "title": "AI Toolkit | Aman AI", "description": "CBT and Mindfulness tools." },
-    "sober_circle": { "title": "Sober Circle | Aman AI", "description": "Find sober-friendly spaces." },
-    "conversation_practice": { "title": "Practice | Aman AI", "description": "Difficult conversation practice." },
-    "group_session": { "title": "Support Groups | Aman AI", "description": "Simulated group sessions." },
-    "prevention_plan": { "title": "Relapse Plan | Aman AI", "description": "My recovery safety net." },
-    "keywords": { "default": "addiction help, sobriety companion, mental health AI" }
+    "home": { "title": "Aman Digital Care | AI Companion for Addiction & Sobriety", "description": "Begin your journey to lasting recovery with Aman Digital Care. Get 24/7 free, confidential AI-driven support, clinical CBT exercises, and personalized guidance for addiction and mental health." },
+    "analytics": { "title": "My Healing Insights & Progress | Aman Digital Care", "description": "Monitor your sobriety progress, daily mood trends, and clinical sync logs in your private recovery dashboard." },
+    "community": { "title": "Global Support Community & Anonymous Wall | Aman Digital Care", "description": "Connect, share, and find hope on our anonymous support wall. We are stronger together in sobriety and mental health recovery." },
+    "programs": { "title": "Addiction Recovery & Wellness Programs | Aman Digital Care", "description": "Explore scientific, clinical 90-day relapse prevention paths and cognitive behavioral therapy (CBT) programs." },
+    "profile": { "title": "My Secure Profile & Settings | Aman Digital Care", "description": "Manage your secure recovery configurations, local language preferences, and private localized data." },
+    "contact": { "title": "Contact & Support | Aman Digital Care", "description": "Connect with the Aman AI Foundation. Reach out to our visionary team with feedback, partnership opportunities, or questions." },
+    "live_talk": { "title": "Live Voice Chat & AI Counseling | Aman Digital Care", "description": "Speak directly with an empathetic, 24/7 available voice companion optimized for calming anxiety and addiction support." },
+    "toolkit": { "title": "CBT & Mindfulness Toolkit | Aman Digital Care", "description": "Access powerful mental health tools including mindfulness timers, craving management helpers, and CBT worksheets." },
+    "sober_circle": { "title": "Sober Circle Locator & Safe Spaces | Aman Digital Care", "description": "Find and locate safe, sober-friendly spaces, support meetings, and recovery community centers near you." },
+    "conversation_practice": { "title": "Tough Conversation Practice Simulator | Aman Digital Care", "description": "Practice setting healthy boundaries, managing peer pressure, and telling loved ones about your sobriety journey." },
+    "group_session": { "title": "Virtual Support Groups & Peer Chats | Aman Digital Care", "description": "Experience confidential, simulated peer-led group discussions to learn from shared journeys in a risk-free environment." },
+    "prevention_plan": { "title": "Relapse Prevention Plan & Safety Net | Aman Digital Care", "description": "Build a comprehensive relapse prevention guide with triggers, coping mechanisms, and emergency support networks." },
+    "keywords": { "default": "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics" }
   },
   "about_page": {
     "title": "Our Legacy",
