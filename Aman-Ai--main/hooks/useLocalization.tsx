@@ -2,6 +2,7 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode, useCallback } from 'react';
 import { translateAll } from '../services/translationService';
 import { safeLocalStorage } from '../utils';
+import enTranslations from '../locales/en.json';
 
 // Define the structure for our translations
 type Translations = { [key: string]: any };
@@ -26,31 +27,16 @@ export const LocalizationProvider: React.FC<{ children: ReactNode }> = ({ childr
     return safeLocalStorage.getItem('amandigitalcare-language') || 'en';
   });
   
-  const [sourceTranslations, setSourceTranslations] = useState<Translations | null>(null);
-  const [activeTranslations, setActiveTranslations] = useState<Translations | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [sourceTranslations, setSourceTranslations] = useState<Translations>(enTranslations);
+  const [activeTranslations, setActiveTranslations] = useState<Translations>(enTranslations);
+  const [isLoaded, setIsLoaded] = useState(true);
   const [isTranslating, setIsTranslating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // 1. Load the source English file on initial mount
   useEffect(() => {
-    // Fix: Removed the leading slash to make the path relative to the app base
-    // This resolves the issue where locales are not found in specific environments
-    fetch('Aman-Ai--main/locales/en.json')
-      .then(res => {
-          if (!res.ok) throw new Error(`HTTP Error: ${res.status} - Could not find en.json`);
-          return res.json();
-      })
-      .then(data => {
-        setSourceTranslations(data);
-        setActiveTranslations(data);
-        setIsLoaded(true);
-      })
-      .catch(err => {
-        console.error("CRITICAL: Failed to load en.json", err);
-        setError("Application core files could not be loaded.");
-        setIsLoaded(true); // Proceed to let app show key fallbacks instead of a blank screen
-      });
+    // Already loaded synchronously via import
+    setIsLoaded(true);
   }, []);
 
   // 2. This effect triggers when the language is changed
