@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amandigitalcare-cache-v21'; // Incremented cache version
+const CACHE_NAME = 'amandigitalcare-cache-v22'; // Incremented cache version to force update
 
 // Essential app shell files to be pre-cached.
 // Other assets will be cached at runtime.
