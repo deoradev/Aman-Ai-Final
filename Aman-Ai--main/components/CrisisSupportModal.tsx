@@ -19,6 +19,13 @@ const CrisisSupportModal: React.FC<CrisisSupportModalProps> = ({ onClose }) => {
     
     const helpResources = [
         {
+            title: t('crisis.father_counsellor_title'),
+            description: t('crisis.father_counsellor_description'),
+            link: 'tel:+919765383126',
+            icon: '👨‍⚕️',
+            highlight: true
+        },
+        {
             title: t('crisis.find_helpline_title'),
             description: t('crisis.find_helpline_description'),
             link: 'https://findahelpline.com/',

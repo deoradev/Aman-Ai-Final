@@ -2,7 +2,12 @@ import { GoogleGenAI, Type, GenerateContentResponse, Modality } from "@google/ge
 import { MoodEntry, Resource, AIInsight, JournalEntry, ChatMessage, ToolkitType, DoctorReport } from '../types';
 import { getUserContext } from "../utils";
 
-export const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+export const ai = new GoogleGenAI({ 
+    apiKey: 'dummy-key-not-used-since-we-proxy',
+    httpOptions: { 
+        baseUrl: typeof window !== 'undefined' ? `${window.location.origin}/api/proxy` : '/api/proxy' 
+    } 
+});
 
 interface AnalyticsData {
     programName: string;

@@ -151,6 +151,24 @@
     </style>
     <script>
       (function() {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for (let registration of registrations) {
+              registration.unregister();
+            }
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(keyList) {
+            return Promise.all(keyList.map(function(key) {
+              return caches.delete(key);
+            }));
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function() {
         try {
           const theme = localStorage.getItem('amandigitalcare-theme');
           if (theme === 'dark') {
@@ -160,6 +178,26 @@
           }
         } catch (e) {}
       })();
+    </script>
+    <script>
+      window.addEventListener('error', function(event) {
+        console.error('Early loading error:', event);
+        var root = document.getElementById('root');
+        if (root) {
+          var msg = event.message || 'Script compilation/load error';
+          var file = event.filename || 'Unknown file';
+          var line = event.lineno || 'N/A';
+          root.innerHTML = '<div style="padding: 24px; color: #991b1b; font-family: sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 9999;"><h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Critical Application Loading Error</h3><p style="margin: 8px 0; font-size: 14px;"><strong>Message:</strong> ' + msg + '</p><p style="margin: 8px 0; font-size: 14px;"><strong>Source:</strong> ' + file + ' (Line: ' + line + ')</p><div style="margin-top:10px; font-size:12px; color: #555;">Try clearing your browser cache or opening the app in a new tab if this persists.</div><button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px;">Reload Page</button></div>';
+        }
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('Early promise rejection:', event);
+        var root = document.getElementById('root');
+        if (root) {
+          var msg = (event.reason && (event.reason.message || event.reason)) || 'Unknown rejection reason';
+          root.innerHTML = '<div style="padding: 24px; color: #991b1b; font-family: sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 9999;"><h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Unhandled Rejection During Boot</h3><p style="margin: 8px 0; font-size: 14px;"><strong>Reason:</strong> ' + msg + '</p><button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px;">Reload Page</button></div>';
+        }
+      });
     </script>
     <script>
       tailwind.config = {

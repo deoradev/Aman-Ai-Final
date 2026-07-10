@@ -66,6 +66,24 @@ const ContactPage: React.FC = () => {
                         <p className="mt-2 text-base-700 dark:text-base-200">{t('contact.info.phone')}</p>
                     </div>
 
+                    {/* India Special Dedicated Counsellor Contact */}
+                    <div className="bg-amber-50/60 dark:bg-amber-950/20 backdrop-blur-md p-8 rounded-xl shadow-soft mb-8 text-center border-2 border-amber-500/30">
+                        <span className="text-3xl mb-2 block">👨‍⚕️</span>
+                        <h2 className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">India Dedicated Counselor</h2>
+                        <p className="mt-2 text-base font-semibold text-base-800 dark:text-base-100">
+                            Amit Ji (Senior Counsellor & Support)
+                        </p>
+                        <p className="mt-1 text-sm text-base-600 dark:text-base-300">
+                            Providing direct personal support & recovery guidance.
+                        </p>
+                        <a 
+                            href="tel:+919765383126" 
+                            className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-full shadow-lg hover:scale-105 transition-all text-sm cursor-pointer"
+                        >
+                            📞 Call +91-9765383126
+                        </a>
+                    </div>
+
                     <div className="bg-base-50/60 dark:bg-base-900/60 backdrop-blur-md p-8 rounded-xl shadow-soft border border-base-200 dark:border-base-800">
                         {isSubmitted ? (
                             <div className="text-center">

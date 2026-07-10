@@ -8,6 +8,7 @@ import { useConnectivity } from '../hooks/useConnectivity';
 import { ALL_LANGUAGES } from '../constants';
 import { getUserName, calculateJournalStreak } from '../utils';
 import { JournalEntry } from '../types';
+import LanguageModal from './LanguageModal';
 
 interface NavItem {
     to?: string;
@@ -71,12 +72,54 @@ const Dropdown: React.FC<{ item: NavItem }> = ({ item }) => {
 }
 
 const Header: React.FC = () => {
-  const { t, isTranslating, language } = useLocalization();
+  const { t, isTranslating, language, setLanguage } = useLocalization();
   const { currentUser, getScopedKey } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { isOnline } = useConnectivity();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [streak, setStreak] = useState(0);
+
+  // Language Dropdown and Modal Custom States
+  const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [showFullLanguageModal, setShowFullLanguageModal] = useState(false);
+  const langDropdownNode = useRef<HTMLDivElement>(null);
+
+  const handleLangOutsideClick = (e: MouseEvent) => {
+    if (langDropdownNode.current?.contains(e.target as Node)) {
+      return;
+    }
+    setIsLangDropdownOpen(false);
+  };
+
+  useEffect(() => {
+    if (isLangDropdownOpen) {
+      document.addEventListener("mousedown", handleLangOutsideClick);
+    } else {
+      document.removeEventListener("mousedown", handleLangOutsideClick);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleLangOutsideClick);
+    };
+  }, [isLangDropdownOpen]);
+
+  // Featured Languages for India & global audience
+  const FEATURED_LANGUAGES = useMemo(() => [
+    { code: 'en', name: 'English' },
+    { code: 'hi', name: 'हिन्दी' },
+    { code: 'ur', name: 'اردو' },
+    { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+    { code: 'mr', name: 'मराठी' },
+    { code: 'bn', name: 'বাংলা' },
+    { code: 'gu', name: 'ગુજરાતી' },
+    { code: 'ta', name: 'தமிழ்' },
+    { code: 'te', name: 'తెలుగు' },
+    { code: 'kn', name: 'ಕನ್ನಡ' },
+    { code: 'ml', name: 'മലയാളം' }
+  ], []);
+
+  const currentLangObject = useMemo(() => {
+    return ALL_LANGUAGES.find(l => l.code === language) || { code: language, name: language };
+  }, [language]);
 
   useEffect(() => {
     if (currentUser) {
@@ -167,6 +210,80 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="hidden lg:flex items-center gap-6">
+            {/* Elegant Language Selector Dropdown */}
+            <div className="relative" ref={langDropdownNode}>
+              <button
+                onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
+                className="flex items-center gap-2 pl-3.5 pr-4 py-2 rounded-full border border-base-200 dark:border-base-800 bg-base-100/50 dark:bg-base-800/50 text-base-800 dark:text-base-100 shadow-soft hover:border-primary-500/50 hover:bg-base-100 dark:hover:bg-base-800 transition-all duration-300 group cursor-pointer"
+                aria-label="Select Language"
+              >
+                <span className="text-base group-hover:rotate-12 transition-transform duration-300">🌐</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-base-700 dark:text-base-300">
+                  {currentLangObject.name}
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`h-3 w-3 text-base-400 dark:text-base-500 transition-transform duration-300 ${isLangDropdownOpen ? 'rotate-180' : ''}`}
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                </svg>
+              </button>
+
+              {isLangDropdownOpen && (
+                <div className="absolute right-0 mt-3 w-80 bg-white/95 dark:bg-base-900/95 backdrop-blur-3xl rounded-[2rem] shadow-2xl p-5 border border-base-100 dark:border-base-800 z-50 animate-enter">
+                  <div className="flex items-center justify-between mb-4 pb-2 border-b border-base-100 dark:border-base-800/50">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500">Choose Language</p>
+                    <span className="text-[9px] px-2 py-0.5 bg-primary-500/10 text-primary-500 rounded-full font-black uppercase tracking-widest">
+                      {currentLangObject.code}
+                    </span>
+                  </div>
+
+                  {/* Highlighting Indian & Featured Languages */}
+                  <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
+                    {FEATURED_LANGUAGES.map((lang) => {
+                      const isSelected = language === lang.code;
+                      return (
+                        <button
+                          key={lang.code}
+                          onClick={() => {
+                            setLanguage(lang.code);
+                            setIsLangDropdownOpen(false);
+                          }}
+                          className={`w-full text-left py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                            isSelected
+                              ? 'bg-primary-500 text-white shadow-md shadow-primary-500/20'
+                              : 'text-base-700 dark:text-base-300 hover:bg-base-100 dark:hover:bg-base-800'
+                          }`}
+                        >
+                          <span>{lang.name}</span>
+                          {isSelected && (
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Trigger Full Language Modal for other languages */}
+                  <div className="mt-4 pt-3 border-t border-base-100 dark:border-base-800/50">
+                    <button
+                      onClick={() => {
+                        setIsLangDropdownOpen(false);
+                        setShowFullLanguageModal(true);
+                      }}
+                      className="w-full text-center py-2.5 px-4 bg-base-100 dark:bg-base-800 text-primary-500 hover:text-primary-600 hover:bg-primary-500/5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 border border-base-200/50 dark:border-base-700/50 cursor-pointer"
+                    >
+                      <span>🔍 Search 100+ Languages</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <NavLink
                 to="/profile"
                 className={({ isActive }) => `flex items-center gap-3 pl-3 pr-6 py-2 rounded-full border border-base-200 dark:border-base-800 transition-all hover:border-primary-500 ${isActive ? 'bg-primary-500 text-white border-primary-500 shadow-xl shadow-primary-500/30' : 'bg-base-100/50 dark:bg-base-800/50 text-base-800 dark:text-base-100 shadow-soft'}`}
@@ -177,7 +294,7 @@ const Header: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{currentUser ? getUserName(currentUser) : t('nav.login')}</span>
             </NavLink>
             
-            <button onClick={toggleTheme} className="p-2.5 rounded-2xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 hover:text-primary-500 transition-all border border-base-200 dark:border-base-700 active:scale-90 shadow-sm">
+            <button onClick={toggleTheme} className="p-2.5 rounded-2xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 hover:text-primary-500 transition-all border border-base-200 dark:border-base-700 active:scale-90 shadow-sm cursor-pointer">
               {theme === 'light' ? (
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
               ) : (
@@ -186,11 +303,21 @@ const Header: React.FC = () => {
             </button>
           </div>
 
-          <div className="lg:hidden flex items-center gap-4">
-             <button onClick={toggleTheme} className="p-2 rounded-xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400">
+          <div className="lg:hidden flex items-center gap-3">
+             {/* Mobile quick-access language selector icon */}
+             <button 
+                onClick={() => setShowFullLanguageModal(true)} 
+                className="p-2 rounded-xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 flex items-center justify-center gap-1.5 cursor-pointer border border-base-200/50 dark:border-base-700/50"
+                aria-label="Select Language"
+             >
+                <span className="text-base">🌐</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">{currentLangObject.code}</span>
+             </button>
+
+             <button onClick={toggleTheme} className="p-2 rounded-xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 cursor-pointer">
                 {theme === 'light' ? <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" /></svg> : <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 14.464A1 1 0 106.465 13.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm-1.414-2.12a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z" clipRule="evenodd" /></svg>}
              </button>
-             <button onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white">
+             <button onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white cursor-pointer">
                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
              </button>
           </div>
@@ -214,7 +341,7 @@ const Header: React.FC = () => {
               <Logo />
               <button 
                 onClick={() => setMobileMenuOpen(false)} 
-                className="p-3 rounded-full bg-base-100 dark:bg-base-800 text-base-800 dark:text-white active:scale-90 transition-transform"
+                className="p-3 rounded-full bg-base-100 dark:bg-base-800 text-base-800 dark:text-white active:scale-90 transition-transform cursor-pointer"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
@@ -246,6 +373,49 @@ const Header: React.FC = () => {
                     ]
                 )}
             </nav>
+
+            {/* Mobile Sidebar Language Selection Showcase */}
+            <div className="mt-8 pt-8 border-t border-base-100 dark:border-base-800 text-left">
+              <div className="flex items-center gap-2 mb-4 px-2">
+                <span className="text-lg">🌐</span>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-500">Showcase Languages / भाषा चुनें</p>
+              </div>
+              <div className="grid grid-cols-2 gap-2 px-1">
+                {FEATURED_LANGUAGES.map((lang) => {
+                  const isSelected = language === lang.code;
+                  return (
+                    <button
+                      key={lang.code}
+                      onClick={() => {
+                        setLanguage(lang.code);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`py-3 px-4 rounded-2xl text-xs font-semibold transition-all duration-200 flex items-center justify-between border cursor-pointer ${
+                        isSelected
+                          ? 'bg-primary-500 text-white border-primary-500 shadow-md shadow-primary-500/20'
+                          : 'text-base-800 dark:text-base-200 bg-base-50 dark:bg-base-900 border-base-200/50 dark:border-base-800/50 hover:bg-base-100 dark:hover:bg-base-800'
+                      }`}
+                    >
+                      <span>{lang.name}</span>
+                      {isSelected && (
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setShowFullLanguageModal(true);
+                  }}
+                  className="col-span-2 py-3 px-4 text-center bg-base-100 dark:bg-base-800 text-primary-500 hover:text-primary-600 hover:bg-primary-500/5 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 border border-dashed border-primary-500/30 cursor-pointer"
+                >
+                  <span>🔍 Search 100+ Languages</span>
+                </button>
+              </div>
+            </div>
             
             <div className="mt-10 pt-8 border-t border-base-100 dark:border-base-800">
                 <NavLink 
@@ -263,6 +433,15 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
+    )}
+
+    {showFullLanguageModal && (
+      <LanguageModal 
+        onSelectLanguage={(lang) => {
+          setLanguage(lang);
+          setShowFullLanguageModal(false);
+        }} 
+      />
     )}
 
     <style>{`
