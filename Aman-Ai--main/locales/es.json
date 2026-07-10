@@ -1,0 +1,648 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "programs": "Programas",
+    "features": "Funciones",
+    "analytics": "Análisis",
+    "resources": "Recursos",
+    "community_wall": "Muro de la Comunidad",
+    "group_session": "Sesiones de Grupo",
+    "live_talk": "Charla en Vivo",
+    "toolkit": "Herramientas de IA",
+    "conversation_practice": "Práctica de Conversación",
+    "prevention_plan": "Plan de Recaída",
+    "sober_circle": "Círculo de Sobriedad",
+    "about_us_group": "Sobre Nosotros",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "our_approach": "Nuestro Enfoque",
+    "login": "Iniciar sesión / Perfil",
+    "policies_legal": "Políticas y Legal"
+  },
+  "header": {
+    "welcome_user": "Bienvenido, {name}",
+    "welcome_anonymous": "Bienvenido",
+    "translating_to": "Traduciendo al {language}..."
+  },
+  "footer": {
+    "subtitle": "Tu compañero confidencial para la recuperación de adicciones y el bienestar mental.",
+    "copyright": "© {year} Aman Digital Care. Una iniciativa sin fines de lucro de la Fundación AMAN AI. Todos los derechos reservados.",
+    "policies": "Políticas y Legal"
+  },
+  "community": {
+    "title": "Muro de la Comunidad",
+    "subtitle": "Comparte tu camino de forma anónima. No estás solo.",
+    "placeholder": "Comparte un pensamiento, un logro o simplemente saluda...",
+    "hi_button": "Saludar",
+    "record_voice_note": "Nota de Voz",
+    "share_photo_button": "Compartir Foto",
+    "share_button": "Compartir Publicación",
+    "recording": "Grabando...",
+    "stop_recording": "Detener",
+    "mic_error": "Acceso al micrófono denegado.",
+    "filter_all": "Todos",
+    "filter_text": "Texto",
+    "filter_voice": "Voz",
+    "filter_photos": "Fotos",
+    "filter_hi": "Saludos",
+    "sort_newest": "Más recientes primero",
+    "sort_oldest": "Más antiguos primero",
+    "anonymous_user": "Amigo Anónimo",
+    "said_hi": "envió un saludo",
+    "empty": "Aún no hay publicaciones. ¡Sé el primero en compartir!",
+    "report_post": "Reportar Publicación",
+    "report_confirm_title": "Reportar Contenido",
+    "report_confirm_text": "¿Estás seguro de que deseas reportar esta publicación? Se ocultará de tu muro.",
+    "report_confirm_button": "Reportar",
+    "report_cancel_button": "Cancelar",
+    "report_success": "Publicación reportada.",
+    "voice_note": {
+      "play_aria": "Reproducir nota de voz",
+      "pause_aria": "Pausar nota de voz"
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Bienvenido a Aman",
+      "text": "Tu compañero confidencial para el camino que tienes por delante. Estamos aquí para apoyarte en cada paso."
+    },
+    "programs": {
+      "title": "Programas Estructurados",
+      "text": "Inscríbete en rutas estructuradas de 90 días basadas en evidencia clínica para ayudarte a alcanzar tus metas."
+    },
+    "ai": {
+      "title": "Soporte de IA 24/7",
+      "text": "Apoyo compasivo y sin juicios siempre que lo necesites, almacenado de forma segura en tu dispositivo."
+    },
+    "tracking": {
+      "title": "Sigue tu Crecimiento",
+      "text": "Visualiza tu progreso, registra tus estados de ánimo y celebra cada hito en tu recuperación."
+    },
+    "cta": {
+      "title": "¿Listo para empezar?",
+      "text": "Únete a más de 200,000 vidas impactadas por nuestro legado de cuidado. Tu privacidad es nuestra prioridad."
+    },
+    "button": {
+      "explore": "Explorar Programas",
+      "signup": "Crear Perfil",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "finish": "Finalizar",
+      "skip": "Omitir Introducción"
+    }
+  },
+  "offline": {
+    "indicator": "Sin conexión",
+    "chat_message": "Actualmente estás sin conexión. El chat no está disponible.",
+    "feature_unavailable": "Esta función no está disponible sin conexión. Por favor, conéctate a internet."
+  },
+  "language_modal": {
+    "title": "Bienvenido a Aman Digital Care",
+    "subtitle": "Por favor, selecciona tu idioma para continuar.",
+    "search_placeholder": "Buscar un idioma..."
+  },
+  "loading_screen": {
+    "message": "Preparando tu camino a la recuperación..."
+  },
+  "crisis": {
+    "close": "Cerrar",
+    "title": "Apoyo Inmediato",
+    "subtitle": "Si te encuentras en una situación de angustia inmediata, utiliza los recursos a continuación. No estás solo.",
+    "professional_help_title": "Líneas de Ayuda Profesional",
+    "father_counsellor_title": "Amit Ji (Consejero Senior y Apoyo)",
+    "father_counsellor_description": "Apoyo personalizado directo y guía para la recuperación. Toca para llamar al +91-9765383126 (Especial India).",
+    "find_helpline_title": "Busca una Línea de Crisis Local",
+    "find_helpline_description": "Conéctate con una línea de ayuda gratuita y confidencial en tu país para recibir apoyo inmediato.",
+    "lifeline_title": "988 Línea de Vida para Suicidio y Crisis",
+    "lifeline_description": "Apoyo gratuito y confidencial para personas en crisis. Disponible 24/7 en EE. UU. y Canadá.",
+    "textline_title": "Línea de Texto para Crisis",
+    "textline_description": "Conéctate con un consejero de crisis voluntario de forma gratuita, 24/7. Envía HOME al 741741 desde cualquier lugar de los EE. UU.",
+    "chat_ai": "Iniciar un Chat de Crisis con AMAN AI",
+    "chat_description": "Nuestra IA está entrenada para brindar apoyo inmediato y calmante. Se activará una alerta de alta prioridad."
+  },
+  "home": {
+    "hero": {
+      "title": "Tu Espacio Seguro para Sanar y Crecer",
+      "subtitle": "Aman Digital Care es un compañero de IA gratuito y confidencial diseñado para apoyarte en tu camino a través de la adicción y los desafíos de salud mental.",
+      "button": "Comienza tu Camino"
+    },
+    "mission": {
+      "title": "Nuestra Misión",
+      "subtitle": "Arraigados en la Bondad",
+      "p1": "Nuestra misión es proporcionar un espacio seguro y sin prejuicios para la sanación de todos, en cualquier lugar.",
+      "p2": "Creemos en empoderarte con herramientas que permanecen privadas en tu dispositivo."
+    },
+    "comparison": {
+      "title": "Un Camino Mejor",
+      "feature_col": "Función",
+      "aman_col": "Aman AI",
+      "traditional_col": "Tradicional",
+      "apps_col": "Otras",
+      "f1": "Costo",
+      "f1_v": "Gratis",
+      "f2": "Disponibilidad",
+      "f2_v": "24/7",
+      "f3": "Privacidad",
+      "f3_v": "Solo Local"
+    },
+    "timeline": {
+      "title": "Tu Progreso",
+      "day1": "Día 1",
+      "day1_v": "Inscríbete en un programa.",
+      "day3": "Día 3",
+      "day3_v": "Primera sesión.",
+      "day7": "Día 7",
+      "day7_v": "Primer hito."
+    }
+  },
+  "contact": {
+    "title": "Ponte en Contacto",
+    "subtitle": "Estamos aquí para ayudarte con soporte técnico o consultas de colaboración.",
+    "info": {
+      "title": "Información de Contacto",
+      "email": "Correo electrónico: officialamanfoundation@gmail.com",
+      "support_email": "officialamanfoundation@gmail.com",
+      "phone": "Ubicación: Nueva Delhi, India"
+    },
+    "form": {
+      "name": "Tu Nombre",
+      "email": "Tu Correo Electrónico",
+      "message": "Mensaje",
+      "button": "Enviar Mensaje"
+    },
+    "success": {
+      "title": "Mensaje Enviado",
+      "message": "¡Gracias! Nos pondremos en contacto contigo lo antes posible."
+    }
+  },
+  "profile": {
+    "title": "Mi Perfil",
+    "subtitle": "Gestiona tus datos de recuperación y preferencias de cuenta.",
+    "logged_in_as": "Sesión iniciada como:",
+    "age_label": "Tu Edad",
+    "age_placeholder": "Ingresa tu edad",
+    "age_input_placeholder": "ej. 25",
+    "gender_label": "Identidad de Género",
+    "gender_placeholder": "Seleccionar género",
+    "gender_male": "Masculino",
+    "gender_female": "Femenino",
+    "gender_nonbinary": "No binario",
+    "gender_prefer_not_say": "Prefiero no decirlo",
+    "save_button": "Guardar Perfil",
+    "saved_button": "Perfil Guardado ✓",
+    "logout": "Cerrar Sesión",
+    "login_button": "Comenzar Mi Camino",
+    "email_placeholder": "Correo Electrónico",
+    "anonymous_title": "Modo Anónimo",
+    "anonymous_text": "Actualmente estás usando la aplicación de forma anónima. Inicia sesión para sincronizar tus datos en todos los dispositivos.",
+    "email_invalid_error": "Por favor, ingresa un correo electrónico válido.",
+    "data_management": {
+      "title": "Datos y Privacidad",
+      "description": "Exporta o elimina tus datos locales."
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "description": "Activa registros diarios y mensajes de ánimo.",
+      "status_granted": "Estado: Activado",
+      "status_denied": "Estado: Desactivado (Revisa los ajustes del navegador)",
+      "status_prompt": "Estado: No configurado",
+      "enable_button": "Activar Notificaciones",
+      "disable_button": "Notificaciones Activas",
+      "token_label": "ID de Registro:"
+    },
+    "export": {
+      "button": "Exportar Mis Datos",
+      "modal": {
+        "title": "Exportar Datos",
+        "text": "Esto descargará un archivo JSON con todos tus registros y progresos.",
+        "confirm": "Descargar",
+        "cancel": "Cancelar"
+      }
+    },
+    "delete": {
+      "button": "Eliminar Mi Cuenta",
+      "error": "El correo electrónico no coincide.",
+      "modal": {
+        "title": "¿Eliminar cuenta?",
+        "text": "Esta acción es permanente. Todos tus registros locales serán borrados.",
+        "confirm": "Eliminar Todo",
+        "cancel": "Cancelar"
+      }
+    }
+  },
+  "dashboard": {
+    "loading": "Cargando tu panel...",
+    "greeting": {
+      "morning": "Buenos Días",
+      "afternoon": "Buenas Tardes",
+      "evening": "Buenas Noches"
+    },
+    "persona": {
+      "title": "Seleccionar Voz de IA"
+    },
+    "garden": {
+      "pot_tooltip": "Tu base de la recuperación",
+      "stem_tooltip": "Crecimiento alcanzando el día {day}",
+      "leaves_tooltip": "{count} desafíos completados",
+      "flowers_tooltip": "Racha de diario de {count} días"
+    },
+    "progress_title": "Progreso del Programa",
+    "today_focus": {
+      "title": "Enfoque de Hoy",
+      "view_analytics_link": "Ver Tendencias",
+      "challenge_title": "Desafío Diario",
+      "journal_title": "Reflexión en el Diario",
+      "journal_prompt": "¿Cómo te sientes respecto a tu progreso hoy?",
+      "journal_button": "Escribir Entrada"
+    },
+    "mood": {
+      "title": "¿Cómo te sientes?",
+      "happy": "Feliz",
+      "neutral": "Neutral",
+      "sad": "Triste"
+    },
+    "challenge_button": {
+      "complete": "Marcar como Completado",
+      "completed": "Desafío Terminado ✓"
+    }
+  },
+  "analytics": {
+    "title": "Perspectivas de Recuperación",
+    "subtitle": "Visualiza tu camino hacia el bienestar.",
+    "no_program": "No se encontró un programa activo.",
+    "select_program_link": "Seleccionar un Programa",
+    "program_progress": {
+      "title": "Día del Programa"
+    },
+    "stat": {
+      "progress_subtitle": "Días Completados",
+      "challenges_subtitle": "Logros Registrados"
+    },
+    "streak": {
+      "title": "Racha de Diario",
+      "days": "Días Consecutivos"
+    },
+    "milestones": {
+      "title": "Logros",
+      "empty": "¡Tu primer hito te está esperando!"
+    },
+    "mood": {
+      "title": "Patrones de Ánimo"
+    },
+    "wellness": {
+      "title": "Sueño y Actividad",
+      "no_data": "Aún no hay datos de sueño o actividad registrados.",
+      "sleep_label": "Sueño",
+      "activity_label": "Actividad"
+    },
+    "recent_entries": {
+      "title": "Entradas Recientes"
+    },
+    "no_journal_entries": "Aún no hay entradas.",
+    "insights": {
+      "title": "Análisis de Aman",
+      "error": "No se pudieron generar perspectivas en este momento."
+    },
+    "mood_distribution": {
+      "title": "Equilibrio Emocional"
+    },
+    "mood_dist": {
+      "happy": "Positivo",
+      "neutral": "Estable",
+      "sad": "Bajo"
+    }
+  },
+  "mood_chart": {
+    "no_data": "Registra tu ánimo diariamente para ver las tendencias."
+  },
+  "programs": {
+    "title": "Programas de Recuperación",
+    "subtitle": "Rutas estructuradas de 90 días basadas en evidencia clínica.",
+    "enroll": "Comenzar Programa",
+    "success_rate": "{rate}% de Tasa de Éxito",
+    "login_prompt": {
+      "title": "Registro Requerido",
+      "text": "Por favor, crea un perfil o inicia sesión para inscribirte en un programa de recuperación estructurado.",
+      "cancel": "Cancelar",
+      "login_button": "Ir al Perfil"
+    },
+    "modal": {
+      "title": "Inscripción",
+      "text": "¿Comenzar {programName}? Esto reiniciará tu contador de días.",
+      "confirm": "Sí, Comenzar Programa",
+      "cancel": "Atrás",
+      "donate": {
+        "title": "Apoya nuestra Misión",
+        "text": "Somos una organización sin fines de lucro. Una pequeña donación nos mantiene gratuitos para todos.",
+        "upi_tab": "UPI",
+        "crypto_tab": "Cripto",
+        "upi_label": "ID UPI",
+        "sol_address_label": "Dirección Solana",
+        "copy_button": "Copiar",
+        "copied_button": "Copiado",
+        "scan_qr": "Escanear para pagar",
+        "sol_scan_qr": "Escanear para SOL",
+        "proof_text_start": "Envía captura al correo",
+        "proof_text_end": "para obtener tu certificado.",
+        "confirm_button": "He donado",
+        "skip_button": "Comenzar Programa"
+      },
+      "certificate_form": {
+        "title": "Detalles del Certificado",
+        "text": "Ayúdanos a personalizar tu reconocimiento.",
+        "name_label": "Nombre en el Certificado",
+        "amount_label": "Monto de la Contribución",
+        "message_label": "Nota para el equipo",
+        "message_placeholder": "Opcional",
+        "button": "Generar Certificado"
+      },
+      "certificate_display": {
+        "title": "Reconocimiento Obtenido",
+        "text": "Gracias por tu amabilidad. Puedes descargar tu certificado a continuación.",
+        "download_button": "Descargar Certificado",
+        "finish_button": "Continuar al Panel"
+      }
+    }
+  },
+  "live_talk": {
+    "title": "Chat de Voz en Vivo",
+    "subtitle": "Habla directamente con Aman AI para apoyo en tiempo real.",
+    "start_button": "Iniciar Conversación",
+    "stop_button": "Finalizar Sesión",
+    "connecting_button": "Conectando...",
+    "user": "Tú",
+    "model": "Aman AI",
+    "error_mic": "Se requiere acceso al micrófono para la Charla en Vivo.",
+    "status": {
+      "idle": "Listo",
+      "connecting": "Conectando",
+      "connected": "Activo",
+      "live": "En Vivo",
+      "closed": "Finalizado",
+      "error": "Falló"
+    },
+    "voice_selection": {
+      "title": "Selección de Voz de IA",
+      "female": "Femenina (Zephyr)",
+      "male": "Masculina (Fenrir)"
+    }
+  },
+  "toolkit": {
+    "title": "Herramientas de IA",
+    "subtitle": "Ejercicios interactivos para claridad mental y estabilidad.",
+    "generating": "Generando...",
+    "error": "La IA no pudo generar esta herramienta en este momento.",
+    "breathing": {
+      "title": "Guía de Respiración",
+      "description": "Baja el ritmo y céntrate con ciclos de respiración guiada.",
+      "start": "Iniciar Ciclo",
+      "stop": "Detener",
+      "inhale": "Inhala",
+      "hold": "Mantén",
+      "exhale": "Exhala"
+    },
+    "meditation": {
+      "title": "Meditación Guiada",
+      "description": "Genera un guion de meditación personalizado basado en tu estado actual.",
+      "placeholder": "¿Cómo te sientes ahora mismo? (ej. ansioso, inquieto, cansado)",
+      "button": "Crear Meditación"
+    },
+    "cbt": {
+      "title": "Reencuadrador TCC",
+      "description": "Desglosa y reencuadra patrones de pensamiento negativos.",
+      "placeholder": "Ingresa un pensamiento negativo que estés teniendo...",
+      "button": "Analizar Pensamiento"
+    },
+    "gratitude": {
+      "title": "Diario de Gratitud",
+      "description": "Una sugerencia única para ayudarte a encontrar lo positivo en tu día.",
+      "button": "Obtener Sugerencia Diaria"
+    },
+    "nutrition_navigator": {
+      "title": "Guía de Nutrición",
+      "description": "Ideas de comidas y consejos prácticos para la recuperación física.",
+      "placeholder": "¿Cuáles son tus metas de salud o necesidades dietéticas?",
+      "button": "Obtener Plan de Bienestar"
+    },
+    "echoes_of_strength": {
+      "title": "Ecos de Fortaleza",
+      "description": "Convierte tus afirmaciones personales en palabras habladas de poder.",
+      "placeholder": "Ingresa una afirmación (ej. 'Soy más fuerte que mis antojos')",
+      "voice_label": "Seleccionar Voz",
+      "voice_names": {
+        "Kore": "Kore Empática",
+        "Puck": "Puck Amigable",
+        "Zephyr": "Zephyr Calmado",
+        "Fenrir": "Fenrir Fuerte"
+      },
+      "generate_button": "Sintetizar Afirmación",
+      "generating": "Creando Eco...",
+      "history_title": "Mis Ecos de Fortaleza",
+      "empty_history": "Aún no hay afirmaciones de eco guardadas.",
+      "error": "Error al crear el eco."
+    },
+    "future_self_visualization": {
+      "title": "Visualización del Futuro",
+      "description": "Una meditación de audio guiada enfocada en tu éxito a largo plazo.",
+      "placeholder": "Describe una meta que hayas logrado en tu futuro...",
+      "button": "Crear Viaje de Audio",
+      "generating_script": "Escribiendo guion...",
+      "generating_audio": "Sintetizando voz...",
+      "playing": "Reproduciendo Audio",
+      "error": "Error al crear el viaje."
+    }
+  },
+  "prevention_plan_page": {
+    "title": "Plan de Prevención de Recaídas",
+    "subtitle": "Tu red de seguridad digital. Habla con Aman AI para construir tu plan personalizado.",
+    "initial_greeting": "Construyamos tu red de seguridad. ¿Por qué es importante para ti la recuperación hoy?",
+    "transcript_title": "Contexto de la Conversación",
+    "my_why_title": "Mi Motivación Principal",
+    "triggers_title": "Disparadores Identificados",
+    "coping_title": "Estrategias de Afrontamiento",
+    "support_title": "Red de Apoyo",
+    "save_button": "Bloquear Plan al Dispositivo"
+  },
+  "sober_circle_page": {
+    "title": "Círculo de Sobriedad",
+    "subtitle": "Descubre espacios seguros y actividades aptas para la sobriedad en tu comunidad.",
+    "placeholder": "¿Qué estás buscando? (ej. cafeterías, rutas de senderismo, bibliotecas)",
+    "find_button": "Buscar Lugares",
+    "getting_location": "Accediendo a tu ubicación...",
+    "finding_places": "Buscando espacios seguros...",
+    "location_denied": "Acceso a la ubicación denegado. Activa la ubicación para buscar lugares cercanos.",
+    "error": "Error en la búsqueda. Revisa tu conexión.",
+    "ai_summary_title": "Recomendación de Aman",
+    "view_on_map": "Ver en Mapas",
+    "no_results": "No se encontraron lugares relevantes cerca."
+  },
+  "conversation_practice": {
+    "title": "Laboratorio de Conversación",
+    "subtitle": "Practica conversaciones difíciles del mundo real en un entorno seguro guiado por IA.",
+    "select_persona": "Elige un Compañero de Conversación",
+    "back_to_scenarios": "Cambiar Escenario",
+    "end_session": "Finalizar y Obtener Retroalimentación",
+    "feedback_title": "Análisis de Desempeño",
+    "generating_feedback": "Aman está analizando tu conversación...",
+    "practice_again": "Practicar otro escenario"
+  },
+  "group_session": {
+    "title": "Sesiones de Grupo",
+    "subtitle": "Participa en círculos de apoyo anónimos moderados por IA.",
+    "select_topic_title": "Elige un Tema",
+    "author_moderator": "Moderador (Aman AI)",
+    "author_you": "Tú",
+    "author_peer": "Participante",
+    "disclaimer": "Esta es una sesión de grupo simulada para apoyo y reflexión.",
+    "back_to_topics": "Salir de la Sesión",
+    "loading": "Conectando al grupo...",
+    "placeholder": "Comparte tus pensamientos con el grupo..."
+  },
+  "group_session_topics": {
+    "gratitude": {
+      "title": "Practicando la Gratitud",
+      "description": "Hablar de cosas por las que estamos agradecidos en la recuperación.",
+      "initial_message": "Bienvenidos a todos. Hoy compartiremos una cosa por la que estamos agradecidos hoy, sin importar cuán pequeña sea. ¿Quién desea empezar?"
+    },
+    "celebrating_wins": {
+      "title": "Celebrando Logros",
+      "description": "Compartir hitos y logros positivos.",
+      "initial_message": "¡Celebremos nuestro progreso! Comparte un logro reciente que hayas tenido. Estamos aquí para animarte."
+    },
+    "navigating_cravings": {
+      "title": "Gestionando Antojos",
+      "description": "Compartir estrategias para manejar momentos difíciles.",
+      "initial_message": "Los antojos son una parte natural del camino. ¿Qué estrategia te ha ayudado a mantenerte firme recientemente?"
+    },
+    "managing_stress": {
+      "title": "Estrés y Bienestar",
+      "description": "Consejos para el equilibrio emocional y la salud.",
+      "initial_message": "El estrés puede ser un gran disparador. ¿Cómo estás cuidando tu salud mental hoy?"
+    }
+  },
+  "chatbot": {
+    "title": "Soporte Aman",
+    "subtitle": "Tu compañero de IA privado",
+    "initial_message": "Hola, soy Aman. ¿Cómo te sientes hoy?",
+    "placeholder": "Dime lo que quieras...",
+    "error_message": "Tengo problemas para conectarme ahora mismo. Por favor, inténtalo de nuevo pronto.",
+    "suggested_prompt_1": "Tengo un antojo",
+    "suggested_prompt_2": "Necesito una meditación rápida",
+    "suggested_prompt_3": "Cuéntame una historia de recuperación",
+    "crisis_button": "¿Necesitas Ayuda Urgente?",
+    "crisis_confirm": "Puedo ayudarte a encontrar recursos profesionales. ¿Quieres que miremos las líneas de ayuda de crisis?"
+  },
+  "gemini": {
+    "daily_focus_fallback": "Hoy es una nueva oportunidad para crecer. Enfócate en tu respiración y mantente presente."
+  },
+  "utils": {
+    "user_name": {
+      "guest": "Amigo"
+    },
+    "time": {
+      "just_now": "ahora mismo",
+      "minute_ago": "hace 1m",
+      "minutes_ago": "hace {count}m",
+      "hour_ago": "hace 1h",
+      "hours_ago": "hace {count}h",
+      "day_ago": "hace 1d",
+      "days_ago": "hace {count}d"
+    }
+  },
+  "certificate": {
+    "title": "CERTIFICADO DE BONDAD",
+    "foundation_name": "Fundación AMAN AI",
+    "issued_on": "Emitido el",
+    "presented_to": "Presentado a",
+    "recognition_text": "por contribuir con {amount} vía {method} para ayudar a que el apoyo global a la salud mental sea gratuito para todos.",
+    "anonymous_donor": "Generoso Colaborador",
+    "a_generous_donation": "una amable contribución"
+  },
+  "seo": {
+    "home": {
+      "title": "Aman Digital Care | Compañero de IA para Adicciones y Sobriedad",
+      "description": "Comienza tu camino hacia una recuperación duradera con Aman Digital Care. Obtén apoyo gratuito y confidencial 24/7 impulsado por IA, ejercicios de TCC y guía personalizada."
+    },
+    "analytics": {
+      "title": "Mis Perspectivas y Progreso de Sanación | Aman Digital Care",
+      "description": "Monitorea tu progreso de sobriedad, tendencias de ánimo diarias y registros de sincronización clínica en tu panel privado."
+    },
+    "community": {
+      "title": "Comunidad Global y Muro Anónimo | Aman Digital Care",
+      "description": "Conéctate, comparte y encuentra esperanza en nuestro muro de apoyo anónimo. Somos más fuertes juntos en la sobriedad."
+    },
+    "programs": {
+      "title": "Programas de Bienestar y Recuperación | Aman Digital Care",
+      "description": "Explora rutas científicas de 90 días para la prevención de recaídas y programas de terapia cognitivo-conductual (TCC)."
+    },
+    "profile": {
+      "title": "Mi Perfil Seguro y Ajustes | Aman Digital Care",
+      "description": "Gestiona tus configuraciones seguras, preferencias de idioma y datos privados localizados."
+    },
+    "contact": {
+      "title": "Contacto y Soporte | Aman Digital Care",
+      "description": "Conéctate con la Fundación Aman AI. Contacta a nuestro equipo visionario con comentarios o preguntas."
+    },
+    "live_talk": {
+      "title": "Voz en Vivo y Asesoramiento con IA | Aman Digital Care",
+      "description": "Habla directamente con un compañero de voz empático disponible 24/7 para calmar la ansiedad y apoyar la recuperación."
+    },
+    "toolkit": {
+      "title": "Herramientas de TCC y Mindfulness | Aman Digital Care",
+      "description": "Accede a poderosas herramientas de salud mental que incluyen temporizadores de mindfulness y hojas de trabajo de TCC."
+    },
+    "sober_circle": {
+      "title": "Localizador de Círculos y Espacios Seguros | Aman Digital Care",
+      "description": "Encuentra y localiza espacios seguros, reuniones de apoyo y centros comunitarios de recuperación cerca de ti."
+    },
+    "conversation_practice": {
+      "title": "Simulador de Práctica de Conversaciones Difíciles | Aman Digital Care",
+      "description": "Practica establecer límites saludables y comunicar tu proceso de sobriedad a tus seres queridos."
+    },
+    "group_session": {
+      "title": "Grupos de Apoyo Virtuales y Chats | Aman Digital Care",
+      "description": "Vive discusiones grupales simuladas y confidenciales para aprender de experiencias compartidas en un entorno sin riesgos."
+    },
+    "prevention_plan": {
+      "title": "Plan de Prevención de Recaídas | Aman Digital Care",
+      "description": "Construye una guía completa con disparadores, mecanismos de afrontamiento y redes de apoyo de emergencia."
+    },
+    "keywords": {
+      "default": "recuperación de adicciones, app de sobriedad, apoyo salud mental, compañero IA gratis, asesoramiento TCC, prevención de recaídas, vida sobria, ayuda drogadicción"
+    }
+  },
+  "about_page": {
+    "title": "Nuestro Legado",
+    "subtitle": "20 años de experiencia clínica unidos a la IA moderna."
+  },
+  "approach_page": {
+    "title": "La Metodología Aman",
+    "subtitle": "Bases científicas para un cambio duradero."
+  },
+  "policies_page": {
+    "title": "Legal y Ética",
+    "subtitle": "Cómo mantenemos tu camino seguro y privado.",
+    "privacy": {
+      "title": "Política de Privacidad",
+      "description": "Tus datos nunca salen de tu teléfono."
+    },
+    "terms": {
+      "title": "Términos de Servicio",
+      "description": "Pautas para usar las herramientas de nuestra fundación."
+    },
+    "disclaimer": {
+      "title": "Descargo Clínico",
+      "description": "Contexto médico importante."
+    },
+    "cookies": {
+      "title": "Política de Cookies",
+      "description": "Usamos almacenamiento local, no cookies de seguimiento."
+    }
+  },
+  "resources": {
+    "title": "Biblioteca de Recuperación",
+    "subtitle": "El conocimiento es poder en el camino hacia el bienestar.",
+    "read_more": "Leer Artículo Completo"
+  }
+}

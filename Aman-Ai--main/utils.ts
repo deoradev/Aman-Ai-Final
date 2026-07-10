@@ -217,7 +217,12 @@ export function encode(bytes: Uint8Array) {
 }
 
 export function decode(base64: string): Uint8Array {
-  const binaryString = window.atob(base64);
+  // Ensure the base64 string is properly padded
+  let padded = base64.replace(/-/g, '+').replace(/_/g, '/');
+  while (padded.length % 4 !== 0) {
+    padded += '=';
+  }
+  const binaryString = window.atob(padded);
   const bytes = new Uint8Array(binaryString.length);
   for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
   return bytes;

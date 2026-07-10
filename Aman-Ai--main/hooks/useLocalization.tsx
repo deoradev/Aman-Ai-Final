@@ -95,7 +95,7 @@ export const LocalizationProvider: React.FC<{ children: ReactNode }> = ({ childr
   }, [activeTranslations, sourceTranslations]);
 
   if (error && !isLoaded) {
-    return <div className="h-screen w-screen flex items-center justify-center bg-red-50 text-red-800 p-10 text-center">
+    return <div className="h-screen w-full flex items-center justify-center bg-red-50 text-red-800 p-10 text-center">
       <div>
         <p className="font-bold text-xl mb-2">System Initialization Error</p>
         <p>{error}</p>
