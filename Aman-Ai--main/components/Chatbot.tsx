@@ -6,7 +6,7 @@ import { ChatMessage } from '../types';
 import { useLocalization } from '../hooks/useLocalization';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { useAuth } from '../hooks/useAuth';
-import { buildSystemInstruction, getScopedKey } from '../utils';
+import { buildSystemInstruction, getScopedKey, personaName, personaDescription } from '../utils';
 import { safeParse } from '../safeParse';
 import ConfirmModal from './ConfirmModal';
 import { PERSONAS } from '../constants';
@@ -89,7 +89,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
             }
             setError(null);
         } catch (e) {
-            setError("Failed to initialize. Check your connection.");
+            setError(t('chatbot_extra.init_error'));
         } finally {
             setIsInitializing(false);
         }
@@ -119,18 +119,27 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
   const streamResponse = async (textToSend: string) => {
     try {
       if (!chatSessionRef.current) throw new Error("Chat session not initialized.");
-      const stream = await chatSessionRef.current.sendMessageStream({ message: textToSend });
-      let fullText = "";
-      for await (const chunk of stream) {
-        fullText += chunk.text || "";
-        setMessages(prev => {
-          const newMessages = [...prev];
-          const last = newMessages[newMessages.length - 1];
-          if (last && last.role === 'model' && !last.isError) {
-            last.text = fullText;
+      // One silent retry if the stream dies before any word arrives.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        let fullText = "";
+        try {
+          const stream = await chatSessionRef.current.sendMessageStream({ message: textToSend });
+          for await (const chunk of stream) {
+            fullText += chunk.text || "";
+            setMessages(prev => {
+              const newMessages = [...prev];
+              const last = newMessages[newMessages.length - 1];
+              if (last && last.role === 'model' && !last.isError) {
+                last.text = fullText;
+              }
+              return newMessages;
+            });
           }
-          return newMessages;
-        });
+          break;
+        } catch (e) {
+          if (fullText || attempt === 1) throw e;
+          await new Promise(r => setTimeout(r, 900));
+        }
       }
     } catch (err) {
       setMessages(prev => {
@@ -154,7 +163,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
   };
 
   if (isInitializing && messages.length === 0) return (
-     <div className="flex flex-col h-full bg-base-50/60 dark:bg-base-900/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800 items-center justify-center p-4">
+     <div className="flex flex-col h-full aman-card rounded-2xl overflow-hidden items-center justify-center p-4">
          <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
      </div>
   );
@@ -164,31 +173,31 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
     <ConfirmModal
       isOpen={isCrisisModalOpen}
       onClose={() => setIsCrisisModalOpen(false)}
-      onConfirm={() => { handleSend("I am in a crisis right now."); setIsCrisisModalOpen(false); }}
+      onConfirm={() => { handleSend(t('chatbot_extra.crisis_message')); setIsCrisisModalOpen(false); }}
       title={t('chatbot.crisis_button')}
       text={t('chatbot.crisis_confirm')}
-      confirmText="Yes, I need help"
-      cancelText="Cancel"
+      confirmText={t('chatbot_extra.yes_help')}
+      cancelText={t('common.cancel')}
       variant="warning"
     />
-    <div className="flex flex-col h-full bg-base-50/60 dark:bg-base-900/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800 relative">
+    <div className="flex flex-col h-full aman-card rounded-2xl overflow-hidden relative">
       
       {/* Enhanced Header with Persona Selection */}
-      <div className="p-4 bg-primary-600 dark:bg-primary-700 text-white shadow-md relative z-20">
+      <div className="p-4 text-white shadow-md relative z-20" style={{ background: "linear-gradient(120deg,#7c3aed,#d946ef 60%,#ec4899)" }}>
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm text-xl text-white">
                     <div dangerouslySetInnerHTML={{ __html: activePersona.icon }} className="w-6 h-6 fill-current" />
                 </div>
                 <div>
-                    <h2 className="font-bold leading-tight">{activePersona.name}</h2>
+                    <h2 className="font-bold leading-tight">{personaName(t, activePersona)}</h2>
                     <p className="text-xs opacity-90 font-medium">{t('chat.ai_companion')}</p>
                 </div>
             </div>
             <button 
                 onClick={() => setIsPersonaMenuOpen(!isPersonaMenuOpen)}
                 className="p-2 hover:bg-white/20 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
-                aria-label="Change Persona"
+                aria-label={t('chatbot_extra.change_persona')}
             >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -210,8 +219,8 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
                                 <div dangerouslySetInnerHTML={{ __html: p.icon }} className="w-5 h-5 fill-current" />
                             </div>
                             <div className="text-left">
-                                <p className="font-bold text-sm">{p.name}</p>
-                                <p className="text-[10px] opacity-70 leading-tight line-clamp-1">{p.description}</p>
+                                <p className="font-bold text-sm">{personaName(t, p)}</p>
+                                <p className="text-[10px] opacity-70 leading-tight line-clamp-1">{personaDescription(t, p)}</p>
                             </div>
                             {currentPersonaId === p.id && (
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-auto text-primary-500" viewBox="0 0 20 20" fill="currentColor">
@@ -231,6 +240,17 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
             <div key={index} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] px-4 py-2 rounded-2xl ${msg.role === 'user' ? 'bg-base-800 dark:bg-base-700 text-white rounded-br-none shadow-sm' : 'bg-white dark:bg-base-800 text-base-800 dark:text-base-100 border border-base-200 dark:border-base-700 rounded-bl-none shadow-sm'}`}>
                   <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+                  {msg.isError && index === messages.length - 1 && !isLoading && (
+                    <button
+                      onClick={() => {
+                        const lastUser = [...messages].reverse().find(m => m.role === 'user');
+                        if (lastUser) { setMessages(prev => prev.slice(0, -1)); handleSend(lastUser.text); }
+                      }}
+                      className="mt-2 text-xs font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 underline underline-offset-2"
+                    >
+                      {t('common.retry')}
+                    </button>
+                  )}
                 </div>
             </div>
           ))}

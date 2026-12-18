@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { PROGRAMS } from '../constants';
 import { Program } from '../types';
 import SEOMeta from '../components/SEOMeta';
-import { getUserName } from '../utils';
+import { getUserName, programName, programDescription, programFeature } from '../utils';
 import ModalShell from '../components/ModalShell';
 
 const UPI_ID = '8800685335@pthdfc';
@@ -25,14 +25,14 @@ interface CertificateData {
 const Modal: React.FC<{
     onClose: () => void;
     children: React.ReactNode;
-}> = ({ onClose, children }) => (
+}> = ({ onClose, children }) => { const { t } = useLocalization(); return (
     <ModalShell onClose={onClose} panelClassName="bg-base-50 dark:bg-base-900 rounded-2xl shadow-soft-lg max-w-md relative border border-base-200 dark:border-base-800">
-            <button onClick={onClose} className="absolute top-3 right-3 p-1 text-base-400 hover:text-base-600 dark:hover:text-base-200" aria-label="Close modal">
+            <button onClick={onClose} className="absolute top-3 right-3 p-1 text-base-400 hover:text-base-600 dark:hover:text-base-200" aria-label={t('common.close_modal')}>
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
             </button>
             {children}
     </ModalShell>
-);
+); };
 
 const DonationContent: React.FC<{ onDonated: (method: 'UPI' | 'Crypto') => void, onSkip: () => void }> = ({ onDonated, onSkip }) => {
   const { t } = useLocalization();
@@ -239,7 +239,7 @@ const CertificateDisplayContent: React.FC<{ data: CertificateData, onFinish: () 
 const CertificateFormContent: React.FC<{ onSubmit: (data: Omit<CertificateData, 'date' | 'method'> & { method: 'UPI' | 'Crypto'}) => void, method: 'UPI' | 'Crypto' }> = ({ onSubmit, method }) => {
     const { t } = useLocalization();
     const { currentUser } = useAuth();
-    const [name, setName] = useState(() => currentUser ? getUserName(currentUser) : '');
+    const [name, setName] = useState(() => currentUser ? getUserName(currentUser, t('common.user')) : '');
     const [amount, setAmount] = useState('');
     const [message, setMessage] = useState('');
 
@@ -286,14 +286,14 @@ const ProgramCard: React.FC<{ program: Program; onEnroll: (program: Program) => 
   return (
     <div className="bg-base-50 dark:bg-base-900 rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800 flex flex-col group hover:border-primary-500/30 transition-all">
       <div className="p-6">
-        <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">{program.name}</h2>
-        <p className="mt-2 text-base-600 dark:text-base-300 flex-grow">{program.description}</p>
+        <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">{programName(t, program)}</h2>
+        <p className="mt-2 text-base-600 dark:text-base-300 flex-grow">{programDescription(t, program)}</p>
         <p className="mt-4 font-semibold text-accent-600 dark:text-accent-400">{t('prog.free_line')}</p>
       </div>
       <div className="p-6 bg-base-100 dark:bg-base-800/50">
         <h3 className="font-semibold text-base-800 dark:text-base-200 mb-2">{t('prog.key_features')}</h3>
         <ul className="space-y-1 text-sm text-base-700 dark:text-base-300">
-          {program.features.map((feature, i) => <li key={i} className="flex items-start"><span className="text-primary-500 mr-2 mt-1">&#10003;</span> {feature}</li>)}
+          {program.features.map((feature, i) => <li key={i} className="flex items-start"><span className="text-primary-500 mr-2 mt-1">&#10003;</span> {programFeature(t, program.id, feature, i)}</li>)}
         </ul>
       </div>
       <div className="p-6 mt-auto">
@@ -306,7 +306,7 @@ const ProgramCard: React.FC<{ program: Program; onEnroll: (program: Program) => 
 };
 
 const ProgramsPage: React.FC = () => {
-    const { t } = useLocalization();
+    const { t, language } = useLocalization();
     const { currentUser, getScopedKey } = useAuth();
     const navigate = useNavigate();
     const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
@@ -325,8 +325,8 @@ const ProgramsPage: React.FC = () => {
         "position": index + 1,
         "item": {
           "@type": "Course",
-          "name": program.name,
-          "description": program.description,
+          "name": programName(t, program),
+          "description": programDescription(t, program),
           "courseCode": program.id,
           "provider": {
             "@type": "Organization",
@@ -361,7 +361,7 @@ const ProgramsPage: React.FC = () => {
     const handleCertificateSubmit = (data: Omit<CertificateData, 'date' | 'method'> & { method: 'UPI' | 'Crypto'}) => {
         const fullData = {
             ...data,
-            date: new Date().toLocaleDateString(),
+            date: new Date().toLocaleDateString(language),
         };
         setCertificateData(fullData);
         setModalStep('certificateDisplay');
@@ -391,7 +391,7 @@ const ProgramsPage: React.FC = () => {
             case 'loginPrompt':
                 return <LoginPromptContent onClose={closeModal} onLogin={() => navigate('/profile')} />;
             case 'confirm':
-                return selectedProgram && <ConfirmationContent programName={selectedProgram.name} onConfirm={handleConfirmEnrollment} onClose={closeModal} />;
+                return selectedProgram && <ConfirmationContent programName={programName(t, selectedProgram)} onConfirm={handleConfirmEnrollment} onClose={closeModal} />;
             case 'donate':
                 return <DonationContent onDonated={handleDonated} onSkip={handleSkipDonation} />;
             case 'certificateForm':
@@ -408,7 +408,7 @@ const ProgramsPage: React.FC = () => {
         <SEOMeta
             title={t('seo.programs.title')}
             description={t('seo.programs.description')}
-            keywords={`recovery programs, ${t('seo.keywords.default')}`}
+            keywords={`${t('programs_extra.keywords_prefix')}, ${t('seo.keywords.default')}`}
             canonicalUrl={`${baseUrl}/programs`}
             schema={programsSchema}
         />

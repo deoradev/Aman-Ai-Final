@@ -19,7 +19,7 @@ const TopicSelectionScreen: React.FC<{ onSelectTopic: (topic: GroupSessionTopic)
                     {t('group_session.subtitle')}
                 </p>
             </div>
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-4 sm:p-6 rounded-2xl shadow-soft">
                 <h2 className="text-2xl font-bold text-primary-500 mb-6 text-center">{t('group_session.select_topic_title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {GROUP_SESSION_TOPICS.map((topic) => (
@@ -126,7 +126,7 @@ const ChatScreen: React.FC<{ topic: GroupSessionTopic, onBack: () => void }> = (
     };
 
     return (
-        <div className="max-w-2xl mx-auto w-full bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft-lg flex-grow flex flex-col overflow-hidden">
+        <div className="max-w-2xl mx-auto w-full aman-card rounded-2xl shadow-soft-lg flex-grow flex flex-col overflow-hidden">
             <div className="p-4 border-b border-base-200 dark:border-base-700 text-center relative">
                 <button onClick={onBack} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-500 hover:text-primary-700">
                     &larr; {t('group_session.back_to_topics')}
@@ -188,7 +188,7 @@ const ChatScreen: React.FC<{ topic: GroupSessionTopic, onBack: () => void }> = (
                         onClick={handleSend}
                         disabled={isLoading || input.trim() === '' || !isOnline}
                         className="bg-primary-500 text-white p-3 rounded-full hover:bg-primary-600 disabled:bg-base-400 dark:disabled:bg-base-600 disabled:cursor-not-allowed transition-colors"
-                        aria-label="Send message"
+                        aria-label={t('common.send_message')}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

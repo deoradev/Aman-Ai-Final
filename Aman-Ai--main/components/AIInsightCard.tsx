@@ -23,6 +23,8 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
     const navigate = useNavigate();
     const [insight, setInsight] = useState<AIInsight | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
+    const [retryCount, setRetryCount] = useState(0);
     
     const [isEchoLoading, setIsEchoLoading] = useState(false);
     const [isPlayingEcho, setIsPlayingEcho] = useState(false);
@@ -31,6 +33,7 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
     useEffect(() => {
         const fetchInsight = async () => {
             setIsLoading(true);
+            setHasError(false);
             try {
                 const fetchedInsight = await getSponsorInsight({ 
                     moods, 
@@ -43,13 +46,15 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
                 });
                 setInsight(fetchedInsight);
             } catch (error) {
-                setInsight({ type: 'encouragement', title: 'A Daily Thought', text: t('gemini.daily_focus_fallback') });
+                // Honest error + retry; never dress a failure up as an insight.
+                setInsight(null);
+                setHasError(true);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchInsight();
-    }, [moods, journalEntries, journalStreak, userName, language, t, currentDay, completedChallenges]);
+    }, [moods, journalEntries, journalStreak, userName, language, t, currentDay, completedChallenges, retryCount]);
 
     const playEcho = async () => {
         // User interaction detected here - safe to unlock AudioContext
@@ -70,7 +75,7 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
             setIsPlayingEcho(true);
         } catch (err) {
             console.error("Echo playback failed:", err);
-            showToast("Audio playback failed. Please check your volume.", 'error');
+            showToast(t('insight.audio_failed_toast'), 'error');
         } finally {
             setIsEchoLoading(false);
         }
@@ -87,14 +92,21 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
     };
 
     return (
-        <section className="bg-white/40 dark:bg-base-900/40 backdrop-blur-xl p-8 rounded-3xl shadow-soft border border-white/20 dark:border-base-800 relative overflow-hidden group">
+        <section className="aman-card p-8 rounded-3xl shadow-soft border border-white/20 dark:border-base-800 relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-1 h-full bg-primary-500" />
-            <h2 className="text-lg font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-6">Aman's Deep Insight</h2>
+            <h2 className="text-lg font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-6">{t('insight.heading')}</h2>
             
             {isLoading ? (
                  <div className="flex flex-col gap-4">
                     <div className="h-4 bg-base-200 dark:bg-base-800 rounded-full w-3/4 animate-pulse" />
                     <div className="h-4 bg-base-200 dark:bg-base-800 rounded-full w-full animate-pulse" />
+                </div>
+            ) : hasError ? (
+                <div className="text-center py-2">
+                    <p className="text-sm text-base-600 dark:text-base-300">{t('ai.error_retry')}</p>
+                    <button onClick={() => setRetryCount(c => c + 1)} className="mt-4 bg-primary-500 text-white font-black py-2.5 px-6 rounded-xl text-xs uppercase tracking-widest hover:scale-105 transition-all">
+                        {t('common.retry')}
+                    </button>
                 </div>
             ) : insight ? (
                 <>
@@ -114,16 +126,16 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
                             {isEchoLoading ? (
                                 <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
                             ) : isPlayingEcho ? (
-                                'Stop Echo'
+                                t('insight.stop_echo')
                             ) : (
-                                'Listen to Echo'
+                                t('insight.listen_echo')
                             )}
                         </button>
                         <button 
                             onClick={() => navigate('/live-talk')}
                             className="bg-primary-500 text-white font-black py-3 px-4 rounded-xl text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-lg shadow-primary-500/20"
                         >
-                            Live Voice Chat
+                            {t('insight.live_voice_chat')}
                         </button>
                     </div>
                 </>

@@ -12,8 +12,8 @@ const ContactPage: React.FC = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        const subject = `Contact Form - ${name}`;
-        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+        const subject = t('contact_extra.mail_subject', { name });
+        const body = `${t('contact_extra.mail_name')}: ${name}\n${t('contact_extra.mail_email')}: ${email}\n\n${t('contact_extra.mail_message')}:\n${message}`;
         window.location.href = `mailto:officialamanfoundation@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setIsSubmitted(true);
         setName('');
@@ -35,7 +35,7 @@ const ContactPage: React.FC = () => {
           "contactPoint": {
             "@type": "ContactPoint",
             "email": "officialamanfoundation@gmail.com",
-            "contactType": "Customer Support",
+            "contactType": t('contact_extra.contact_type'),
             "availableLanguage": ["English", "Hindi"]
           }
         }
@@ -46,7 +46,7 @@ const ContactPage: React.FC = () => {
         <SEOMeta
             title={t('seo.contact.title')}
             description={t('seo.contact.description')}
-            keywords={`contact Aman Digital Care, support, partnership, ${t('seo.keywords.default')}`}
+            keywords={`${t('contact_extra.keywords_prefix')}, ${t('seo.keywords.default')}`}
             canonicalUrl={`${baseUrl}/contact`}
             schema={contactSchema}
         />
@@ -69,18 +69,18 @@ const ContactPage: React.FC = () => {
                     {/* India Special Dedicated Counsellor Contact */}
                     <div className="bg-amber-50/60 dark:bg-amber-950/20 backdrop-blur-md p-8 rounded-xl shadow-soft mb-8 text-center border-2 border-amber-500/30">
                         <span className="text-3xl mb-2 block">👨‍⚕️</span>
-                        <h2 className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">India Dedicated Counselor</h2>
+                        <h2 className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">{t('contact_extra.counselor_heading')}</h2>
                         <p className="mt-2 text-base font-semibold text-base-800 dark:text-base-100">
-                            Amit Ji (Senior Counsellor & Support)
+                            {t('crisis.father_counsellor_title')}
                         </p>
                         <p className="mt-1 text-sm text-base-600 dark:text-base-300">
-                            Providing direct personal support & recovery guidance.
+                            {t('contact_extra.counselor_desc')}
                         </p>
                         <a 
                             href="tel:+919765383126" 
                             className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-full shadow-lg hover:scale-105 transition-all text-sm cursor-pointer"
                         >
-                            📞 Call +91-9765383126
+                            📞 {t('contact_extra.call', { number: '+91-9765383126' })}
                         </a>
                     </div>
 

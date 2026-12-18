@@ -61,14 +61,14 @@ const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     );
 };
 
-const PageLoader: React.FC = () => (
-  <div className="flex-grow w-full max-w-4xl mx-auto px-4 py-10 space-y-5" role="status" aria-label="Loading">
+const PageLoader: React.FC = () => { const { t } = useLocalization(); return (
+  <div className="flex-grow w-full max-w-4xl mx-auto px-4 py-10 space-y-5" role="status" aria-label={t('common.loading')}>
     <div className="skeleton h-10 w-2/3" />
     <div className="skeleton h-44 w-full" />
     <div className="grid grid-cols-2 gap-5"><div className="skeleton h-32" /><div className="skeleton h-32" /></div>
     <div className="skeleton h-24 w-full" />
   </div>
-);
+); };
 
 const NotFoundPage: React.FC = () => { const { t } = useLocalization(); return (
   <div className="flex-grow flex items-center justify-center px-4 py-24 text-center">
@@ -85,15 +85,15 @@ const NotFoundPage: React.FC = () => { const { t } = useLocalization(); return (
   </div>
 ); };
 
-const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
+const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => { const { t } = useLocalization(); return (
     <button
         onClick={onClick}
         className="hidden lg:flex fixed bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
-        aria-label="Crisis Support"
+        aria-label={t('common.crisis_support')}
     >
         <span className="font-black text-xl group-hover:animate-bounce">SOS</span>
     </button>
-);
+); };
 
 const AppContent: React.FC = () => {
   const { setLanguage, isLoaded } = useLocalization();
@@ -123,14 +123,14 @@ const AppContent: React.FC = () => {
   
   if (!isLoaded) {
     return (
-      <div className="flex flex-col min-h-screen bg-base-50 dark:bg-base-950 justify-center items-center">
+      <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#07050f] justify-center items-center">
         <PageLoader />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-base-50 dark:bg-base-950 text-base-900 dark:text-base-50 selection:bg-primary-500/30">
+    <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#07050f] text-base-900 dark:text-purple-50 selection:bg-primary-500/30">
       <div className="animated-gradient-bg"></div>
       <Suspense fallback={null}>
         {showLanguageModal && <LanguageModal onSelectLanguage={handleLanguageSelect} onClose={() => setShowLanguageModal(false)} />}

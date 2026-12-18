@@ -1,9 +1,9 @@
-import { ai } from './geminiService';
+import { generateContentWithRetry } from './geminiService';
 import { safeParse } from '../safeParse';
 
 // Chunked, versioned, cached AI translation for the 100+ non-bundled languages.
 // Bundled en/hi/es never come here (instant in useLocalization).
-export const LOCALE_VERSION = 'v3-2026-12-19';
+export const LOCALE_VERSION = 'v5-2026-12-19'; // bumped: garden + AI retry keys added
 
 function flatten(obj: any, prefix = '', out: Record<string,string> = {}) {
   for (const [k,v] of Object.entries(obj||{})) {
@@ -35,8 +35,8 @@ export const translateAll = async (source: object, targetLanguage: string, onPro
     for (let i=0;i<entries.length;i+=CHUNK) {
         const chunk = Object.fromEntries(entries.slice(i,i+CHUNK));
         try {
-            const prompt = `Translate every value of this JSON object into language code "${targetLanguage}". Keep keys and placeholders like {name} exactly. Brand names Aman/DASVORA and numbers 112/14416 unchanged. Respond ONLY with valid JSON.\n${JSON.stringify(chunk)}`;
-            const response = await ai.models.generateContent({ model:'gemini-3-flash-preview', contents: prompt, config:{ responseMimeType:'application/json' } });
+            const prompt = `Translate every value of this JSON object into language code "${targetLanguage}". Keep keys and placeholders like {name} exactly. Brand names Aman/DASVORA and numbers 112/14416/911 unchanged. Legal/medical text: translate faithfully, do not change meaning, obligations or numbers. Respond ONLY with valid JSON.\n${JSON.stringify(chunk)}`;
+            const response = await generateContentWithRetry({ model:'gemini-3-flash-preview', contents: prompt, config:{ responseMimeType:'application/json' } });
             const translated = JSON.parse(response.text?.trim() || '{}');
             for (const k of Object.keys(chunk)) if (typeof translated[k]==='string' && translated[k]) result[k]=translated[k];
             onProgress?.(unflatten(result));

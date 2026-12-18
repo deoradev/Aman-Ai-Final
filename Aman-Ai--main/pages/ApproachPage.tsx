@@ -15,18 +15,18 @@ const ApproachPage: React.FC = () => {
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How does AI help with addiction recovery?",
+        "name": t('approach.faq1_q'),
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Aman AI uses evidence-informed techniques like Cognitive Behavioral Therapy (CBT) and Mindfulness to provide 24/7 confidential support, helping individuals identify triggers and manage cravings in real-time."
+          "text": t('approach.faq1_a')
         }
       },
       {
         "@type": "Question",
-        "name": "Is there a free app for confidential mental health support?",
+        "name": t('approach.faq2_q'),
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Aman Digital Care is a completely free, non-profit initiative by the AMAN AI Foundation, designed to provide private mental health and addiction support globally."
+          "text": t('approach.faq2_a')
         }
       }
     ]
@@ -35,9 +35,9 @@ const ApproachPage: React.FC = () => {
   return (
     <>
       <SEOMeta
-        title="Our Evidence-Informed Approach | Free AI Addiction Support"
-        description="Learn how Aman AI combines clinical CBT, Mindfulness, and 20 years of rehabilitation expertise to provide free, confidential recovery support."
-        keywords="CBT app for recovery, mindfulness addiction tool, free mental health AI, confidential sobriety companion"
+        title={t('approach.seo_title')}
+        description={t('approach.seo_description')}
+        keywords={t('approach.seo_keywords')}
         canonicalUrl={`${baseUrl}/our-approach`}
         schema={faqSchema}
       />
@@ -54,13 +54,13 @@ const ApproachPage: React.FC = () => {
             <div className="space-y-16">
               
               <article>
-                <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 text-center mb-6">Built on Clinical Foundations</h2>
-                <p className="text-center text-lg text-base-700 dark:text-base-300 leading-relaxed mb-10">Our methodology bridges the gap between traditional clinical science and modern accessible technology.</p>
+                <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 text-center mb-6">{t('approach.clinical_title')}</h2>
+                <p className="text-center text-lg text-base-700 dark:text-base-300 leading-relaxed mb-10">{t('approach.clinical_intro')}</p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {[
-                    { title: "CBT Focus", text: "Transforming negative thought patterns into healthy cognitive behaviors through AI guidance." },
-                    { title: "Mindfulness", text: "MBSR-based techniques to build a gap between cravings and actions." },
-                    { title: "MI Strategy", text: "Strengthening internal motivation for lasting behavioral change." }
+                    { title: t('approach.cbt_title'), text: t('approach.cbt_text') },
+                    { title: t('approach.mindfulness_title'), text: t('approach.mindfulness_text') },
+                    { title: t('approach.mi_title'), text: t('approach.mi_text') }
                   ].map(method => (
                     <div key={method.title} className="bg-white/60 dark:bg-base-800/60 p-6 rounded-xl shadow-soft border-t-4 border-primary-400">
                       <h3 className="text-xl font-semibold text-base-800 dark:text-base-100 mb-2">{method.title}</h3>
@@ -72,24 +72,24 @@ const ApproachPage: React.FC = () => {
 
               {/* Semantic SEO Block for Google 'Freshness' and Context */}
               <div className="bg-white/40 dark:bg-base-800/40 p-10 rounded-3xl border border-base-200 dark:border-base-700">
-                <h2 className="text-2xl font-bold text-primary-600 mb-6">Aman AI: The Best Free Alternative to Paid Recovery Apps</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mb-6">{t('approach.alt_title')}</h2>
                 <div className="grid md:grid-cols-2 gap-8 text-base-700 dark:text-base-300">
                   <div>
-                    <h3 className="font-bold text-lg mb-2">Anonymous and Safe</h3>
-                    <p>Unlike many mental health apps, Aman Digital Care stores your personal data locally. We don't require your real identity to help you heal. This makes us the leading choice for confidential recovery.</p>
+                    <h3 className="font-bold text-lg mb-2">{t('approach.anonymous_title')}</h3>
+                    <p>{t('approach.anonymous_text')}</p>
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg mb-2">24/7 Availability</h3>
-                    <p>Craving doesn't wait for business hours. Our AI companion is ready to talk at 3 AM or 3 PM, providing immediate grounding exercises and emotional support when you need it most.</p>
+                    <h3 className="font-bold text-lg mb-2">{t('approach.availability_title')}</h3>
+                    <p>{t('approach.availability_text')}</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-white/60 dark:bg-base-800/60 p-8 rounded-xl shadow-soft text-center">
-                <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-4">Start Your Recovery Journey</h2>
-                <p className="text-lg text-base-700 dark:text-base-300 max-w-2xl mx-auto mb-6">Join thousands of others using evidence-based tools for a healthier life.</p>
+                <h2 className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-4">{t('approach.cta_title')}</h2>
+                <p className="text-lg text-base-700 dark:text-base-300 max-w-2xl mx-auto mb-6">{t('approach.cta_text')}</p>
                 <NavLink to="/programs" className="inline-block bg-primary-500 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-primary-600 transition-transform hover:scale-105 shadow-soft-lg">
-                    Browse Free Programs
+                    {t('approach.cta_button')}
                 </NavLink>
               </div>
 

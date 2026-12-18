@@ -9,6 +9,7 @@ import { CONVERSATION_SCENARIOS } from '../constants';
 import { ChatMessage, ConversationPracticeScenario, RolePlayPersona } from '../types';
 import SEOMeta from '../components/SEOMeta';
 import SimpleMarkdownRenderer from '../components/SimpleMarkdownRenderer';
+import { scenarioTitle, scenarioDescription, rolePersonaName, rolePersonaDescription } from '../utils';
 
 type Step = 'selection' | 'chat' | 'feedback';
 
@@ -26,8 +27,8 @@ const ConversationPracticePage: React.FC = () => {
 
     const handleEnd = (transcript: ChatMessage[]) => {
         sessionStorage.setItem('temp-transcript', JSON.stringify(transcript));
-        sessionStorage.setItem('temp-scenario', selectedScenario?.title || '');
-        sessionStorage.setItem('temp-persona', selectedPersona?.name || '');
+        sessionStorage.setItem('temp-scenario', selectedScenario ? scenarioTitle(t, selectedScenario) : '');
+        sessionStorage.setItem('temp-persona', selectedPersona ? rolePersonaName(t, selectedPersona) : '');
         setStep('feedback');
     };
 
@@ -91,10 +92,10 @@ const SelectionScreen: React.FC<{ onStart: (scenario: ConversationPracticeScenar
             </div>
             <div className="space-y-4">
                 {CONVERSATION_SCENARIOS.map(scenario => (
-                    <div key={scenario.id} className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
+                    <div key={scenario.id} className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
                         <button onClick={() => setExpandedScenario(expandedScenario === scenario.id ? null : scenario.id)} className="w-full text-left p-6">
-                            <h2 className="text-xl font-bold text-primary-500">{scenario.title}</h2>
-                            <p className="text-base-600 dark:text-base-300 mt-1">{scenario.description}</p>
+                            <h2 className="text-xl font-bold text-primary-500">{scenarioTitle(t, scenario)}</h2>
+                            <p className="text-base-600 dark:text-base-300 mt-1">{scenarioDescription(t, scenario)}</p>
                         </button>
                         {expandedScenario === scenario.id && (
                             <div className="p-6 bg-base-50/50 dark:bg-base-900/30 border-t border-base-200 dark:border-base-700">
@@ -104,8 +105,8 @@ const SelectionScreen: React.FC<{ onStart: (scenario: ConversationPracticeScenar
                                         <button key={persona.id} onClick={() => onStart(scenario, persona)} className="text-left p-4 bg-base-100 dark:bg-base-700/50 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/40 hover:ring-2 hover:ring-primary-500 transition-all flex items-center gap-3">
                                             <span className="text-2xl">{persona.icon}</span>
                                             <div>
-                                                <p className="font-bold text-base-800 dark:text-base-100">{persona.name}</p>
-                                                <p className="text-sm text-base-600 dark:text-base-400">{persona.description}</p>
+                                                <p className="font-bold text-base-800 dark:text-base-100">{rolePersonaName(t, persona)}</p>
+                                                <p className="text-sm text-base-600 dark:text-base-400">{rolePersonaDescription(t, persona)}</p>
                                             </div>
                                         </button>
                                     ))}
@@ -144,10 +145,16 @@ const ChatScreen: React.FC<{
         const startConversation = async () => {
             setIsLoading(true);
             try {
-                const stream = await chatSessionRef.current!.sendMessageStream({ message: "Hello." });
                 let fullText = "";
-                for await (const chunk of stream) {
-                    fullText += chunk.text;
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const stream = await chatSessionRef.current!.sendMessageStream({ message: "Hello." });
+                        for await (const chunk of stream) fullText += chunk.text;
+                        break;
+                    } catch (e) {
+                        if (fullText || attempt === 1) throw e;
+                        await new Promise(r => setTimeout(r, 900));
+                    }
                 }
                 setMessages([{ role: 'model', text: fullText }]);
             } catch (error) {
@@ -176,18 +183,24 @@ const ChatScreen: React.FC<{
         
         try {
             if (!chatSessionRef.current) throw new Error("Chat session not initialized.");
-            const stream = await chatSessionRef.current.sendMessageStream({ message: textToSend });
-            let fullText = "";
-            for await (const chunk of stream) {
-                fullText += chunk.text;
-                setMessages(prev => {
-                    const newMessages = [...prev];
-                    const last = newMessages[newMessages.length - 1];
-                    if (last && last.role === 'model' && !last.isError) {
-                        last.text = fullText;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                let fullText = "";
+                try {
+                    const stream = await chatSessionRef.current.sendMessageStream({ message: textToSend });
+                    for await (const chunk of stream) {
+                        fullText += chunk.text;
+                        setMessages(prev => {
+                            const newMessages = [...prev];
+                            const last = newMessages[newMessages.length - 1];
+                            if (last && last.role === 'model' && !last.isError) last.text = fullText;
+                            return newMessages;
+                        });
                     }
-                    return newMessages;
-                });
+                    break;
+                } catch (e) {
+                    if (fullText || attempt === 1) throw e;
+                    await new Promise(r => setTimeout(r, 900));
+                }
             }
         } catch (error) {
             console.error("Error sending message:", error);
@@ -210,13 +223,13 @@ const ChatScreen: React.FC<{
     };
 
     return (
-        <div className="max-w-2xl mx-auto flex flex-col h-[calc(100vh-10rem)] bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft-lg overflow-hidden border border-base-200 dark:border-base-700">
+        <div className="max-w-2xl mx-auto flex flex-col h-[calc(100vh-10rem)] aman-card rounded-2xl shadow-soft-lg overflow-hidden border border-base-200 dark:border-base-700">
             <div className="p-4 border-b border-base-200 dark:border-base-700 text-center relative">
                  <button onClick={onBack} className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-500 hover:text-primary-700 text-sm font-semibold">
                     &larr; {t('conversation_practice.back_to_scenarios')}
                 </button>
-                <h2 className="text-lg font-bold text-primary-600 dark:text-primary-400">{scenario.title}</h2>
-                <p className="text-xs text-base-500 dark:text-base-400">w/ {persona.name}</p>
+                <h2 className="text-lg font-bold text-primary-600 dark:text-primary-400">{scenarioTitle(t, scenario)}</h2>
+                <p className="text-xs text-base-500 dark:text-base-400">{t('conversation_extra.with_persona', { name: rolePersonaName(t, persona) })}</p>
             </div>
             <div className="flex-grow p-4 overflow-y-auto bg-base-50/50 dark:bg-base-900/30" role="log" aria-live="polite">
                 <div className="space-y-4">
@@ -243,7 +256,7 @@ const ChatScreen: React.FC<{
             <div className="p-4 bg-white/80 dark:bg-base-800/80 border-t border-base-200 dark:border-base-700">
                 <div className="flex items-center space-x-2">
                     <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={handleKeyPress} placeholder={t('chatbot.placeholder')} disabled={isLoading || !isOnline} className="flex-grow px-4 py-2 bg-base-100 dark:bg-base-700 border border-base-300 dark:border-base-600 text-base-800 dark:text-white rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500" />
-                    <button onClick={handleSend} disabled={isLoading || input.trim() === '' || !isOnline} className="bg-primary-500 text-white p-3 rounded-full hover:bg-primary-600 disabled:bg-base-400 dark:disabled:bg-base-600 transition-colors" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg></button>
+                    <button onClick={handleSend} disabled={isLoading || input.trim() === '' || !isOnline} className="bg-primary-500 text-white p-3 rounded-full hover:bg-primary-600 disabled:bg-base-400 dark:disabled:bg-base-600 transition-colors" aria-label={t('common.send')}><svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg></button>
                 </div>
                  <div className="text-center mt-3">
                     <button onClick={() => onEnd(messages)} disabled={isLoading} className="text-sm font-semibold text-primary-600 hover:underline disabled:opacity-50">
@@ -281,8 +294,8 @@ const FeedbackScreen: React.FC<{ onRestart: () => void }> = ({ onRestart }) => {
                 const improveMatch = response.match(/\*\*Things to Try Next Time\*\*\n([\s\S]*)/);
                 
                 setFeedback({
-                    well: wellMatch ? wellMatch[1].trim() : "Great job practicing!",
-                    improve: improveMatch ? improveMatch[1].trim() : "Keep up the great work."
+                    well: wellMatch ? wellMatch[1].trim() : t('conversation_extra.fallback_well'),
+                    improve: improveMatch ? improveMatch[1].trim() : t('conversation_extra.fallback_improve')
                 });
             } catch (err) {
                 console.error("Error getting feedback:", err);
@@ -298,7 +311,7 @@ const FeedbackScreen: React.FC<{ onRestart: () => void }> = ({ onRestart }) => {
     }, [t, language]);
 
     return (
-        <div className="max-w-2xl mx-auto bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft-lg p-6 border border-base-200 dark:border-base-700">
+        <div className="max-w-2xl mx-auto aman-card rounded-2xl shadow-soft-lg p-6 border border-base-200 dark:border-base-700">
             <h2 className="text-2xl font-bold text-primary-500 mb-4 text-center">{t('conversation_practice.feedback_title')}</h2>
             {isLoading && (
                 <div className="flex justify-center items-center space-x-2 py-8">
@@ -314,14 +327,14 @@ const FeedbackScreen: React.FC<{ onRestart: () => void }> = ({ onRestart }) => {
                     <div className="bg-accent-50 dark:bg-accent-900/20 p-4 rounded-lg border-l-4 border-accent-500">
                         <div className="flex items-center gap-3 mb-2">
                            <span className="text-2xl">👍</span>
-                           <h3 className="text-lg font-bold text-accent-800 dark:text-accent-200">What Went Well</h3>
+                           <h3 className="text-lg font-bold text-accent-800 dark:text-accent-200">{t('conversation_extra.feedback_well')}</h3>
                         </div>
                         <SimpleMarkdownRenderer content={feedback.well} />
                     </div>
                      <div className="bg-secondary-50 dark:bg-secondary-900/20 p-4 rounded-lg border-l-4 border-secondary-500">
                         <div className="flex items-center gap-3 mb-2">
                             <span className="text-2xl">💡</span>
-                            <h3 className="text-lg font-bold text-secondary-800 dark:text-secondary-200">Things to Try Next Time</h3>
+                            <h3 className="text-lg font-bold text-secondary-800 dark:text-secondary-200">{t('conversation_extra.feedback_improve')}</h3>
                         </div>
                         <SimpleMarkdownRenderer content={feedback.improve} />
                     </div>

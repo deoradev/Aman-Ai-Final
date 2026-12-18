@@ -3,7 +3,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { useAuth } from '../hooks/useAuth';
 import { LiveServerMessage, Modality, Type, FunctionDeclaration } from '@google/genai';
-import { ai } from '../services/geminiService';
+import { createLiveClient, LIVE_MODEL } from '../services/geminiService';
 import { MoodEntry } from '../types';
 import { buildLiveTalkSystemInstruction, createBlob, decode, decodeAudioData, getPlaybackAudioContext } from '../utils';
 import { safeParse } from '../safeParse';
@@ -148,7 +148,7 @@ const LiveTalkPage: React.FC = () => {
 
     try {
       const systemInstruction = buildLiveTalkSystemInstruction(t);
-      if (!systemInstruction) throw new Error("Could not build system instruction. Are you enrolled in a program?");
+      if (!systemInstruction) throw new Error(t('live_extra.not_enrolled'));
       
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -157,7 +157,7 @@ const LiveTalkPage: React.FC = () => {
       outputAudioContextRef.current = playbackCtx; // Reuse the already resumed playback context
       
       if (!inputAudioContextRef.current.audioWorklet) {
-        throw new Error("AudioWorklet not supported in this browser.");
+        throw new Error(t('live_extra.audio_worklet_unsupported'));
       }
       
       // Load AudioWorklet via Blob URL for maximum reliability
@@ -270,7 +270,7 @@ const LiveTalkPage: React.FC = () => {
         },
         onerror: (e: any) => {
             console.error("Live API Error:", e);
-            setError("Connection failed. Please check your microphone and network.");
+            setError(t('live_extra.connection_failed'));
             cleanup();
         },
         onclose: () => {
@@ -278,8 +278,11 @@ const LiveTalkPage: React.FC = () => {
         },
       };
 
-      sessionPromiseRef.current = ai.live.connect({
-        model: 'gemini-2.5-flash-native-audio-preview-12-2025',
+      // Voice = WebSocket to Google with a single-use ephemeral token
+      // minted by our server; it cannot ride the HTTP proxy.
+      const liveClient = await createLiveClient();
+      sessionPromiseRef.current = liveClient.live.connect({
+        model: LIVE_MODEL,
         callbacks,
         config: {
           responseModalities: [Modality.AUDIO],
@@ -293,9 +296,10 @@ const LiveTalkPage: React.FC = () => {
         },
       });
 
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      setError(err instanceof Error ? err.message : t('live_talk.error_mic'));
+      const isMic = err?.name === 'NotAllowedError' || err?.name === 'NotFoundError' || err?.name === 'NotReadableError';
+      setError(isMic ? t('live_talk.error_mic') : (err?.message && err.message !== t('live_extra.not_enrolled') && !String(err.message).startsWith('live-token') ? err.message : t('ai.error_retry')));
       cleanup();
       setStatus('error');
     }
@@ -312,7 +316,7 @@ const LiveTalkPage: React.FC = () => {
             <h1 className="text-4xl font-extrabold text-primary-600 dark:text-primary-400">{t('live_talk.title')}</h1>
             <p className="mt-3 text-lg text-base-600 dark:text-base-300">{t('live_talk.subtitle')}</p>
           </div>
-          <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
+          <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
             <div className="p-6 text-center">
                 <VoiceVisualizer audioData={audioData} isUserSpeaking={isUserSpeaking} isAISpeaking={isAISpeaking} />
                 <div className="mt-4">
@@ -366,7 +370,14 @@ const LiveTalkPage: React.FC = () => {
                         </button>
                     )}
                 </div>
-                {error && <p className="text-warning-500 mt-4 font-semibold">{error}</p>}
+                {error && (
+                    <div className="mt-4">
+                        <p className="text-warning-500 font-semibold">{error}</p>
+                        <button onClick={handleStart} disabled={!isOnline} className="mt-3 bg-primary-500 text-white font-bold py-2 px-6 rounded-full hover:bg-primary-600 transition-all disabled:bg-base-400">
+                            {t('common.retry')}
+                        </button>
+                    </div>
+                )}
                 {!isOnline && !isSessionActive && <p className="text-warning-500 mt-4">{t('offline.feature_unavailable')}</p>}
             </div>
             {transcriptions.length > 0 && (

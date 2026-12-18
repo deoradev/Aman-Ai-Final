@@ -115,7 +115,7 @@ const VoicePost: React.FC<{ post: CommunityPost }> = ({ post }) => {
 };
 
 const CommunityPage: React.FC = () => {
-    const { t } = useLocalization();
+    const { t, language } = useLocalization();
     const { getScopedKey } = useAuth();
     const { showToast } = useToast();
     const [posts, setPosts] = useState<CommunityPost[]>([]);
@@ -271,7 +271,7 @@ const CommunityPage: React.FC = () => {
         setPhotoError('');
 
         if (file.size > 5 * 1024 * 1024) { // 5MB limit
-            setPhotoError('Image is too large. Please select an image under 5MB.');
+            setPhotoError(t('community_extra.image_too_large'));
             return;
         }
 
@@ -282,7 +282,7 @@ const CommunityPage: React.FC = () => {
             addPost('photo', base64String);
         };
         reader.onerror = () => {
-            setPhotoError('Failed to read the image file.');
+            setPhotoError(t('community_extra.image_read_failed'));
         };
         event.target.value = '';
     };
@@ -353,7 +353,7 @@ const CommunityPage: React.FC = () => {
                                         <div className="w-2 h-2 bg-red-500 rounded-full"></div>
                                         Recording...
                                     </span>
-                                    <button onClick={handleStopRecording} className="bg-white dark:bg-base-800 text-red-500 px-4 py-2 rounded-xl font-bold text-xs shadow-sm uppercase tracking-wider">Stop</button>
+                                    <button onClick={handleStopRecording} className="bg-white dark:bg-base-800 text-red-500 px-4 py-2 rounded-xl font-bold text-xs shadow-sm uppercase tracking-wider">{t('community.stop_recording')}</button>
                                 </div>
                             ) : (
                                 <div className="flex gap-2 px-2 pb-2">
@@ -435,7 +435,7 @@ const CommunityPage: React.FC = () => {
                                                 </div>
                                                 <div>
                                                     <p className="font-bold text-sm text-base-900 dark:text-base-100 leading-none">{t('community.anonymous_user')}</p>
-                                                    <p className="text-[10px] font-bold text-base-400 uppercase tracking-wider mt-1">{formatTimeAgo(post.timestamp, t)}</p>
+                                                    <p className="text-[10px] font-bold text-base-400 uppercase tracking-wider mt-1">{formatTimeAgo(post.timestamp, t, language)}</p>
                                                 </div>
                                             </div>
                                             <button onClick={() => setReportingPostId(post.id)} className="text-base-300 hover:text-warning-500 p-2 rounded-full hover:bg-base-50 dark:hover:bg-base-800 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label={t('community.report_post')}>

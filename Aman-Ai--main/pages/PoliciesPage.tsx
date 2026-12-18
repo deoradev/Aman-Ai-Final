@@ -3,16 +3,16 @@ import { NavLink } from 'react-router-dom';
 import { useLocalization } from '../hooks/useLocalization';
 import SEOMeta from '../components/SEOMeta';
 
-const PolicyCard: React.FC<{ to: string; title: string; description: string }> = ({ to, title, description }) => (
+const PolicyCard: React.FC<{ to: string; title: string; description: string }> = ({ to, title, description }) => { const { t } = useLocalization(); return (
     <NavLink 
         to={to} 
-        className="block p-6 bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-xl shadow-soft transform hover:-translate-y-1 transition-transform duration-300"
+        className="block p-6 aman-card rounded-xl shadow-soft transform hover:-translate-y-1 transition-transform duration-300"
     >
         <h3 className="text-xl font-bold text-primary-600 dark:text-primary-400">{title}</h3>
         <p className="mt-2 text-base-600 dark:text-base-300">{description}</p>
-        <span className="mt-4 inline-block font-semibold text-primary-500">Read More &rarr;</span>
+        <span className="mt-4 inline-block font-semibold text-primary-500">{t('common.read_more')} &rarr;</span>
     </NavLink>
-);
+); };
 
 const PoliciesPage: React.FC = () => {
   const { t } = useLocalization();

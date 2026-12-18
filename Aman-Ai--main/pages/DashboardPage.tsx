@@ -3,11 +3,10 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { Program, DailyChallenge, MoodEntry, JournalEntry, Goal, Resource, Milestone, WellnessEntry, PreventionPlan } from '../types';
 import { useLocalization } from '../hooks/useLocalization';
 import { useAuth } from '../hooks/useAuth';
-import { getSuggestedResource, getJournalReflection } from '../services/geminiService';
 import Chatbot from '../components/Chatbot';
 import { PERSONAS, RESOURCES } from '../constants';
 import SEOMeta from '../components/SEOMeta';
-import { calculateJournalStreak, getUserName, calculateMilestones } from '../utils';
+import { calculateJournalStreak, getUserName, calculateMilestones, programName, personaName, milestoneTitle } from '../utils';
 import { safeParse } from '../safeParse';
 import GrowthGarden from '../components/GrowthGarden';
 import SponsorInsightCard from '../components/AIInsightCard';
@@ -35,11 +34,85 @@ const ProgressRing: React.FC<{ percentage: number; day: number }> = ({ percentag
             />
         </svg>
         <div className="absolute flex flex-col items-center">
-            <span className="text-3xl font-black text-base-900 dark:text-white tracking-tighter">{day}</span>
-            <span className="text-[10px] uppercase font-black text-base-500 tracking-widest">{t('dash.day')}</span>
+            <span className="text-3xl font-black text-white tracking-tighter">{day}</span>
+            <span className="text-[10px] uppercase font-black text-purple-200/70 tracking-widest">{t('dash.day')}</span>
         </div>
     </div>
 ); };
+
+/* Classy dark sidebar (desktop) — grouped nav, active pill, pink accent. */
+const SIDEBAR_GROUPS: { titleKey: string; items: { to: string; labelKey: string; dot: string }[] }[] = [
+  { titleKey: 'nav.spaces', items: [
+    { to: '/', labelKey: 'nav.home', dot: 'bg-fuchsia-400' },
+    { to: '/talk', labelKey: 'nav.talk', dot: 'bg-pink-400' },
+    { to: '/dashboard', labelKey: 'nav.today', dot: 'bg-violet-400' },
+    { to: '/programs', labelKey: 'nav.journey', dot: 'bg-purple-400' },
+    { to: '/resources', labelKey: 'nav.support', dot: 'bg-fuchsia-300' },
+  ]},
+  { titleKey: 'nav.features', items: [
+    { to: '/live-talk', labelKey: 'nav.live_talk', dot: 'bg-pink-500' },
+    { to: '/toolkit', labelKey: 'nav.toolkit', dot: 'bg-violet-500' },
+    { to: '/analytics', labelKey: 'nav.analytics', dot: 'bg-purple-500' },
+    { to: '/prevention-plan', labelKey: 'nav.prevention_plan', dot: 'bg-fuchsia-500' },
+    { to: '/profile', labelKey: 'nav.account', dot: 'bg-pink-300' },
+  ]},
+];
+
+const DashboardSidebar: React.FC = () => {
+  const { t } = useLocalization();
+  return (
+    <aside className="hidden lg:block lg:col-span-2">
+      <div className="sticky top-28 rounded-[1.75rem] border border-purple-300/15 bg-purple-500/[0.07] p-4 backdrop-blur-2xl">
+        {SIDEBAR_GROUPS.map((group) => (
+          <div key={group.titleKey} className="mb-5 last:mb-1">
+            <p className="px-3 pb-2 text-[10px] font-black uppercase tracking-[0.28em] text-purple-200/50">{t(group.titleKey)}</p>
+            <nav className="space-y-1">
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold transition-all duration-300 hover:translate-x-0.5 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 text-white shadow-lg shadow-fuchsia-900/40'
+                        : 'text-purple-100/70 hover:bg-white/5 hover:text-white'
+                    }`
+                  }
+                >
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${item.dot}`} />
+                  <span className="truncate">{t(item.labelKey)}</span>
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        ))}
+      </div>
+    </aside>
+  );
+};
+
+/* Minimal 7-day bar chart card (mood / journal). */
+const WeekBars: React.FC<{ title: string; values: number[]; max: number; accent: string }> = ({ title, values, max, accent }) => (
+  <section className="rounded-[1.75rem] border border-purple-300/15 bg-purple-500/[0.07] p-6 backdrop-blur-2xl transition-transform duration-500 hover:-translate-y-1">
+    <h3 className="text-[11px] font-black uppercase tracking-[0.24em] text-purple-200/60">{title}</h3>
+    <div className="mt-5 flex h-24 items-end gap-2">
+      {values.map((v, i) => (
+        <div key={i} className="flex flex-1 flex-col items-center gap-2">
+          <div className="flex h-20 w-full items-end overflow-hidden rounded-full bg-white/5">
+            <div
+              className={`w-full rounded-full bg-gradient-to-t ${accent} transition-all duration-1000`}
+              style={{ height: `${Math.max(6, (v / Math.max(max, 1)) * 100)}%` }}
+            />
+          </div>
+          <span className="text-[9px] font-bold text-purple-200/50">
+            {new Date(Date.now() - (6 - i) * 86400000).toLocaleDateString(undefined, { weekday: 'narrow' })}
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -135,49 +208,64 @@ const DashboardPage: React.FC = () => {
     localStorage.setItem(getScopedKey('persona'), personaId);
   };
 
-  const userDisplayName = currentUser ? getUserName(currentUser) : t('utils.user_name.guest');
+  const userDisplayName = currentUser ? getUserName(currentUser, t('common.user')) : t('utils.user_name.guest');
 
   if (!program) return null;
 
   return (
     <>
-      <SEOMeta title="Wellness Command Center | Aman AI" description="Confidential digital therapeutic dashboard." noIndex={true} />
+      <SEOMeta title={t('dashboard_extra.seo_title')} description={t('dashboard_extra.seo_description')} noIndex={true} />
       <PullToRefresh onRefresh={() => window.location.reload()}>
-        <div className="min-h-screen py-10 px-4 lg:px-8 dark:bg-base-950 transition-colors duration-500">
+        <div className="min-h-screen py-8 px-3 sm:px-5 lg:px-8 bg-[#07050f] text-white transition-colors duration-500" style={{backgroundImage:"radial-gradient(900px 500px at 15% -5%, rgba(124,58,237,.28), transparent 60%), radial-gradient(800px 480px at 90% 0%, rgba(236,72,153,.16), transparent 55%)"}}>
           <div className="container mx-auto">
             {/* Forbes-Class Header Section */}
             <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-8 animate-fade-in-up">
               <div>
-                <h1 className="text-5xl md:text-6xl font-black text-base-900 dark:text-white leading-none tracking-tighter">
+                <h1 className="text-5xl md:text-6xl font-black text-white leading-none tracking-tighter">
                   {getGreeting(t)}, <span className="text-primary-500">{userDisplayName}</span>
                 </h1>
                 <div className="flex items-center gap-3 mt-4">
                     <span className="px-3 py-1 bg-primary-500/10 text-primary-600 dark:text-primary-400 text-[10px] font-black uppercase tracking-[0.2em] rounded-full border border-primary-500/20">
-                        {program.name} Journey
+                        {t('dashboard_extra.program_journey', { program: programName(t, program) })}
                     </span>
                     <span className="w-1.5 h-1.5 rounded-full bg-base-300"></span>
-                    <span className="text-xs font-bold text-base-500 italic">Day {currentDay} of 90</span>
+                    <span className="text-xs font-bold text-purple-200/70 italic">{t('dashboard_extra.day_of_90', { day: currentDay })}</span>
                 </div>
               </div>
-              <div className="bg-white/40 dark:bg-base-900/40 backdrop-blur-3xl p-5 rounded-[2.5rem] glass-card aman-rise shadow-soft-lg border border-white/20 dark:border-base-800 flex items-center gap-8 group">
+              <div className="bg-purple-500/[0.08] backdrop-blur-3xl p-5 rounded-[2.5rem] glass-card aman-rise shadow-soft-lg border border-purple-300/15 flex items-center gap-8 group">
                 <ProgressRing percentage={(currentDay/90)*100} day={currentDay} />
-                <div className="border-l border-base-200 dark:border-base-700 h-16" />
+                <div className="border-l border-purple-300/15 h-16" />
                 <div className="text-center pr-6">
                     <p className="text-4xl font-black text-primary-500 tracking-tighter group-hover:scale-110 transition-transform">{journalStreak}</p>
-                    <p className="text-[10px] uppercase font-black text-base-400 tracking-widest mt-1">{t('dash.streak')}</p>
+                    <p className="text-[10px] uppercase font-black text-purple-200/60 tracking-widest mt-1">{t('dash.streak')}</p>
                 </div>
               </div>
             </header>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              <div className="lg:col-span-8 space-y-10">
+            {/* Hero stat — streak as the balance-card centrepiece */}
+            <section className="relative mb-8 overflow-hidden rounded-[2rem] border border-fuchsia-300/20 p-7 sm:p-9 animate-fade-in-up"
+              style={{ background: 'linear-gradient(120deg, rgba(88,28,135,.85), rgba(147,51,234,.55) 45%, rgba(219,39,119,.55))' }}>
+              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-fuchsia-400/30 blur-3xl" />
+              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-fuchsia-100/80">{t('dash.streak')}</p>
+              <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
+                <span className="text-6xl sm:text-7xl font-black leading-none tracking-tighter text-white">{journalStreak}</span>
+                <span className="pb-2 text-sm font-bold text-fuchsia-100/90">{t('garden.stat_day', { day: currentDay })} · {t('garden.stat_challenges', { count: completedChallengesCount })}</span>
+              </div>
+              <div className="mt-5 h-2 overflow-hidden rounded-full bg-black/30">
+                <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-300 to-pink-400 transition-all duration-1000" style={{ width: `${Math.min(100, (currentDay / 90) * 100)}%` }} />
+              </div>
+            </section>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8">
+              <DashboardSidebar />
+              <div className="lg:col-span-6 space-y-8 min-w-0">
                 {newMilestones.map(m => (
                     <div key={m.id} className="animate-enter bg-gradient-to-r from-primary-500 to-primary-600 text-white p-8 rounded-[2rem] shadow-2xl flex items-center gap-8 border-b-8 border-primary-700 relative overflow-hidden group">
-                        <div className="absolute -right-10 -bottom-10 text-white/10 text-9xl font-black rotate-12 group-hover:rotate-45 transition-transform duration-1000 uppercase select-none">Top</div>
+                        <div className="absolute -right-10 -bottom-10 text-white/10 text-9xl font-black rotate-12 group-hover:rotate-45 transition-transform duration-1000 uppercase select-none">{t('dashboard_extra.top')}</div>
                         <span className="text-7xl filter drop-shadow-2xl">{m.icon}</span>
                         <div className="relative z-10">
                             <p className="text-[10px] uppercase font-black tracking-[0.3em] text-white/70">{t('dash.milestone')}</p>
-                            <h2 className="text-3xl font-black tracking-tight mt-1">{m.title}</h2>
+                            <h2 className="text-3xl font-black tracking-tight mt-1">{milestoneTitle(t, m)}</h2>
                             <div className="flex gap-4 mt-4">
                                 <button onClick={() => {
                                     const seen = safeParse(localStorage.getItem(getScopedKey('seenMilestones')), []);
@@ -191,23 +279,24 @@ const DashboardPage: React.FC = () => {
                 ))}
 
                 {/* Persona Switcher Section */}
-                <section className="bg-white/40 dark:bg-base-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] glass-card aman-rise aman-rise-1 shadow-soft border border-white/20 dark:border-base-800">
+                <section className="bg-purple-500/[0.08] backdrop-blur-xl p-8 rounded-[2.5rem] glass-card aman-rise aman-rise-1 shadow-soft border border-purple-300/15">
                     <h2 className="text-xs font-black text-primary-500 uppercase tracking-[0.3em] mb-6">{t('dashboard.persona.title')}</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {PERSONAS.map(p => (
                             <button 
                                 key={p.id}
                                 onClick={() => handlePersonaChange(p.id)}
-                                className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-3 ${selectedPersona === p.id ? 'bg-primary-500 border-primary-500 text-white shadow-xl shadow-primary-500/30 scale-105' : 'bg-white/50 dark:bg-base-800/50 border-transparent hover:border-primary-300 text-base-600 dark:text-base-400'}`}
+                                className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-3 ${selectedPersona === p.id ? 'bg-primary-500 border-primary-500 text-white shadow-xl shadow-primary-500/30 scale-105' : 'bg-white/50 dark:bg-base-800/50 border-transparent hover:border-primary-300 text-base-600 dark:text-purple-200/60'}`}
                             >
                                 <div className="text-2xl" dangerouslySetInnerHTML={{ __html: p.icon }} />
-                                <span className="text-[10px] font-black uppercase tracking-widest text-center leading-tight">{p.name}</span>
+                                <span className="text-[10px] font-black uppercase tracking-widest text-center leading-tight">{personaName(t, p)}</span>
                             </button>
                         ))}
                     </div>
                 </section>
 
                 <TodayFocus
+                    programId={program.id}
                     dailyChallenge={dailyChallenge}
                     isChallengeCompleted={isChallengeCompleted}
                     onCompleteChallenge={() => {
@@ -226,32 +315,56 @@ const DashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                     <SponsorInsightCard moods={moodHistory} journalEntries={journalEntries} journalStreak={journalStreak} userName={userDisplayName} currentDay={currentDay} completedChallenges={completedChallengesCount} />
-                    <ClinicalSyncCard moods={moodHistory} journals={journalEntries} programName={program.name} />
+                    <ClinicalSyncCard moods={moodHistory} journals={journalEntries} programName={programName(t, program)} />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
-                    <section className="bg-white/30 dark:bg-base-900/30 backdrop-blur-3xl p-8 rounded-[2rem] glass-card aman-rise aman-rise-2 shadow-soft border border-white/20 dark:border-base-800">
-                        <h2 className="text-xs font-black text-base-400 uppercase tracking-[0.3em] mb-6">{t('dash.garden')}</h2>
-                        <GrowthGarden day={currentDay} journalStreak={journalStreak} completedChallenges={completedChallengesCount} />
+                    <section className="bg-purple-500/[0.07] backdrop-blur-3xl p-8 rounded-[2rem] glass-card aman-rise aman-rise-2 shadow-soft border border-purple-300/15">
+                        <h2 className="text-xl font-black text-white tracking-tight">{t('garden.title')}</h2>
+                        <p className="mt-1 mb-6 text-sm font-medium text-purple-200/70">{t('garden.subtitle')}</p>
+                        <GrowthGarden day={currentDay} journalStreak={journalStreak} completedChallenges={completedChallengesCount} journalCount={journalEntries.length} moodCount={moodHistory.length} />
                     </section>
                 </div>
 
-                <section ref={journalSectionRef} className="bg-white/50 dark:bg-base-900/50 backdrop-blur-3xl p-10 rounded-[2.5rem] glass-card aman-rise aman-rise-3 shadow-soft border border-white/20 dark:border-base-800">
-                    <h2 className="text-3xl font-black text-base-900 dark:text-white tracking-tighter mb-8">{t('dash.reflection')}</h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <WeekBars
+                        title={t('dash.mood_week')}
+                        max={3}
+                        accent="from-violet-600 to-fuchsia-400"
+                        values={Array.from({ length: 7 }).map((_, i) => {
+                            const d = new Date(Date.now() - (6 - i) * 86400000).toISOString().split('T')[0];
+                            const m = moodHistory.find((x) => x.date === d);
+                            return m ? (m.mood === 'happy' ? 3 : m.mood === 'neutral' ? 2 : 1) : 0;
+                        })}
+                    />
+                    <WeekBars
+                        title={t('dash.journal_week')}
+                        max={1}
+                        accent="from-fuchsia-600 to-pink-400"
+                        values={Array.from({ length: 7 }).map((_, i) => {
+                            const d = new Date(Date.now() - (6 - i) * 86400000).toISOString().split('T')[0];
+                            return journalEntries.some((x) => x.date === d) ? 1 : 0;
+                        })}
+                    />
+                </div>
+
+                <section ref={journalSectionRef} className="bg-purple-500/[0.09] backdrop-blur-3xl p-10 rounded-[2.5rem] glass-card aman-rise aman-rise-3 shadow-soft border border-purple-300/15">
+                    <h2 className="text-3xl font-black text-white tracking-tighter mb-8">{t('dash.reflection')}</h2>
                     <textarea 
                         value={journalText}
                         onChange={(e) => setJournalText(e.target.value)}
-                        placeholder="Write your private thoughts here. Stored only on your device."
+                        placeholder={t('dashboard_extra.journal_placeholder')}
                         rows={5}
-                        className="w-full p-6 border border-base-200 dark:border-base-700 rounded-3xl focus:ring-8 focus:ring-primary-500/10 bg-white/40 dark:bg-base-900/40 text-base-800 dark:text-white transition-all text-lg leading-relaxed"
+                        className="w-full p-6 border border-purple-300/15 rounded-3xl focus:ring-8 focus:ring-primary-500/10 bg-purple-500/[0.08] text-base-800 dark:text-white transition-all text-lg leading-relaxed"
                     />
                     <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
                         <div className="flex items-center gap-3">
                             <div className="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></div>
-                            <span className="text-[10px] font-black text-base-400 uppercase tracking-widest">{t('dash.encryption')}</span>
+                            <span className="text-[10px] font-black text-purple-200/60 uppercase tracking-widest">{t('dash.encryption')}</span>
                         </div>
                         <button onClick={handleSaveJournal} className="w-full sm:w-auto bg-base-900 text-white dark:bg-base-100 dark:text-base-900 font-black py-4 px-12 rounded-2xl hover:bg-primary-500 hover:text-white transition-all shadow-xl hover:-translate-y-1 active:scale-95 text-xs uppercase tracking-[0.2em]">
-                             {isJournalSaved ? 'Entry Secured ✓' : 'Lock Entry'}
+                             {isJournalSaved ? t('dashboard_extra.entry_secured') : t('dashboard_extra.lock_entry')}
                         </button>
                     </div>
                 </section>

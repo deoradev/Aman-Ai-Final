@@ -126,7 +126,7 @@ const SoberCirclePage: React.FC = () => {
                             {status === 'success' && (
                                 <div className="animate-fade-in">
                                     {results?.text && (
-                                        <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft mb-6">
+                                        <div className="aman-card p-6 rounded-2xl shadow-soft mb-6">
                                             <h2 className="text-xl font-bold text-primary-500 mb-2">{t('sober_circle_page.ai_summary_title')}</h2>
                                             <p className="text-base-700 dark:text-base-300 whitespace-pre-wrap">{results.text}</p>
                                         </div>
@@ -135,7 +135,7 @@ const SoberCirclePage: React.FC = () => {
                                     {mapChunks.length > 0 ? (
                                         <div className="space-y-4">
                                             {mapChunks.map((chunk, index) => (
-                                                <div key={index} className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-4 rounded-xl shadow-soft flex justify-between items-center">
+                                                <div key={index} className="aman-card p-4 rounded-xl shadow-soft flex justify-between items-center">
                                                     <p className="font-semibold text-base-800 dark:text-base-200">{chunk.maps?.title}</p>
                                                     <a href={chunk.maps?.uri} target="_blank" rel="noopener noreferrer" className="bg-base-800 text-white dark:bg-base-200 dark:text-base-900 font-bold py-2 px-4 rounded-lg text-sm hover:bg-base-700 dark:hover:bg-base-300 transition-colors">
                                                         {t('sober_circle_page.view_on_map')}

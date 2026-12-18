@@ -201,7 +201,7 @@ const ProfilePage: React.FC = () => {
     />
     <div className="flex-grow flex items-center justify-center py-12 dark:bg-base-950 transition-colors duration-500">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md mx-auto bg-white/60 dark:bg-base-900/60 backdrop-blur-md rounded-2xl shadow-soft-lg overflow-hidden border border-white/20 dark:border-base-800">
+        <div className="max-w-md mx-auto aman-card rounded-2xl shadow-soft-lg overflow-hidden border border-white/20 dark:border-base-800">
           <div className="p-8">
             <h1 className="text-2xl font-bold text-primary-600 dark:text-primary-400 text-center">{t('profile.title')}</h1>
             <p className="text-center text-base-600 dark:text-base-300 mt-2">{t('profile.subtitle')}</p>

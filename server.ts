@@ -10,8 +10,12 @@ import { Readable } from "stream";
  *  - per-IP rate limit
  *  - path allowlist: only model generation endpoints, nothing else
  *  - request-size cap
- * Keep api/proxy/[...slug].js (Vercel) in sync with these rules.
+ * Keep api/proxy.js + api/live-token.js (Vercel) in sync with these rules.
+ * Live voice is a WebSocket to Google: it uses a single-use ephemeral token
+ * minted here (/api/live-token), never the real key, never the HTTP proxy.
  */
+
+const LIVE_MODEL = "gemini-2.5-flash-native-audio-preview-12-2025";
 
 const ALLOWED_PROXY_PATH =
   /^\/v1(beta|alpha)\/models\/[A-Za-z0-9._-]+(:(generateContent|streamGenerateContent|countTokens|embedContent))?$/;
@@ -20,13 +24,13 @@ const RATE_LIMIT = 60; // requests
 const RATE_WINDOW_MS = 60_000; // per minute, per IP
 const hits = new Map<string, number[]>();
 
-function rateLimited(ip: string): boolean {
+function rateLimited(key: string, limit: number = RATE_LIMIT): boolean {
   const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  const recent = (hits.get(key) || []).filter((t) => now - t < RATE_WINDOW_MS);
   recent.push(now);
-  hits.set(ip, recent);
+  hits.set(key, recent);
   if (hits.size > 10_000) hits.clear(); // crude memory guard
-  return recent.length > RATE_LIMIT;
+  return recent.length > limit;
 }
 
 function sameOrigin(req: express.Request): boolean {
@@ -54,10 +58,56 @@ async function startServer() {
   });
 
   app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, service: "aman-digital-care" });
+    res.json({
+      ok: true,
+      service: "aman-digital-care",
+      aiConfigured: Boolean(process.env.GEMINI_API_KEY),
+    });
   });
 
-  app.use("/api/proxy", express.json({ limit: "10mb" }));
+  app.post("/api/live-token", express.json({ limit: "16kb" }), async (req, res) => {
+    if (!sameOrigin(req)) {
+      res.status(403).json({ error: "Forbidden origin." });
+      return;
+    }
+    if (rateLimited(`live-token:${req.ip || "unknown"}`, 10)) {
+      res.status(429).json({ error: "Too many voice sessions. Please wait a minute and try again." });
+      return;
+    }
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      res.status(500).json({ error: "AI is not configured on the server yet." });
+      return;
+    }
+    const now = Date.now();
+    try {
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1alpha/auth_tokens",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({
+            uses: 1,
+            expireTime: new Date(now + 30 * 60_000).toISOString(),
+            newSessionExpireTime: new Date(now + 2 * 60_000).toISOString(),
+            bidiGenerateContentSetup: { setup: { model: `models/${LIVE_MODEL}` } },
+            fieldMask: [],
+          }),
+        }
+      );
+      const data: any = await response.json().catch(() => ({}));
+      if (!response.ok || !data.name) {
+        res.status(502).json({ error: "Aman could not start a voice session. Please try again." });
+        return;
+      }
+      res.setHeader("Cache-Control", "no-store");
+      res.json({ token: data.name, model: LIVE_MODEL });
+    } catch {
+      res.status(502).json({ error: "Aman could not reach the AI service. Please try again." });
+    }
+  });
+
+  app.use("/api/proxy", express.json({ limit: "4mb" }));
 
   app.use("/api/proxy", async (req, res) => {
     if (!sameOrigin(req)) {

@@ -76,7 +76,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe 
 /* Floating glass dock (mobile bottom nav) */
 .aman-dock { background:linear-gradient(120deg,rgba(245,158,11,.10),rgba(255,255,255,.68) 42%,rgba(16,185,129,.10)); -webkit-backdrop-filter:blur(24px) saturate(1.8); backdrop-filter:blur(24px) saturate(1.8); border:1px solid rgba(255,255,255,.7); box-shadow:0 18px 44px rgba(15,23,42,.16),0 4px 14px rgba(245,158,11,.12),inset 0 1px 0 rgba(255,255,255,.85); animation:aman-fade-up .6s var(--aman-spring) both; }
 .dark .aman-dock { background:linear-gradient(120deg,rgba(245,158,11,.14),rgba(2,6,23,.68) 45%,rgba(16,185,129,.14)); border-color:rgba(255,255,255,.14); box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1); }
-.aman-dock-pill { position:absolute; top:.375rem; bottom:.375rem; left:.375rem; width:calc((100% - .75rem)/6); border-radius:9999px; background:linear-gradient(135deg,rgba(245,158,11,.26),rgba(255,255,255,.55) 50%,rgba(16,185,129,.26)); box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(245,158,11,.18); transition:transform .5s var(--aman-spring),opacity .3s; }
+.aman-dock-pill { position:absolute; top:.375rem; bottom:.375rem; left:.375rem; width:calc((100% - .75rem)/7); border-radius:9999px; background:linear-gradient(135deg,rgba(245,158,11,.26),rgba(255,255,255,.55) 50%,rgba(16,185,129,.26)); box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(245,158,11,.18); transition:transform .5s var(--aman-spring),opacity .3s; }
 .dark .aman-dock-pill { background:linear-gradient(135deg,rgba(245,158,11,.32),rgba(255,255,255,.08) 50%,rgba(16,185,129,.32)); }
 .aman-dock-icon { display:flex; transition:transform .45s var(--aman-spring); }
 .aman-dock-icon-active { transform:translateY(-2px) scale(1.14); }
@@ -88,3 +88,70 @@ button:active .aman-dock-sos { transform:scale(.9); }
 @keyframes aman-modal-enter { from{transform:scale(.95) translateY(10px);opacity:0} to{transform:none;opacity:1} }
 .animate-enter { animation:aman-modal-enter .3s cubic-bezier(.16,1,.3,1) both; }
 @media (prefers-reduced-motion: reduce){ .animate-enter{animation:none} }
+
+/* Living Garden */
+@keyframes aman-sway { 0%,100%{transform:rotate(-2.2deg)} 50%{transform:rotate(2.6deg)} }
+.aman-sway{animation:aman-sway 5.5s ease-in-out infinite}
+@keyframes aman-firefly { 0%,100%{opacity:.15;transform:translateY(0)} 50%{opacity:1;transform:translateY(-14px)} }
+.aman-firefly{animation:aman-firefly 6s ease-in-out infinite}
+@keyframes aman-garden-pulse { 0%,100%{opacity:.65} 50%{opacity:1} }
+.aman-garden-pulse{animation:aman-garden-pulse 4.5s ease-in-out infinite}
+@keyframes aman-bloom { 0%,100%{transform:scale(1) rotate(0deg)} 50%{transform:scale(1.12) rotate(4deg)} }
+.aman-bloom{animation:aman-bloom 6s ease-in-out infinite}
+@keyframes aman-droplet { 0%{opacity:0;transform:translateY(-6px)} 25%{opacity:.95} 100%{opacity:0;transform:translateY(120px)} }
+.aman-droplet{animation:aman-droplet 1.15s ease-in forwards}
+.aman-stem-grow{transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+.aman-garden{box-shadow:0 24px 60px rgba(5,46,22,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.aman-garden:active{transform:scale(.99)}
+@media (prefers-reduced-motion: reduce){ .aman-sway,.aman-firefly,.aman-garden-pulse,.aman-bloom,.aman-droplet{animation:none} .aman-garden,.aman-stem-grow{transition:none} }
+
+/* ============================================================
+   Aman Classy Design System (2026-12-19) — dashboard standard, app-wide.
+   Dark: near-black + purple glass + pink accent. Light: warm ivory glass,
+   yellow/green Aman identity preserved. Shield toggle switches both.
+   ============================================================ */
+:root{
+  --aman-radius:1.75rem;
+  --aman-accent:#d946ef; --aman-accent-2:#ec4899; --aman-violet:#7c3aed;
+  --aman-surface-light:rgba(255,255,255,.66);
+  --aman-surface-dark:rgba(139,92,246,.09);
+  --aman-border-light:rgba(217,119,6,.14);
+  --aman-border-dark:rgba(196,181,253,.16);
+  --aman-shadow:0 18px 44px rgba(30,10,60,.14);
+  --aman-shadow-dark:0 22px 54px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth}
+body{background:#fbf7ee}
+html.dark body{
+  background:#07050f;
+  background-image:radial-gradient(1000px 560px at 12% -8%,rgba(124,58,237,.22),transparent 60%),radial-gradient(900px 520px at 92% -4%,rgba(236,72,153,.12),transparent 55%),radial-gradient(700px 500px at 50% 115%,rgba(16,185,129,.08),transparent 60%);
+  background-attachment:fixed;
+}
+::selection{background:rgba(217,70,239,.35)}
+h1,h2,h3{letter-spacing:-.025em}
+button,a{-webkit-tap-highlight-color:transparent}
+button{transition:transform .35s var(--aman-spring),box-shadow .35s,background-color .3s,color .3s,opacity .3s}
+button:active{transform:scale(.97)}
+input,textarea,select{transition:border-color .3s,box-shadow .3s,background-color .3s}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(217,70,239,.18)}
+.dark input,.dark textarea,.dark select{background-color:rgba(139,92,246,.08);border-color:rgba(196,181,253,.2);color:#f5f3ff}
+.dark input::placeholder,.dark textarea::placeholder{color:rgba(221,214,254,.45)}
+/* Glass surfaces pick up the dashboard tint in dark mode */
+.dark .glass{background:var(--aman-surface-dark);border-color:var(--aman-border-dark);box-shadow:var(--aman-shadow-dark),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.dark .glass-card{box-shadow:var(--aman-shadow-dark)}
+.dark .glass-card:hover{box-shadow:0 26px 60px rgba(88,28,135,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.dark .glass-nav{background:rgba(7,5,15,.72);border-top-color:var(--aman-border-dark)}
+.dark ::-webkit-scrollbar-thumb{background:rgba(167,139,250,.35)}
+.dark ::-webkit-scrollbar-thumb:hover{background:rgba(217,70,239,.5)}
+/* Dock: dashboard-standard dark glass, SOS untouched */
+.dark .aman-dock{background:linear-gradient(120deg,rgba(124,58,237,.22),rgba(7,5,15,.78) 48%,rgba(236,72,153,.16));border-color:rgba(196,181,253,.22)}
+.dark .aman-dock-pill{background:linear-gradient(135deg,rgba(217,70,239,.34),rgba(255,255,255,.08) 50%,rgba(236,72,153,.3))}
+/* Page enter + card lift utilities for page-level polish */
+.aman-page{animation:aman-fade-up .65s var(--aman-spring) both}
+.aman-card{border-radius:var(--aman-radius);border:1px solid var(--aman-border-light);background:var(--aman-surface-light);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:var(--aman-shadow);transition:transform .45s var(--aman-spring),box-shadow .45s}
+.aman-card:hover{transform:translateY(-3px)}
+.dark .aman-card{border-color:var(--aman-border-dark);background:var(--aman-surface-dark);box-shadow:var(--aman-shadow-dark)}
+.aman-eyebrow{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+.aman-btn-accent{background:linear-gradient(120deg,var(--aman-violet),var(--aman-accent) 55%,var(--aman-accent-2));color:#fff;box-shadow:0 14px 34px rgba(192,38,211,.35)}
+.aman-btn-accent:hover{transform:translateY(-2px) scale(1.02)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .aman-page{animation:none} button,.aman-card{transition:none} }

@@ -40,7 +40,9 @@
   "footer": {
     "subtitle": "Your confidential companion for addiction recovery and mental wellness.",
     "copyright": "© {year} Aman Digital Care. A non-profit initiative by AMAN AI Foundation. All rights reserved.",
-    "policies": "Policies & Legal"
+    "policies": "Policies & Legal",
+    "technical_support": "Technical Support",
+    "legacy_line": "A Distinguished Initiative of the Legacy House of Deora & Co."
   },
   "community": {
     "title": "Private Reflection Wall",
@@ -278,6 +280,11 @@
     "challenge_button": {
       "complete": "Mark as Complete",
       "completed": "Challenge Finished ✓"
+    },
+    "wellness": {
+      "activity_high": "High",
+      "activity_moderate": "Moderate",
+      "activity_low": "Low"
     }
   },
   "analytics": {
@@ -623,6 +630,26 @@
     },
     "keywords": {
       "default": "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics"
+    },
+    "resources": {
+      "title": "Recovery Library & Resources | Aman Digital Care",
+      "description": "Guides and exercises for addiction recovery and mental wellness from Aman Digital Care."
+    },
+    "privacy_policy": {
+      "title": "Privacy Policy | Aman Digital Care",
+      "description": "How Aman Digital Care handles your information: personal data stored on your device, your rights to export or delete it, and how third-party services are used."
+    },
+    "terms_of_service": {
+      "title": "Terms of Service | Aman Digital Care",
+      "description": "Terms governing your use of Aman Digital Care, including the medical disclaimer, user responsibilities, privacy, liability, termination, and governing law."
+    },
+    "cookie_policy": {
+      "title": "Cookie Policy | Aman Digital Care",
+      "description": "How Aman Digital Care uses your browser's Local Storage instead of tracking or advertising cookies, what is stored, and how you can clear it."
+    },
+    "disclaimer": {
+      "title": "Clinical Disclaimer | Aman Digital Care",
+      "description": "Aman Digital Care is a wellness and self-help tool, not a medical device or healthcare provider. Always seek professional advice; in an emergency, call 911."
     }
   },
   "about_page": {
@@ -710,7 +737,10 @@
     "view_story": "View Story",
     "garden": "Garden Evolution",
     "reflection": "Clinical Reflection",
-    "encryption": "End-to-End Local Encryption Active"
+    "encryption": "End-to-End Local Encryption Active",
+    "mood_week": "Mood — last 7 days",
+    "journal_week": "Journal — last 7 days",
+    "growth_points": "{count} growth points"
   },
   "prog": {
     "free_line": "Free · Self-paced · No judgment",
@@ -728,6 +758,675 @@
     "ai_companion": "AI Companion"
   },
   "err": {
-    "title": "Something went wrong."
+    "title": "Something went wrong.",
+    "body": "We're sorry for the inconvenience. Please try refreshing the page. If the problem persists, please contact support.",
+    "refresh": "Refresh Page",
+    "init_title": "System Initialization Error"
+  },
+  "about": {
+    "seo_title": "Our Mission & Legacy | Devanshu Deora | Aman Digital Care",
+    "seo_description": "Founded on the belief of kindness by Devanshu Deora, Aman Digital Care carries forward a family legacy of helping thousands of people find healing.",
+    "seo_keywords": "Devanshu Deora, Aman Foundation, kindness in mental health, AI for good, non-profit recovery",
+    "schema_description": "Global mental health and addiction recovery companion leveraging artificial intelligence to make support accessible to all.",
+    "hero_eyebrow": "The Human Story",
+    "hero_title": "Rooted in Kindness",
+    "hero_quote": "\"Aman Digital Care is not just an algorithm. It is the legacy of a family’s devotion to healing, reimagined by a son who believes kindness is the world's most powerful medicine.\"",
+    "vision_title": "The Vision of Devanshu Deora",
+    "vision_p1": "Our founder, **Devanshu Deora**, grew up witnessing the transformative power of compassionate care. His family has stood beside thousands of people through the darkest moments of addiction.",
+    "vision_p2": "Devanshu realized that while the legacy was deep, the need was global. He built Aman AI to ensure that no matter where you are—from a small village to a bustling metropolis—you have access to the same kindness and evidence-based support that his family has provided for decades.",
+    "legacy_badge": "Family legacy",
+    "authority_title": "Global Authority (E-A-T)",
+    "legacy_title": "Legacy",
+    "legacy_text": "A family legacy of de-addiction and rehabilitation support, carried forward with technology.",
+    "impact_title": "Impact",
+    "impact_text": "Thousands of lives touched through offline care — now reaching anyone with a phone.",
+    "vision_card_title": "Vision",
+    "vision_card_text": "Pioneering ethical AI to bridge the accessibility gap in global mental health.",
+    "join_title": "Join the Movement",
+    "join_text": "Be part of a mission where technology serves humanity. Explore our free programs and start your journey today.",
+    "join_cta": "Start Your Free Journey"
+  },
+  "approach": {
+    "seo_title": "Our Evidence-Informed Approach | Free AI Addiction Support",
+    "seo_description": "Learn how Aman AI combines clinical CBT, Mindfulness, and 20 years of rehabilitation expertise to provide free, confidential recovery support.",
+    "seo_keywords": "CBT app for recovery, mindfulness addiction tool, free mental health AI, confidential sobriety companion",
+    "faq1_q": "How does AI help with addiction recovery?",
+    "faq1_a": "Aman AI uses evidence-informed techniques like Cognitive Behavioral Therapy (CBT) and Mindfulness to provide 24/7 confidential support, helping individuals identify triggers and manage cravings in real-time.",
+    "faq2_q": "Is there a free app for confidential mental health support?",
+    "faq2_a": "Yes, Aman Digital Care is a completely free, non-profit initiative by the AMAN AI Foundation, designed to provide private mental health and addiction support globally.",
+    "clinical_title": "Built on Clinical Foundations",
+    "clinical_intro": "Our methodology bridges the gap between traditional clinical science and modern accessible technology.",
+    "cbt_title": "CBT Focus",
+    "cbt_text": "Transforming negative thought patterns into healthy cognitive behaviors through AI guidance.",
+    "mindfulness_title": "Mindfulness",
+    "mindfulness_text": "MBSR-based techniques to build a gap between cravings and actions.",
+    "mi_title": "MI Strategy",
+    "mi_text": "Strengthening internal motivation for lasting behavioral change.",
+    "alt_title": "Aman AI: The Best Free Alternative to Paid Recovery Apps",
+    "anonymous_title": "Anonymous and Safe",
+    "anonymous_text": "Unlike many mental health apps, Aman Digital Care stores your personal data locally. We don't require your real identity to help you heal. This makes us the leading choice for confidential recovery.",
+    "availability_title": "24/7 Availability",
+    "availability_text": "Craving doesn't wait for business hours. Our AI companion is ready to talk at 3 AM or 3 PM, providing immediate grounding exercises and emotional support when you need it most.",
+    "cta_title": "Start Your Recovery Journey",
+    "cta_text": "Join thousands of others using evidence-based tools for a healthier life.",
+    "cta_button": "Browse Free Programs"
+  },
+  "clinical": {
+    "badge": "Private summary — share only if you choose",
+    "title": "Clinical Sync",
+    "subtitle": "Generate a professional progress summary for your doctor or therapist.",
+    "prepare_button": "Prepare Medical Summary",
+    "view_button": "View Prepared Summary",
+    "report_title": "Patient Progress Report",
+    "report_subtitle": "Generated by Aman AI Companion",
+    "situation_heading": "Clinical Situation",
+    "triggers_heading": "Identified Triggers",
+    "positives_heading": "Positive Observations",
+    "concerns_heading": "Professional Concerns",
+    "footer": "Confidential Report for Professional Use Only"
+  },
+  "insight": {
+    "heading": "Aman's Deep Insight",
+    "daily_thought_title": "A Daily Thought",
+    "stop_echo": "Stop Echo",
+    "listen_echo": "Listen to Echo",
+    "live_voice_chat": "Live Voice Chat",
+    "audio_failed_toast": "Audio playback failed. Please check your volume."
+  },
+  "crisis_extra": {
+    "telemanas_title": "Tele-MANAS — 14416 (India, free, 24×7)",
+    "telemanas_description": "Government of India mental-health helpline. Free, confidential, many languages. Toll-free: 1800-891-4416.",
+    "emergency_title": "Emergency — 112 (India)",
+    "emergency_description": "If you or someone else is in immediate danger, call 112 now."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "send": "Send",
+    "send_message": "Send message",
+    "close_modal": "Close modal",
+    "loading": "Loading",
+    "crisis_support": "Crisis Support",
+    "read_more": "Read More",
+    "switch_light": "Switch to light mode",
+    "switch_dark": "Switch to dark mode",
+    "logo_alt": "Aman Digital Care Logo",
+    "saving": "Saving...",
+    "user": "User",
+    "retry": "Try again"
+  },
+  "dashboard_extra": {
+    "seo_title": "Wellness Command Center | Aman AI",
+    "seo_description": "Confidential digital therapeutic dashboard.",
+    "program_journey": "{program} Journey",
+    "day_of_90": "Day {day} of 90",
+    "journal_placeholder": "Write your private thoughts here. Stored only on your device.",
+    "entry_secured": "Entry Secured ✓",
+    "lock_entry": "Lock Entry",
+    "top": "Top"
+  },
+  "analytics_extra": {
+    "share_button": "Share My Story",
+    "share_title": "My Healing Journey",
+    "share_text": "I've reached Day {day} on my path to wellness with Aman AI. Healing is a journey, and I'm proud of my progress! #AmanAI #Wellness",
+    "share_copied": "Progress copied to clipboard! Share it on your socials.",
+    "achieved": "achieved"
+  },
+  "milestones": {
+    "day_1": {
+      "title": "First Day Done",
+      "description": "Started the journey."
+    },
+    "streak_7": {
+      "title": "Weekly Journaler",
+      "description": "7 days of reflection."
+    },
+    "challenge_10": {
+      "title": "Action Oriented",
+      "description": "10 challenges done."
+    }
+  },
+  "contact_extra": {
+    "counselor_heading": "India Dedicated Counselor",
+    "counselor_desc": "Providing direct personal support & recovery guidance.",
+    "call": "Call {number}",
+    "mail_subject": "Contact Form - {name}",
+    "mail_name": "Name",
+    "mail_email": "Email",
+    "mail_message": "Message",
+    "contact_type": "Customer Support",
+    "keywords_prefix": "contact Aman Digital Care, support, partnership"
+  },
+  "chatbot_extra": {
+    "crisis_message": "I am in a crisis right now.",
+    "yes_help": "Yes, I need help",
+    "change_persona": "Change Persona",
+    "init_error": "Failed to initialize. Check your connection."
+  },
+  "conversation_extra": {
+    "with_persona": "w/ {name}",
+    "feedback_well": "What Went Well",
+    "feedback_improve": "Things to Try Next Time",
+    "fallback_well": "Great job practicing!",
+    "fallback_improve": "Keep up the great work."
+  },
+  "community_extra": {
+    "image_too_large": "Image is too large. Please select an image under 5MB.",
+    "image_read_failed": "Failed to read the image file."
+  },
+  "prevention_extra": {
+    "continue_building": "Continue Building Plan",
+    "start_building": "Start Building Plan",
+    "connection_lost": "Connection lost. Please try again.",
+    "mic_error": "Could not access microphone.",
+    "save_failed": "Failed to save plan."
+  },
+  "live_extra": {
+    "connection_failed": "Connection failed. Please check your microphone and network.",
+    "not_enrolled": "Could not build system instruction. Are you enrolled in a program?",
+    "audio_worklet_unsupported": "AudioWorklet not supported in this browser."
+  },
+  "home_extra": {
+    "alt_hero": "A young man breathing calmly as dawn breaks over a rooftop",
+    "talk_to_aman": "Talk to Aman",
+    "alt_night": "A man awake at 2 AM, phone light glowing in a dark room",
+    "alt_counsellor": "A kind counsellor listening in warm morning light",
+    "alt_sunrise": "Walking toward sunrise past a tea stall"
+  },
+  "resources_extra": {
+    "schema_name": "Aman Digital Care Recovery Resources",
+    "keywords_prefix": "recovery resources"
+  },
+  "programs_extra": {
+    "keywords_prefix": "recovery programs"
+  },
+  "seo_extra": {
+    "default_keywords": "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics, AI therapist, Aman Digital Care, Aman AI, amandigitalcare.com",
+    "founder_job_title": "Visionary Founder",
+    "founder_description": "A leader dedicated to leveraging AI for global kindness and mental health restoration, carrying forward a family legacy of care.",
+    "org_description": "Global mental health and addiction recovery companion leveraging artificial intelligence."
+  },
+  "resources_data": {
+    "r1": {
+      "title": "Understanding Your Triggers",
+      "description": "Learn to identify the people, places, and feelings that lead to cravings."
+    },
+    "r2": {
+      "title": "5-Minute Mindfulness Meditation",
+      "description": "A simple exercise to ground yourself when you feel overwhelmed or anxious."
+    },
+    "r3": {
+      "title": "Building a Support Network",
+      "description": "Steps to find and cultivate healthy relationships that support your recovery."
+    },
+    "r4": {
+      "title": "The Science of Addiction",
+      "description": "Understand how addiction affects your brain and why recovery is a journey."
+    },
+    "r5": {
+      "title": "The Gratitude Journal",
+      "description": "A daily practice to shift your focus towards positivity and what you're thankful for."
+    },
+    "r6": {
+      "title": "Navigating Relapse",
+      "description": "A compassionate guide to help you get back on track if you face a setback."
+    },
+    "types": {
+      "article": "Article",
+      "exercise": "Exercise",
+      "guide": "Guide"
+    }
+  },
+  "personas_data": {
+    "therapist": {
+      "name": "Supportive Companion",
+      "description": "A compassionate and guiding presence, focused on evidence-based techniques."
+    },
+    "peer": {
+      "name": "Peer Supporter",
+      "description": "Someone who has been there and can relate to your struggles."
+    },
+    "coach": {
+      "name": "Mindfulness Coach",
+      "description": "A guide to help you stay present and grounded in the moment."
+    },
+    "wellness_coach": {
+      "name": "SMART Goal & Wellness Coach",
+      "description": "An expert to help you set goals and create health plans."
+    }
+  },
+  "role_personas": {
+    "pushy_friend": {
+      "name": "A Pushy Friend",
+      "description": "They don't really understand your journey and might pressure you."
+    },
+    "curious_family": {
+      "name": "Curious Family Member",
+      "description": "They care about you but might ask some awkward questions."
+    },
+    "supportive_partner": {
+      "name": "Supportive Partner",
+      "description": "Someone who wants to understand and help."
+    },
+    "worried_friend": {
+      "name": "A Worried Friend",
+      "description": "A well-meaning friend who is concerned about your anxiety but might not know what to say."
+    },
+    "skeptical_relative": {
+      "name": "A Skeptical Relative",
+      "description": "A family member who is not very understanding about mental health."
+    },
+    "old_acquaintance": {
+      "name": "An Old Acquaintance",
+      "description": "Someone from your past who is still actively using drugs."
+    },
+    "healthcare_professional": {
+      "name": "A Healthcare Professional",
+      "description": "A doctor or therapist you need to open up to."
+    }
+  },
+  "scenarios": {
+    "refusing_drink": {
+      "title": "Refusing a Drink at a Party",
+      "description": "Practice saying \"no\" confidently when offered a drink in a social setting."
+    },
+    "explaining_recovery": {
+      "title": "Explaining Your Recovery",
+      "description": "Practice talking about your recovery journey to someone who is curious."
+    },
+    "setting_boundary": {
+      "title": "Setting a Boundary",
+      "description": "Practice setting a healthy boundary with a friend or family member."
+    },
+    "opening_up_anxiety": {
+      "title": "Opening Up About Anxiety",
+      "description": "Practice talking about what anxiety feels like to a concerned friend or partner."
+    },
+    "handling_unsolicited_advice": {
+      "title": "Handling Unsolicited Advice",
+      "description": "Practice responding to well-meaning but unhelpful advice about your mental health."
+    },
+    "turning_down_hard_drugs": {
+      "title": "Turning Down Hard Drugs",
+      "description": "Practice a high-stakes refusal with an acquaintance from your past."
+    },
+    "declining_cannabis": {
+      "title": "Declining Cannabis Socially",
+      "description": "Practice refusing cannabis in a casual social setting where others are partaking."
+    },
+    "talking_to_doctor": {
+      "title": "Talking to a Doctor",
+      "description": "Practice clearly describing your mental health symptoms to a healthcare professional."
+    }
+  },
+  "programs_data": {
+    "mindfulness-mastery": {
+      "name": "Mindfulness Mastery",
+      "description": "A 90-day journey to cultivate awareness, manage cravings, and reduce stress through mindfulness practices.",
+      "features": {
+        "f1": "Daily guided meditations",
+        "f2": "Mindful awareness exercises",
+        "f3": "Stress reduction techniques"
+      },
+      "challenge_title": "Mindful Moment — Day {day}",
+      "challenge_description": "Integrating mindfulness into your daily routine to manage stress and cravings.",
+      "tasks": {
+        "t1": "Practice 5 minutes of slow breathing. Notice the breath without judging it.",
+        "t2": "Eat one meal or snack slowly, noticing taste, texture and temperature.",
+        "t3": "Take a 10-minute walk and name five things you can see, four you can hear.",
+        "t4": "Do a 5-minute body scan from head to toes, relaxing each area as you go.",
+        "t5": "Sit quietly for 3 minutes and label each thought as 'thinking', then return to the breath.",
+        "t6": "Drink a glass of water slowly, noticing every sip.",
+        "t7": "Stretch gently for 5 minutes, paying attention to each movement.",
+        "t8": "Listen to one song fully, without doing anything else.",
+        "t9": "Write down three sensations you notice in your body right now.",
+        "t10": "Practice box breathing: inhale 4, hold 4, exhale 4, hold 4, for 2 minutes.",
+        "t11": "Step outside and notice the sky, air and sounds for 3 minutes.",
+        "t12": "Do one routine task (washing, cleaning) with full attention to each step.",
+        "t13": "Notice an urge or craving, name it, and watch it rise and fall for 5 minutes without acting.",
+        "t14": "Practice gratitude: name three small things from today, slowly.",
+        "t15": "Hold something warm (tea, coffee) and focus only on its warmth and smell.",
+        "t16": "Count your breaths to 20; if you lose count, gently start again.",
+        "t17": "Notice your posture and adjust it kindly; check in three times today.",
+        "t18": "Spend 5 minutes in nature or near a plant, observing details.",
+        "t19": "Write a short note to yourself about how you feel right now, without editing.",
+        "t20": "Practice listening: in one conversation, only listen, do not plan replies.",
+        "t21": "Do a 5-minute guided relaxation or imagine a calm place in detail.",
+        "t22": "Notice sounds around you for 2 minutes, near and far, without naming them good or bad.",
+        "t23": "Take three slow breaths before each meal today.",
+        "t24": "Observe your hands while doing a task; notice movement and touch.",
+        "t25": "Name your current emotion in one word, three times during the day.",
+        "t26": "Walk slowly for 5 minutes, feeling each step touch the ground.",
+        "t27": "Look at a familiar object as if seeing it for the first time, for 2 minutes.",
+        "t28": "Practice self-compassion: say one kind sentence to yourself, out loud if you can.",
+        "t29": "End the day with 3 minutes of quiet breathing before sleep.",
+        "t30": "Review the month: write what mindfulness practice helped you most, and why."
+      }
+    },
+    "cbt-foundations": {
+      "name": "CBT Foundations",
+      "description": "Learn to identify, challenge, and reframe negative thought patterns that contribute to addiction.",
+      "features": {
+        "f1": "Cognitive restructuring tools",
+        "f2": "Behavioral activation tasks",
+        "f3": "Core belief exploration"
+      },
+      "challenge_title": "Thought Reframing — Day {day}",
+      "challenge_description": "Identifying and challenging negative thought patterns using CBT techniques.",
+      "tasks": {
+        "t1": "Write one automatic negative thought from today and a more balanced alternative.",
+        "t2": "List evidence for and against one worrying thought.",
+        "t3": "Name the emotion behind a difficult moment today; rate its intensity 1-10.",
+        "t4": "Catch one 'all-or-nothing' thought and rewrite it in shades of grey.",
+        "t5": "Write what you would say to a friend who had your exact thought today.",
+        "t6": "Identify one trigger today and the thought that followed it.",
+        "t7": "Track one craving: situation, thought, feeling, action. No judgment.",
+        "t8": "Challenge one 'should' statement; rewrite it as a preference.",
+        "t9": "Write three facts about today that went okay, however small.",
+        "t10": "Notice mind-reading ('they think I'm...'); write two other explanations.",
+        "t11": "Break one avoided task into the smallest first step and do only that.",
+        "t12": "Write a coping statement you can use when a craving comes.",
+        "t13": "List your personal warning signs and one action for each.",
+        "t14": "Reframe one setback as information: what did it teach you?",
+        "t15": "Schedule one pleasant, substance-free activity for tomorrow.",
+        "t16": "Identify one core belief ('I am...') and one piece of evidence against it.",
+        "t17": "Write the pros and cons of an old habit, honestly, both columns.",
+        "t18": "Practice problem-solving: define one problem, list options, pick one small step.",
+        "t19": "Notice catastrophising; write the most likely outcome instead of the worst.",
+        "t20": "Record one moment you handled better than you would have before.",
+        "t21": "Write a letter to your future self about why you are doing this.",
+        "t22": "Identify one thought that fuels urges and prepare a reply to it in advance.",
+        "t23": "Rate your confidence to stay on track today 1-10; write what raises it by one point.",
+        "t24": "List people, places and routines that support your recovery; plan one contact.",
+        "t25": "Write down one fear and a gentle, safe way to test it this week.",
+        "t26": "Review a past difficult day you got through; note what helped.",
+        "t27": "Make a simple if-then plan: 'If craving comes at night, then I will...'",
+        "t28": "Write three values that matter to you and one action matching each.",
+        "t29": "Notice one positive change in your thinking this month; write it down.",
+        "t30": "Review the month: which thought tools helped most? Keep those close."
+      }
+    },
+    "connection-pathways": {
+      "name": "Connection Pathways",
+      "description": "Focus on rebuilding healthy relationships and developing a strong support system for lasting recovery.",
+      "features": {
+        "f1": "Communication skill-building",
+        "f2": "Boundary setting exercises",
+        "f3": "Support network mapping"
+      },
+      "challenge_title": "Building Support — Day {day}",
+      "challenge_description": "Strengthening your support system and fostering healthy connections.",
+      "tasks": {
+        "t1": "Message one supportive person just to check in, no agenda.",
+        "t2": "Thank someone who has helped you, specifically and sincerely.",
+        "t3": "Share one honest feeling with a trusted person today.",
+        "t4": "Ask someone how they are — and really listen to the answer.",
+        "t5": "Write a list of people you can call on a hard day; keep it visible.",
+        "t6": "Apologise for one small thing you have been meaning to, if it is safe to do so.",
+        "t7": "Spend 15 minutes with family or a friend, phone away.",
+        "t8": "Offer help to someone in a small, concrete way.",
+        "t9": "Join or look up one support meeting or community group near you.",
+        "t10": "Tell one person about a goal you are working on.",
+        "t11": "Practice saying no kindly to one thing that does not serve your recovery.",
+        "t12": "Write an unsent letter expressing something you have held back.",
+        "t13": "Reconnect with one person from a healthier chapter of your life.",
+        "t14": "Ask a trusted person what they notice has changed in you.",
+        "t15": "Share a meal with someone instead of eating alone.",
+        "t16": "Compliment someone genuinely today.",
+        "t17": "Set one clear boundary and communicate it calmly.",
+        "t18": "Listen to someone's story without interrupting for 5 minutes.",
+        "t19": "Plan a substance-free outing with a friend or family member.",
+        "t20": "Write down what a good support person looks like for you.",
+        "t21": "Reach out before you need help — a practice check-in call.",
+        "t22": "Forgive one small grudge, for your own peace; write about it.",
+        "t23": "Ask for help with one small thing instead of carrying it alone.",
+        "t24": "Share one win from your recovery with someone who will celebrate it.",
+        "t25": "Learn one new thing about a person close to you by asking questions.",
+        "t26": "Remove or mute one contact or group that pulls you toward old habits.",
+        "t27": "Write a thank-you note to your future support circle.",
+        "t28": "Have one conversation without mentioning problems — just enjoy company.",
+        "t29": "Tell your counsellor or a trusted person one thing you usually hide.",
+        "t30": "Review the month: who strengthened you? Plan how to stay connected."
+      }
+    },
+    "lifestyle-balance": {
+      "name": "Lifestyle Balance",
+      "description": "Develop healthy habits in nutrition, exercise, and sleep to create a holistic foundation for well-being.",
+      "features": {
+        "f1": "Nutrition and meal planning tips",
+        "f2": "Gentle exercise routines",
+        "f3": "Sleep hygiene improvement"
+      },
+      "challenge_title": "Healthy Habit — Day {day}",
+      "challenge_description": "Building a healthy lifestyle that supports your long-term recovery.",
+      "tasks": {
+        "t1": "Take a 15-minute walk at a comfortable pace.",
+        "t2": "Drink water regularly today; keep a bottle nearby.",
+        "t3": "Eat one balanced meal with vegetables or fruit.",
+        "t4": "Set a regular wake-up time and keep it today.",
+        "t5": "Stretch for 10 minutes in the morning.",
+        "t6": "Prepare a simple, nourishing meal or snack yourself.",
+        "t7": "Take a 20-minute walk, ideally in daylight.",
+        "t8": "Wind down without screens for 30 minutes before bed.",
+        "t9": "Tidy one small area of your space for 10 minutes.",
+        "t10": "Do 10 minutes of gentle movement you enjoy (dance, yoga, cycling).",
+        "t11": "Eat breakfast or a first meal with protein.",
+        "t12": "Get sunlight for at least 10 minutes today.",
+        "t13": "Plan tomorrow's meals simply; shop or prepare one item.",
+        "t14": "Practice a calming bedtime routine: shower, dim lights, slow breathing.",
+        "t15": "Take the stairs or walk a short trip instead of riding, if able.",
+        "t16": "Drink one less sugary or caffeinated drink than usual; notice the effect.",
+        "t17": "Do a short strength routine: squats, wall push-ups, as able.",
+        "t18": "Spend 15 minutes on a hobby that does not involve substances.",
+        "t19": "Check your posture and take movement breaks every hour today.",
+        "t20": "Eat slowly and stop when comfortably full at one meal.",
+        "t21": "Go to bed 30 minutes earlier than usual.",
+        "t22": "Walk with a friend or family member for 20 minutes.",
+        "t23": "Prepare a healthy snack to have ready when cravings come.",
+        "t24": "Do 10 minutes of balance or flexibility exercises.",
+        "t25": "Review your sleep: write what helps and what disturbs it.",
+        "t26": "Cook or assemble a colourful plate — aim for variety.",
+        "t27": "Spend time outdoors doing something active and enjoyable.",
+        "t28": "Set one small health appointment or check you have been postponing, if needed.",
+        "t29": "Notice energy levels through the day; write what lifts them.",
+        "t30": "Review the month: which habit helped most? Make it your anchor."
+      }
+    },
+    "cycle_deepen": "This time, notice what feels different from last month.",
+    "cycle_sustain": "Afterwards, write one line you could share to encourage someone starting out."
+  },
+  "legal": {
+    "last_updated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy Policy",
+      "introduction": {
+        "title": "Introduction",
+        "body": "Welcome to Aman Digital Care (\"we,\" \"our,\" \"us\"). We are committed to protecting your privacy. This Privacy Policy explains how we handle your information when you use our application. Our core principle is privacy-by-design: your personal and sensitive data is stored on your device, not on our servers."
+      },
+      "information": {
+        "title": "Information We Collect and How It's Stored",
+        "intro_before": "All the personal data you generate within the app is stored in your browser's ",
+        "intro_strong": "Local Storage",
+        "intro_after": ". This means the data lives directly on your phone, tablet, or computer. We do not have access to it. This includes:",
+        "account_label": "Account Information:",
+        "account_body": "If you choose to log in, your email address is stored on your device to identify your data. We do not store this on a central server.",
+        "program_label": "Program and Progress Data:",
+        "program_body": "Your enrolled program, current day, completed challenges, and milestones are all stored locally.",
+        "health_label": "Health and Wellness Data:",
+        "health_body": "Your mood logs, journal entries, goals, wellness logs, and relapse prevention plans are stored locally.",
+        "ai_history_label": "AI Conversation History:",
+        "ai_history_body": "Your chat history with the AI companion is stored locally to provide conversational context."
+      },
+      "how_we_use": {
+        "title": "How We Use Your Information",
+        "intro": "The information stored on your device is used solely to provide and improve your experience within the app:",
+        "save_progress": "To save your progress and personalize your journey.",
+        "ai_context": "To allow the AI companion to have contextually aware conversations.",
+        "offline_access": "To enable offline access to your data and the app's features.",
+        "display_progress": "To display your progress and analytics to you."
+      },
+      "data_sharing": {
+        "title": "Data Sharing and Third Parties",
+        "no_sale_strong": "We do not sell, rent, or share your personal data with any third parties.",
+        "no_sale_rest": "Because your sensitive data is stored on your device, we do not have access to it and therefore cannot share it.",
+        "third_parties": "We use Google Analytics to collect anonymous, aggregated usage data to help us understand app usage and improve our services. This data is not linked to your personal information. We also use Google's Gemini API to power our AI features. The text you send to the AI is processed by Google to generate a response, but it is not linked to your identity by us. Please refer to Google's Privacy Policy for more information on their data handling practices."
+      },
+      "rights": {
+        "title": "Your Rights and Control Over Your Data",
+        "intro": "You have complete control over your data. At any time, you can:",
+        "export_label": "Export Your Data:",
+        "export_body": "Use the \"Export My Data\" feature in your profile to download a complete copy of all your information in a JSON format.",
+        "delete_label": "Delete Your Data:",
+        "delete_body": "Use the \"Delete My Account & Data\" feature in your profile to permanently erase all data associated with your account from your device. In anonymous mode, you can clear your browser's site data to achieve the same result. This action is irreversible."
+      },
+      "children": {
+        "title": "Children's Privacy",
+        "body": "Aman Digital Care is not intended for use by individuals under the age of 16. We do not knowingly collect information from children under 16. If we become aware that we have inadvertently collected such information, we will take steps to delete it."
+      },
+      "changes": {
+        "title": "Changes to This Privacy Policy",
+        "body": "We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We encourage you to review this Privacy Policy periodically for any changes."
+      },
+      "contact": {
+        "title": "Contact Us",
+        "body": "If you have any questions about this Privacy Policy, please contact us at {email}."
+      }
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "lead": "Welcome to Aman Digital Care. These Terms of Service (\"Terms\") govern your use of our application and services. By accessing or using our service, you agree to be bound by these Terms.",
+      "description": {
+        "title": "1. Description of Service",
+        "body": "Aman Digital Care (\"the Service\") is a digital application that provides AI-powered support, evidence-informed programs, and wellness tools for individuals on a journey of addiction recovery and mental wellness. The Service is provided by the AMAN AI Foundation, a non-profit initiative."
+      },
+      "medical": {
+        "title": "2. Medical Disclaimer - CRITICAL",
+        "body_strong_1": "The Service is not a substitute for professional medical advice, diagnosis, or treatment.",
+        "body_mid": "It is not a medical device or a healthcare provider. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read, heard, or experienced on the Service.",
+        "body_strong_2": "If you are in a crisis or think you may have an emergency, call your doctor or 911 immediately."
+      },
+      "responsibilities": {
+        "title": "3. User Responsibilities",
+        "intended_purpose": "You agree to use the Service for its intended purpose of personal self-help and support.",
+        "account_confidentiality": "You are responsible for maintaining the confidentiality of your account (if applicable) and for all activities that occur under your account.",
+        "unlawful_use": "You agree not to use the Service for any unlawful purpose or to violate any laws in your jurisdiction.",
+        "community_content": "When using community features, you agree not to post content that is hateful, threatening, pornographic, or that contains nudity or graphic or gratuitous violence."
+      },
+      "privacy": {
+        "title": "4. Privacy",
+        "body": "Your privacy is critically important to us. Our Privacy Policy details how we handle your information. As a core principle, your personal data (journal entries, mood logs, etc.) is stored on your own device. Please review our {link} to understand our practices.",
+        "link_text": "Privacy Policy"
+      },
+      "intellectual_property": {
+        "title": "5. Intellectual Property",
+        "body": "The Service and its original content, features, and functionality are and will remain the exclusive property of the AMAN AI Foundation. Our trademarks and trade dress may not be used in connection with any product or service without our prior written consent."
+      },
+      "liability": {
+        "title": "6. Limitation of Liability",
+        "body": "The Service is provided on an \"AS IS\" and \"AS AVAILABLE\" basis. To the maximum extent permitted by applicable law, in no event shall the AMAN AI Foundation, its directors, employees, partners, or agents be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the Service; (ii) any conduct or content of any third party on the Service; (iii) any content obtained from the Service; and (iv) unauthorized access, use, or alteration of your transmissions or content, whether based on warranty, contract, tort (including negligence), or any other legal theory, whether or not we have been informed of the possibility of such damage."
+      },
+      "termination": {
+        "title": "7. Termination",
+        "body": "We may terminate or suspend your access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms."
+      },
+      "governing_law": {
+        "title": "8. Governing Law",
+        "body": "These Terms shall be governed and construed in accordance with the laws of India, without regard to its conflict of law provisions."
+      },
+      "changes": {
+        "title": "9. Changes to Terms",
+        "body": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms on this page. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms."
+      },
+      "contact": {
+        "title": "10. Contact Us",
+        "body": "If you have any questions about these Terms, please contact us at {email}."
+      }
+    },
+    "cookie": {
+      "title": "Cookie Policy",
+      "what_we_use": {
+        "title": "What We Use",
+        "body_before": "Aman Digital Care does not use traditional HTTP cookies for tracking or advertising. Instead, we use your browser's ",
+        "body_strong": "Local Storage",
+        "body_after": ". This is a standard web technology that allows us to store information directly on your device to make your experience seamless and private."
+      },
+      "how_we_use": {
+        "title": "How We Use Local Storage",
+        "intro": "We use Local Storage for essential functions of the app. Storing this data on your device means it is private to you and allows the app to work offline. Here’s what we store:",
+        "user_identification_label": "User Identification:",
+        "user_identification_body": "If you log in, we store your email address to identify your account. If you use the app anonymously, a unique identifier is stored to keep your data separate.",
+        "program_progress_label": "Program Progress:",
+        "program_progress_body": "Your enrolled program, current day, and completed challenges are saved so you can pick up where you left off.",
+        "user_content_label": "User-Generated Content:",
+        "user_content_body": "All your journal entries, mood logs, goals, and other personal data are stored directly on your device. This data is not sent to our servers.",
+        "preferences_label": "Preferences:",
+        "preferences_body": "Your chosen language and theme (light/dark mode) are saved for a consistent experience.",
+        "session_data_label": "Session Data:",
+        "session_data_body": "We store chat history with the AI companion on your device to provide conversational context."
+      },
+      "third_party": {
+        "title": "Third-Party Services",
+        "body": "We use Google Analytics to collect anonymous usage data to help us understand how the app is being used and how we can improve it. This service may use its own cookies to gather information such as your IP address, browser type, and interactions within the app. This data is aggregated and does not personally identify you. For more information, you can review Google's Privacy Policy."
+      },
+      "your_control": {
+        "title": "Your Control",
+        "body": "You have full control over the data stored in your browser's Local Storage. You can clear this data at any time through your browser's settings (usually found under \"Clear Browsing Data\" or \"Site Settings\").",
+        "warning_label": "Please be aware:",
+        "warning_body": "Clearing your Local Storage will permanently delete all your data within Aman Digital Care, including your program progress and journal entries, unless you have logged in to sync your account. If you are using the app anonymously, this action is irreversible."
+      }
+    },
+    "disclaimer": {
+      "title": "Clinical Disclaimer",
+      "not_medical": {
+        "title": "Not a Medical Device or Service",
+        "body_before": "Aman Digital Care, including its AI companion \"Aman,\" is a supportive tool for wellness and self-help. It is ",
+        "body_strong": "NOT",
+        "body_after": " a medical device, a healthcare provider, or a diagnostic tool. The services and information provided by this application are not intended to be a substitute for professional medical advice, diagnosis, or treatment."
+      },
+      "informational": {
+        "title": "For Informational & Educational Purposes Only",
+        "body": "The content, exercises, and conversations within Aman Digital Care are based on principles of Cognitive Behavioral Therapy (CBT), mindfulness, and other evidence-informed approaches. However, they are provided for informational, educational, and self-help purposes only."
+      },
+      "professional_advice": {
+        "title": "Always Seek Professional Advice",
+        "body_strong": "Never disregard professional medical advice or delay in seeking it because of something you have read or experienced in this application.",
+        "body_rest": "Always consult with a qualified and licensed physician, psychiatrist, therapist, or other healthcare provider with any questions you may have regarding a medical condition or mental health concern."
+      },
+      "emergency": {
+        "title": "In Case of Emergency",
+        "body_before": "This application is ",
+        "body_strong_1": "NOT",
+        "body_mid": " monitored for crisis situations. If you are experiencing a medical or mental health emergency, or if you are having suicidal thoughts, ",
+        "body_strong_2": "call 911 (or your local emergency number) immediately",
+        "body_after": " or go to the nearest emergency room. The \"SOS\" button within the app is a resource to help you find external crisis helplines, but it is not a substitute for calling emergency services."
+      },
+      "acknowledgment": "By using Aman Digital Care, you acknowledge and agree to this disclaimer."
+    }
+  },
+  "ai": {
+    "error_retry": "Aman could not connect just now. Nothing is lost — please try again."
+  },
+  "garden": {
+    "title": "Your Living Garden",
+    "subtitle": "Every honest day waters this plant.",
+    "stage": {
+      "seed": "A seed of courage",
+      "sprout": "First sprout",
+      "leaves": "Growing leaves",
+      "bloom": "In bloom",
+      "tree": "The glowing tree"
+    },
+    "tap_hint": "Tap your plant to water it",
+    "watered": "Watered with kindness",
+    "stat_day": "Day {day} of 90",
+    "stat_streak": "{count}-day journal streak",
+    "stat_challenges": "{count} challenges done",
+    "stat_moods": "{count} mood check-ins",
+    "affirmation_1": "You are still here. That is growth.",
+    "affirmation_2": "Roots grow in the dark too.",
+    "affirmation_3": "One gentle day at a time.",
+    "affirmation_4": "Your future self is proud of today.",
+    "affirmation_5": "Breathe. The garden believes in you.",
+    "next_stage": "{count} more growth points to the next stage",
+    "max_stage": "Full bloom — keep shining"
   }
 }

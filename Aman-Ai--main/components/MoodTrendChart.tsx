@@ -31,7 +31,7 @@ const CustomTooltip = ({ active, payload, label, t }: any) => {
 };
 
 const MoodTrendChart: React.FC<MoodTrendChartProps> = ({ data }) => {
-    const { t } = useLocalization();
+    const { t, language } = useLocalization();
     
     if (!data || data.length === 0) {
         return <div className="text-center text-base-500 dark:text-base-400 py-10 h-48 flex items-center justify-center">{t('mood_chart.no_data')}</div>;
@@ -50,7 +50,7 @@ const MoodTrendChart: React.FC<MoodTrendChartProps> = ({ data }) => {
         date.setDate(thirtyDaysAgo.getDate() + i);
         const mood = dataMap.get(date.toDateString()) || null;
         return {
-            date: date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+            date: date.toLocaleDateString(language, { month: 'short', day: 'numeric' }),
             moodValue: mood ? moodToValue(mood) : null,
         };
     });

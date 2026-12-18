@@ -3,6 +3,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { RESOURCES } from '../constants';
 import { Resource } from '../types';
 import SEOMeta from '../components/SEOMeta';
+import { resourceTitle, resourceDescription, loc } from '../utils';
 
 const ResourceCard: React.FC<{ resource: Resource }> = ({ resource }) => {
   const { t } = useLocalization();
@@ -20,18 +21,18 @@ const ResourceCard: React.FC<{ resource: Resource }> = ({ resource }) => {
   };
 
   return (
-    <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-xl shadow-soft overflow-hidden transform hover:-translate-y-1 transition-transform duration-300">
+    <div className="aman-card rounded-xl shadow-soft overflow-hidden transform hover:-translate-y-1 transition-transform duration-300">
       <div className="p-6">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 mb-4">
           <div className="p-2 bg-primary-100 dark:bg-primary-900/50 rounded-full flex-shrink-0">
             {getIcon(resource.type)}
           </div>
           <div>
-            <span className="text-sm font-semibold text-primary-800 dark:text-primary-200">{resource.type.toUpperCase()}</span>
-            <h3 className="text-xl font-bold text-base-800 dark:text-base-100">{resource.title}</h3>
+            <span className="text-sm font-semibold text-primary-800 dark:text-primary-200">{loc(t, `resources_data.types.${resource.type.toLowerCase()}`, resource.type).toUpperCase()}</span>
+            <h3 className="text-xl font-bold text-base-800 dark:text-base-100">{resourceTitle(t, resource)}</h3>
           </div>
         </div>
-        <p className="text-base-600 dark:text-base-300 mb-4">{resource.description}</p>
+        <p className="text-base-600 dark:text-base-300 mb-4">{resourceDescription(t, resource)}</p>
         <a href={resource.link} className="font-semibold text-primary-600 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
           {t('resources.read_more')}
         </a>
@@ -48,15 +49,15 @@ const ResourcesPage: React.FC = () => {
   const resourcesSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Aman Digital Care Recovery Resources",
+    "name": t('resources_extra.schema_name'),
     "description": t('resources.subtitle'),
     "itemListElement": RESOURCES.map((resource, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "item": {
         "@type": "Article",
-        "headline": resource.title,
-        "description": resource.description,
+        "headline": resourceTitle(t, resource),
+        "description": resourceDescription(t, resource),
         "datePublished": "2024-07-30",
         "author": {
           "@type": "Organization",
@@ -71,7 +72,7 @@ const ResourcesPage: React.FC = () => {
     <SEOMeta
         title={t('seo.resources.title')}
         description={t('seo.resources.description')}
-        keywords={`recovery resources, ${t('seo.keywords.default')}`}
+        keywords={`${t('resources_extra.keywords_prefix')}, ${t('seo.keywords.default')}`}
         canonicalUrl={`${baseUrl}/resources`}
         schema={resourcesSchema}
     />

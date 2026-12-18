@@ -4,12 +4,68 @@ import { GoogleGenAI, Type, GenerateContentResponse, Modality } from "@google/ge
 import { MoodEntry, Resource, AIInsight, JournalEntry, ChatMessage, ToolkitType, DoctorReport } from '../types';
 import { getUserContext } from "../utils";
 
-export const ai = new GoogleGenAI({ 
+export const ai = new GoogleGenAI({
     apiKey: 'dummy-key-not-used-since-we-proxy',
-    httpOptions: { 
-        baseUrl: typeof window !== 'undefined' ? `${window.location.origin}/api/proxy` : '/api/proxy' 
-    } 
+    httpOptions: {
+        baseUrl: typeof window !== 'undefined' ? `${window.location.origin}/api/proxy` : '/api/proxy'
+    }
 });
+
+/** Live (voice) model — locked into the ephemeral token server-side too. */
+export const LIVE_MODEL = 'gemini-2.5-flash-native-audio-preview-12-2025';
+
+/**
+ * Live voice connects by WebSocket directly to Google, so it cannot use the
+ * HTTP proxy. Fetch a single-use ephemeral token from our server (the real
+ * key never reaches the browser) and build a v1alpha client with it.
+ */
+export const createLiveClient = async (): Promise<GoogleGenAI> => {
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            const res = await fetch('/api/live-token', { method: 'POST' });
+            if (!res.ok) throw new Error(`live-token ${res.status}`);
+            const data = await res.json();
+            if (!data?.token) throw new Error('live-token missing token');
+            return new GoogleGenAI({
+                apiKey: data.token,
+                httpOptions: { apiVersion: 'v1alpha' },
+            });
+        } catch (e) {
+            lastError = e;
+            if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+        }
+    }
+    throw lastError instanceof Error ? lastError : new Error('Could not start voice session.');
+};
+
+const isTransientAIError = (error: unknown): boolean => {
+    const status = (error as any)?.status ?? (error as any)?.code;
+    if (typeof status === 'number') return status === 429 || status >= 500;
+    const msg = String((error as any)?.message || error || '');
+    return /\b(429|500|502|503|504)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|fetch failed|network/i.test(msg);
+};
+
+/**
+ * Every generateContent call goes through here: transient 429/5xx/network
+ * failures retry with backoff (0.7s, 1.8s) instead of surfacing as a dead
+ * "trouble connecting" on the first hiccup. Real errors (400/403) fail fast.
+ */
+export const generateContentWithRetry = async (
+    params: Parameters<typeof ai.models.generateContent>[0]
+): Promise<GenerateContentResponse> => {
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+            return await ai.models.generateContent(params);
+        } catch (e) {
+            lastError = e;
+            if (!isTransientAIError(e) || attempt === 2) throw e;
+            await new Promise(r => setTimeout(r, attempt === 0 ? 700 : 1800));
+        }
+    }
+    throw lastError;
+};
 
 interface AnalyticsData {
     programName: string;
@@ -50,7 +106,7 @@ export const getAnalyticsInsights = async (data: AnalyticsData): Promise<AIInsig
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
             config: {
@@ -113,7 +169,7 @@ export const getClinicalDoctorReport = async (
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
             config: {
@@ -155,7 +211,7 @@ export const getJournalReflection = async (journalText: string, language: string
     - Respond ONLY with the text of the reflection, no extra formatting.
     `;
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
         });
@@ -207,7 +263,7 @@ export const generateToolkitExercise = async (
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
         });
@@ -221,7 +277,7 @@ export const generateToolkitExercise = async (
 
 export const generateSpeech = async (text: string, voiceName: string): Promise<string> => {
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: "gemini-2.5-flash-preview-tts",
             contents: [{ parts: [{ text }] }],
             config: {
@@ -280,7 +336,7 @@ export const getConversationFeedback = async (
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
         });
@@ -336,7 +392,7 @@ export const getSponsorInsight = async (data: SponsorInsightData): Promise<AIIns
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
             config: {
@@ -355,12 +411,9 @@ export const getSponsorInsight = async (data: SponsorInsightData): Promise<AIIns
         // Fix: Safely access .text property
         return JSON.parse(response.text?.trim() || "{}");
     } catch (error) {
+        // No dummy insight: the card shows an honest error + retry instead.
         console.error("Error getting sponsor insight:", error);
-        return {
-            type: 'encouragement',
-            title: 'A Gentle Reminder',
-            text: 'Remember to be kind to yourself today. Every step forward, no matter how small, is progress.'
-        };
+        throw new Error("Failed to generate sponsor insight from AI.");
     }
 };
 
@@ -373,7 +426,7 @@ export const generateNotificationMessage = async (type: 'morning' | 'journal_nud
     - Do not include any titles or labels.
     `;
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
         });
@@ -406,7 +459,7 @@ export const getSuggestedResource = async (journalText: string, programName: str
 
     try {
         // Fix: Updated model name to gemini-3-flash-preview as per new guidelines
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
             config: {
@@ -449,7 +502,7 @@ export const getGroupSessionResponse = async (userMessage: string, topicTitle: s
     `;
 
      try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3.1-pro-preview',
             contents: prompt,
             config: {
@@ -476,11 +529,9 @@ export const getGroupSessionResponse = async (userMessage: string, topicTitle: s
         // Fix: Safely access .text property
         return JSON.parse(response.text?.trim() || "{}");
     } catch (error) {
+        // Throw so the page shows its localized error, not fake moderator text.
         console.error("Error in group session response generation:", error);
-        return {
-            moderatorResponse: "I'm sorry, I'm having a little trouble at the moment.",
-            simulatedPeerResponses: []
-        };
+        throw new Error("Failed to generate group session response from AI.");
     }
 };
 
@@ -493,7 +544,7 @@ export const findSoberFriendlyPlaces = async (query: string, location: { latitud
 
     try {
         // Fix: Gemini 3 series is recommended for Maps grounding
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
             config: {
@@ -517,7 +568,7 @@ export const findSoberFriendlyPlaces = async (query: string, location: { latitud
 
 export const summarizeRecentJournals = async (entries: JournalEntry[], language: string): Promise<string> => {
     if (entries.length === 0) {
-        return "User has not written any journal entries recently.";
+        return "";
     }
     const recentEntriesText = entries.map(e => `Date: ${e.date}\nEntry: "${e.text}"`).join('\n---\n');
 
@@ -533,7 +584,7 @@ export const summarizeRecentJournals = async (entries: JournalEntry[], language:
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
         });
@@ -541,13 +592,13 @@ export const summarizeRecentJournals = async (entries: JournalEntry[], language:
         return response.text || "";
     } catch (error) {
         console.error("Error summarizing journals:", error);
-        return "Could not retrieve user data summary.";
+        return ""; // empty memory beats invented memory in the prompt
     }
 };
 
 export const summarizeChatHistory = async (messages: ChatMessage[], language: string): Promise<string> => {
     if (messages.length === 0) {
-        return "No recent conversation history.";
+        return "";
     }
     const transcript = messages.slice(-20).map(m => `${m.role}: ${m.text}`).join('\n');
 
@@ -563,7 +614,7 @@ export const summarizeChatHistory = async (messages: ChatMessage[], language: st
     `;
 
     try {
-        const response = await ai.models.generateContent({
+        const response = await generateContentWithRetry({
             model: 'gemini-3-flash-preview',
             contents: prompt,
         });
@@ -571,6 +622,6 @@ export const summarizeChatHistory = async (messages: ChatMessage[], language: st
         return response.text || "";
     } catch (error) {
         console.error("Error summarizing chat history:", error);
-        return "Could not summarize chat history.";
+        return "";
     }
 };

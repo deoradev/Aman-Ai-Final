@@ -1,5 +1,6 @@
 
 import React, { useEffect } from 'react';
+import { useLocalization } from '../hooks/useLocalization';
 
 interface SEOMetaProps {
   title: string;
@@ -22,6 +23,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
   type = 'website',
   image = 'https://amandigitalcare.com/assets/icon.png'
 }) => {
+  const { t } = useLocalization();
   useEffect(() => {
     // Set Page Title
     document.title = title;
@@ -40,7 +42,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
     setMetaTag('name', 'description', description);
     
     // Keywords list fallback
-    const defaultKeywords = "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics, AI therapist, Aman Digital Care, Aman AI, amandigitalcare.com";
+    const defaultKeywords = t('seo_extra.default_keywords');
     setMetaTag('name', 'keywords', keywords || defaultKeywords);
     
     // Robot Indexing Directives
@@ -93,10 +95,10 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
         "founder": {
         "@type": "Person",
         "name": "Devanshu Deora",
-        "jobTitle": "Visionary Founder",
-        "description": "A leader dedicated to leveraging AI for global kindness and mental health restoration, carrying forward a family legacy of care."
+        "jobTitle": t('seo_extra.founder_job_title'),
+        "description": t('seo_extra.founder_description')
       },
-      "description": "Global mental health and addiction recovery companion leveraging artificial intelligence.",
+      "description": t('seo_extra.org_description'),
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Web, Android, iOS"
     };
@@ -111,7 +113,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
     }
     scriptTag.innerHTML = JSON.stringify(finalSchema, null, 2);
 
-  }, [title, description, keywords, canonicalUrl, schema, noIndex, type, image]);
+  }, [title, description, keywords, canonicalUrl, schema, noIndex, type, image, t]);
 
   return null;
 };

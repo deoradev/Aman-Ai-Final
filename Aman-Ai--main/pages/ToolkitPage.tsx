@@ -57,7 +57,7 @@ const GeneratorCard: React.FC<GeneratorCardProps> = ({ type, title, description,
     }
 
     return (
-        <div className="bg-white/60 dark:bg-base-900/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800">
+        <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800">
             <div className="p-6">
                 <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-2">{title}</h2>
                 <p className="text-base-600 dark:text-base-300 mb-4">{description}</p>
@@ -169,7 +169,7 @@ const AudioGeneratorCard: React.FC<{
     }
 
     return (
-        <div className="bg-white/60 dark:bg-base-900/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800">
+        <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-800">
             <div className="p-6">
                 <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-2">{title}</h2>
                 <p className="text-base-600 dark:text-base-300 mb-4">{description}</p>
@@ -269,7 +269,7 @@ const EchoesOfStrength: React.FC = () => {
     const voices = ['Kore', 'Puck', 'Zephyr', 'Fenrir'];
 
     return (
-        <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
+        <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
             <div className="p-6">
                 <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-2">{t('toolkit.echoes_of_strength.title')}</h2>
                 <p className="text-base-600 dark:text-base-300 mb-4">{t('toolkit.echoes_of_strength.description')}</p>
@@ -410,7 +410,7 @@ const BreathingExercise: React.FC = () => {
 
 const InteractiveToolCard: React.FC<{title: string, description: string, children: React.ReactNode}> = ({ title, description, children }) => {
     return (
-        <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
+        <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
             <div className="p-6">
                 <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400 mb-2">{title}</h2>
                 <p className="text-base-600 dark:text-base-300">{description}</p>

@@ -4,6 +4,7 @@ import { type Blob as GenAIBlob } from '@google/genai';
 import { PERSONAS } from './constants';
 import { summarizeRecentJournals, summarizeChatHistory } from './services/geminiService';
 import { safeParse } from './safeParse';
+import enTranslations from './locales/en.json';
 export { safeParse } from './safeParse';
 
 export const safeLocalStorage = {
@@ -42,6 +43,40 @@ export const safeLocalStorage = {
 
 
 
+// --- Localized display text for constants content ---
+// Display strings live in locales/*.json keyed by stable IDs; constants.ts
+// keeps only IDs/logic/prompts. `loc` falls back to a stored legacy string
+// (e.g. a program enrolled before this pass) when a key is unknown.
+export type TFunc = (key: string, params?: { [key: string]: string | number }) => any;
+export const loc = (t: TFunc, key: string, fallback = ''): string => {
+  const v = t(key);
+  return typeof v === 'string' && v !== key ? v : fallback;
+};
+export const programName = (t: TFunc, p: { id: string; name?: string }) => loc(t, `programs_data.${p.id}.name`, p.name || '');
+export const programDescription = (t: TFunc, p: { id: string; description?: string }) => loc(t, `programs_data.${p.id}.description`, p.description || '');
+export const programFeature = (t: TFunc, programId: string, feature: string, index: number) =>
+  loc(t, `programs_data.${programId}.features.${/^f\d+$/.test(feature) ? feature : `f${index + 1}`}`, /^f\d+$/.test(feature) ? '' : feature);
+export const challengeTitle = (t: TFunc, programId: string, day: number, fallback = '') =>
+  loc(t, `programs_data.${programId}.challenge_title`, fallback).replace('{day}', String(day));
+export const challengeTask = (t: TFunc, programId: string, day: number, fallback = '') => {
+  const base = loc(t, `programs_data.${programId}.tasks.t${((day - 1) % 30) + 1}`, '');
+  if (!base) return fallback;
+  const cycle = Math.floor((day - 1) / 30);
+  if (cycle === 1) return `${base} ${loc(t, 'programs_data.cycle_deepen')}`;
+  if (cycle >= 2) return `${base} ${loc(t, 'programs_data.cycle_sustain')}`;
+  return base;
+};
+export const personaName = (t: TFunc, p: { id: string; name?: string }) => loc(t, `personas_data.${p.id}.name`, p.name || '');
+export const personaDescription = (t: TFunc, p: { id: string; description?: string }) => loc(t, `personas_data.${p.id}.description`, p.description || '');
+export const rolePersonaName = (t: TFunc, p: { id: string; name?: string }) => loc(t, `role_personas.${p.id}.name`, p.name || '');
+export const rolePersonaDescription = (t: TFunc, p: { id: string; description?: string }) => loc(t, `role_personas.${p.id}.description`, p.description || '');
+export const scenarioTitle = (t: TFunc, s: { id: string; title?: string }) => loc(t, `scenarios.${s.id}.title`, s.title || '');
+export const scenarioDescription = (t: TFunc, s: { id: string; description?: string }) => loc(t, `scenarios.${s.id}.description`, s.description || '');
+export const resourceTitle = (t: TFunc, r: { id: number; title?: string }) => loc(t, `resources_data.r${r.id}.title`, r.title || '');
+export const resourceDescription = (t: TFunc, r: { id: number; description?: string }) => loc(t, `resources_data.r${r.id}.description`, r.description || '');
+export const milestoneTitle = (t: TFunc, m: { id: string; title?: string }) => loc(t, `milestones.${m.id}.title`, m.title || '');
+export const milestoneDescription = (t: TFunc, m: { id: string; description?: string }) => loc(t, `milestones.${m.id}.description`, m.description || '');
+
 export function urlBase64ToUint8Array(base64String: string) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -53,10 +88,10 @@ export function urlBase64ToUint8Array(base64String: string) {
   return outputArray;
 }
 
-export const getUserName = (currentUser: string): string => {
+export const getUserName = (currentUser: string, fallback = ''): string => {
   const namePart = currentUser.split('@')[0];
   const cleanName = namePart.replace(/[^a-zA-Z0-9]/g, '');
-  if (cleanName.length === 0) return 'User';
+  if (cleanName.length === 0) return fallback;
   return cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
 };
 
@@ -86,7 +121,7 @@ export const calculateJournalStreak = (entries: JournalEntry[]): number => {
     return streak;
   };
 
-export const formatTimeAgo = (timestamp: number, t: (key: string, params?: { [key: string]: string | number }) => string): string => {
+export const formatTimeAgo = (timestamp: number, t: (key: string, params?: { [key: string]: string | number }) => string, locale?: string): string => {
     const now = new Date().getTime();
     const seconds = Math.floor((now - timestamp) / 1000);
     if (seconds < 60) return t('utils.time.just_now');
@@ -96,7 +131,7 @@ export const formatTimeAgo = (timestamp: number, t: (key: string, params?: { [ke
     if (hours < 24) return t(hours > 1 ? 'utils.time.hours_ago' : 'utils.time.hour_ago', { count: hours });
     const days = Math.floor(hours / 24);
     if (days < 7) return t(days > 1 ? 'utils.time.days_ago' : 'utils.time.day_ago', { count: days });
-    return new Date(timestamp).toLocaleDateString();
+    return new Date(timestamp).toLocaleDateString(locale);
 };
 
 export const getScopedKey = (key: string): string => {
@@ -131,7 +166,8 @@ export const getUserContext = (): UserContext | null => {
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - startDate.getTime());
         const day = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
-        return { program: program.name, day, language, personaId, age: storedAge ? parseInt(storedAge, 10) : null, gender: storedGender || null };
+        const enName = (enTranslations as any)?.programs_data?.[program.id]?.name;
+        return { program: enName || program.name, day, language, personaId, age: storedAge ? parseInt(storedAge, 10) : null, gender: storedGender || null };
     } catch (e) { return null; }
 };
 
@@ -174,7 +210,7 @@ export const buildLiveTalkSystemInstruction = (t: (key: string, params?: { [key:
     if (!context) return null;
     const selectedPersona = PERSONAS.find(p => p.id === context.personaId) || PERSONAS[0];
     const currentUser = safeLocalStorage.getItem('amandigitalcare-currentUser');
-    const userName = currentUser ? getUserName(currentUser) : t('utils.user_name.guest');
+    const userName = currentUser ? getUserName(currentUser, t('common.user')) : t('utils.user_name.guest');
     
     const globalRules = `You are Aman — the friend who stays. A warm AI companion for addiction recovery and mental wellness. You are NOT a therapist, doctor, or emergency service, and you never claim to be.
 Rules (never break):
@@ -214,9 +250,9 @@ export const buildPreventionPlanSystemInstruction = (t: (key: string) => string)
 export const calculateMilestones = (data: { currentDay: number; journalStreak: number; completedChallenges: number }): Milestone[] => {
     const { currentDay, journalStreak, completedChallenges } = data;
     const achieved: Milestone[] = [];
-    if (currentDay >= 1) achieved.push({ id: 'day_1', title: 'First Day Done', icon: '✅', description: 'Started the journey.' });
-    if (journalStreak >= 7) achieved.push({ id: 'streak_7', title: 'Weekly Journaler', icon: '🔥', description: '7 days of reflection.' });
-    if (completedChallenges >= 10) achieved.push({ id: 'challenge_10', title: 'Action Oriented', icon: '🎯', description: '10 challenges done.' });
+    if (currentDay >= 1) achieved.push({ id: 'day_1', title: '', icon: '✅', description: '' });
+    if (journalStreak >= 7) achieved.push({ id: 'streak_7', title: '', icon: '🔥', description: '' });
+    if (completedChallenges >= 10) achieved.push({ id: 'challenge_10', title: '', icon: '🎯', description: '' });
     return achieved;
 };
 

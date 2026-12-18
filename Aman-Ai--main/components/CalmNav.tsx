@@ -4,17 +4,18 @@ import { useLocalization } from '../hooks/useLocalization';
 
 /**
  * CalmNav — floating glass iOS dock (mobile).
- * Talk · Today · Journey · Support · Language · SOS.
+ * Home · Talk · Today · Journey · Support · Language · SOS.
  * The four spaces, the language switcher and crisis help — one thumb away.
  */
 
 const iconProps = {
-  width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none',
+  width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none',
   stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const, 'aria-hidden': true,
 };
 
 const Icons: Record<string, React.ReactNode> = {
+  home: (<svg {...iconProps}><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" /></svg>),
   talk: (<svg {...iconProps}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>),
   today: (<svg {...iconProps}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>),
   journey: (<svg {...iconProps}><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>),
@@ -24,6 +25,7 @@ const Icons: Record<string, React.ReactNode> = {
 };
 
 const SPACES = [
+  { to: '/', labelKey: 'nav.home', icon: 'home', aliases: ['/'] },
   { to: '/talk', labelKey: 'nav.talk', icon: 'talk', aliases: ['/talk', '/live-talk'] },
   { to: '/today', labelKey: 'nav.today', icon: 'today', aliases: ['/today', '/dashboard'] },
   { to: '/journey', labelKey: 'nav.journey', icon: 'journey', aliases: ['/journey', '/programs'] },
@@ -42,12 +44,12 @@ const CalmNav: React.FC<CalmNavProps> = ({ onOpenLanguage, onSOS }) => {
   const langCode = (language || 'en').slice(0, 2).toUpperCase();
 
   const itemBase =
-    'relative z-10 flex flex-col items-center justify-center gap-0.5 min-h-[3.4rem] rounded-full text-[10px] font-extrabold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400';
+    'relative z-10 flex flex-col items-center justify-center gap-0.5 min-h-[3.3rem] rounded-full text-[9px] font-extrabold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400';
 
   return (
     <nav
       aria-label={t('nav.spaces')}
-      className="fixed inset-x-0 bottom-0 z-40 lg:hidden px-3 pointer-events-none"
+      className="fixed inset-x-0 bottom-0 z-40 lg:hidden px-2 pointer-events-none"
       style={{ paddingBottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
     >
       <div className="aman-dock pointer-events-auto relative mx-auto max-w-md rounded-[2rem] px-1.5 py-1.5">
@@ -60,7 +62,7 @@ const CalmNav: React.FC<CalmNavProps> = ({ onOpenLanguage, onSOS }) => {
             transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
           }}
         />
-        <div className="relative grid grid-cols-6">
+        <div className="relative grid grid-cols-7">
           {SPACES.map((space, i) => (
             <NavLink
               key={space.to}

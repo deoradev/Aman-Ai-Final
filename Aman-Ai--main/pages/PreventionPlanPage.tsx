@@ -3,7 +3,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { LiveServerMessage, Modality, Type, FunctionDeclaration } from '@google/genai';
-import { ai } from '../services/geminiService';
+import { createLiveClient, LIVE_MODEL } from '../services/geminiService';
 import { buildPreventionPlanSystemInstruction, createBlob, decode, decodeAudioData } from '../utils';
 import { safeParse } from '../safeParse';
 import { PreventionPlan } from '../types';
@@ -226,14 +226,15 @@ const PreventionPlanPage: React.FC = () => {
                 },
                 onerror: (e: any) => { 
                     console.error("Live API Error:", e);
-                    setError("Connection lost. Please try again."); 
+                    setError(t('prevention_extra.connection_lost')); 
                     cleanup(); 
                 },
                 onclose: () => cleanup(),
             };
 
-            sessionPromiseRef.current = ai.live.connect({
-                model: 'gemini-2.5-flash-native-audio-preview-12-2025',
+            const liveClient = await createLiveClient();
+            sessionPromiseRef.current = liveClient.live.connect({
+                model: LIVE_MODEL,
                 callbacks,
                 config: {
                     responseModalities: [Modality.AUDIO],
@@ -243,8 +244,10 @@ const PreventionPlanPage: React.FC = () => {
                     systemInstruction,
                 }
             });
-        } catch (err) {
-            setError("Could not access microphone.");
+        } catch (err: any) {
+            const isMic = err?.name === 'NotAllowedError' || err?.name === 'NotFoundError' || err?.name === 'NotReadableError';
+            setError(isMic ? t('prevention_extra.mic_error') : t('ai.error_retry'));
+            cleanup();
             setStatus('error');
         }
     };
@@ -257,7 +260,7 @@ const PreventionPlanPage: React.FC = () => {
                 navigate('/dashboard');
             }, 1000);
         } catch (e) {
-            setError('Failed to save plan.');
+            setError(t('prevention_extra.save_failed'));
             setStatus('error');
         }
     };
@@ -275,7 +278,7 @@ const PreventionPlanPage: React.FC = () => {
                      {transcriptions.length > 0 && (
                         <div className="mb-8">
                             <h2 className="text-xl font-bold text-primary-500 mb-3 border-b border-primary-200 dark:border-primary-800 pb-2">{t('prevention_plan_page.transcript_title')}</h2>
-                            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-4 rounded-xl shadow-soft max-h-64 overflow-y-auto space-y-4" role="log" aria-live="polite">
+                            <div className="aman-card p-4 rounded-xl shadow-soft max-h-64 overflow-y-auto space-y-4" role="log" aria-live="polite">
                                 {transcriptions.map((transcript, index) => (
                                     <TranscriptionBubble 
                                         key={index}
@@ -288,7 +291,7 @@ const PreventionPlanPage: React.FC = () => {
                         </div>
                     )}
 
-                    <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md rounded-2xl shadow-soft p-6 space-y-6">
+                    <div className="aman-card rounded-2xl shadow-soft p-6 space-y-6">
                         <PlanSection title={t('prevention_plan_page.my_why_title')}>
                             <p className="italic text-lg text-base-800 dark:text-base-200">{plan.myWhy || ' '}</p>
                         </PlanSection>
@@ -320,11 +323,11 @@ const PreventionPlanPage: React.FC = () => {
 
                         {status === 'idle' || status === 'ended' || status === 'error' ? (
                             <button onClick={handleStartSession} className="bg-primary-500 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-primary-600 transition-all">
-                                {plan.myWhy ? "Continue Building Plan" : "Start Building Plan"}
+                                {plan.myWhy ? t('prevention_extra.continue_building') : t('prevention_extra.start_building')}
                             </button>
                         ) : status === 'connecting' || status === 'active' ? (
                             <button onClick={cleanup} className="bg-warning-500 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-warning-600 transition-all">
-                                {status === 'connecting' ? t('live_talk.connecting_button') : "End Session"}
+                                {status === 'connecting' ? t('live_talk.connecting_button') : t('live_talk.stop_button')}
                             </button>
                         ) : null}
 
@@ -332,7 +335,7 @@ const PreventionPlanPage: React.FC = () => {
                         
                         <div>
                             <button onClick={handleSavePlan} disabled={status === 'saving' || status === 'active' || status === 'connecting'} className="text-sm font-semibold bg-base-800 text-white dark:bg-base-200 dark:text-base-900 py-2 px-6 rounded-lg hover:bg-base-700 dark:hover:bg-base-300 transition-colors disabled:opacity-50">
-                                {status === 'saving' ? "Saving..." : t('prevention_plan_page.save_button')}
+                                {status === 'saving' ? t('common.saving') : t('prevention_plan_page.save_button')}
                             </button>
                         </div>
                     </div>

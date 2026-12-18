@@ -22,15 +22,15 @@ const CrisisSupportModal: React.FC<CrisisSupportModalProps> = ({ onClose }) => {
 
     const helpResources = [
         {
-            title: 'Tele-MANAS — 14416 (India, free, 24×7)',
-            description: 'Government of India mental-health helpline. Free, confidential, many languages. Toll-free: 1800-891-4416.',
+            title: t('crisis_extra.telemanas_title'),
+            description: t('crisis_extra.telemanas_description'),
             link: 'tel:14416',
             icon: '🇮🇳',
             highlight: true
         },
         {
-            title: 'Emergency — 112 (India)',
-            description: 'If you or someone else is in immediate danger, call 112 now.',
+            title: t('crisis_extra.emergency_title'),
+            description: t('crisis_extra.emergency_description'),
             link: 'tel:112',
             icon: '🚨',
             highlight: true

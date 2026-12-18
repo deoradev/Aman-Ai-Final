@@ -4,7 +4,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import { MoodEntry, JournalEntry, Program, Goal, Milestone, WellnessEntry } from '../types';
-import { calculateJournalStreak, calculateMilestones, formatTimeAgo } from '../utils';
+import { calculateJournalStreak, calculateMilestones, formatTimeAgo, programName, milestoneTitle, milestoneDescription } from '../utils';
 import { safeParse } from '../safeParse';
 import MoodTrendChart from '../components/MoodTrendChart';
 import { getAnalyticsInsights } from '../services/geminiService';
@@ -72,7 +72,7 @@ const AnalyticsPage: React.FC = () => {
             }).length;
 
             const analyticsData = {
-                programName: program.name,
+                programName: programName(t, program),
                 journalCount: journalEntries.filter(j => new Date(j.date) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)).length,
                 challengeCount: last30DaysChallenges.length,
                 moods: { happy: happyCount, neutral: neutralCount, sad: sadCount },
@@ -105,8 +105,8 @@ const AnalyticsPage: React.FC = () => {
 
   const handleShare = async () => {
     const shareData = {
-        title: 'My Healing Journey',
-        text: `I've reached Day ${currentDay} on my path to wellness with Aman AI. Healing is a journey, and I'm proud of my progress! #AmanAI #Wellness`,
+        title: t('analytics_extra.share_title'),
+        text: t('analytics_extra.share_text', { day: currentDay }),
         url: 'https://amandigitalcare.com'
     };
 
@@ -115,7 +115,7 @@ const AnalyticsPage: React.FC = () => {
             await navigator.share(shareData);
         } else {
             await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-            showToast('Progress copied to clipboard! Share it on your socials.', 'success');
+            showToast(t('analytics_extra.share_copied'), 'success');
         }
     } catch (err) {
         console.error(err);
@@ -163,7 +163,7 @@ const AnalyticsPage: React.FC = () => {
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
             </svg>
-            Share My Story
+            {t('analytics_extra.share_button')}
           </button>
         </div>
 
@@ -171,27 +171,27 @@ const AnalyticsPage: React.FC = () => {
             <StatCard title={t('analytics.program_progress.title')} value={currentDay} subtitle={t('analytics.stat.progress_subtitle')} total={90} color="primary" />
             <StatCard title={t('dashboard.progress_title')} value={completedChallenges.length} subtitle={t('analytics.stat.challenges_subtitle')} total={90} color="accent" />
             <StatCard title={t('analytics.streak.title')} value={calculateJournalStreak(journalEntries)} subtitle={t('analytics.streak.days')} color="secondary" />
-            <StatCard title={t('analytics.milestones.title')} value={milestones.length} subtitle="achieved" color="warning" />
+            <StatCard title={t('analytics.milestones.title')} value={milestones.length} subtitle={t('analytics_extra.achieved')} color="warning" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.mood.title')}</h2>
                 <MoodTrendChart data={moodHistory} />
             </div>
 
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.wellness.title')}</h2>
                 <WellnessTrendChart data={wellnessHistory} />
             </div>
 
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.recent_entries.title')}</h2>
                 <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                     {journalEntries.length > 0 ? journalEntries.slice().reverse().map((entry, i) => (
                         <div key={i} className="p-4 bg-base-100/50 dark:bg-base-700/50 rounded-xl border border-base-200 dark:border-base-600">
-                            <p className="text-xs font-semibold text-primary-600 dark:text-primary-400 mb-1">{new Date(entry.date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                            <p className="text-xs font-semibold text-primary-600 dark:text-primary-400 mb-1">{new Date(entry.date).toLocaleDateString(language, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
                             <p className="text-base-700 dark:text-base-200 italic line-clamp-3">"{entry.text}"</p>
                         </div>
                     )) : <p className="text-base-500 dark:text-base-400 italic text-center py-4">{t('analytics.no_journal_entries')}</p>}
@@ -200,7 +200,7 @@ const AnalyticsPage: React.FC = () => {
           </div>
 
           <div className="space-y-8">
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.insights.title')}</h2>
                 {isInsightsLoading ? (
                     <div className="flex justify-center py-8">
@@ -225,7 +225,7 @@ const AnalyticsPage: React.FC = () => {
                 )}
             </div>
 
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.mood_distribution.title')}</h2>
                 <div className="space-y-4">
                     <div className="relative pt-1">
@@ -258,15 +258,15 @@ const AnalyticsPage: React.FC = () => {
                 </div>
             </div>
 
-            <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft">
+            <div className="aman-card p-6 rounded-2xl shadow-soft">
                 <h2 className="text-xl font-bold text-base-800 dark:text-base-200 mb-6">{t('analytics.milestones.title')}</h2>
                 <div className="space-y-3">
                     {milestones.length > 0 ? milestones.slice().reverse().map(m => (
                         <div key={m.id} className="flex items-center gap-3 p-3 bg-base-100/50 dark:bg-base-700/50 rounded-xl border border-base-200 dark:border-base-600">
                             <span className="text-2xl">{m.icon}</span>
                             <div>
-                                <p className="font-bold text-sm text-base-800 dark:text-base-100">{m.title}</p>
-                                <p className="text-[10px] text-base-500 dark:text-base-400 leading-tight uppercase tracking-wider">{m.description}</p>
+                                <p className="font-bold text-sm text-base-800 dark:text-base-100">{milestoneTitle(t, m)}</p>
+                                <p className="text-[10px] text-base-500 dark:text-base-400 leading-tight uppercase tracking-wider">{milestoneDescription(t, m)}</p>
                             </div>
                         </div>
                     )) : <p className="text-sm text-base-500 dark:text-base-400 italic">{t('analytics.milestones.empty')}</p>}
@@ -289,7 +289,7 @@ const StatCard = ({ title, value, subtitle, total, color }: { title: string; val
     };
     
     return (
-        <div className="bg-white/60 dark:bg-base-800/60 backdrop-blur-md p-6 rounded-2xl shadow-soft flex flex-col items-center text-center">
+        <div className="aman-card p-6 rounded-2xl shadow-soft flex flex-col items-center text-center">
             <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 ${colorClasses[color]}`}>{title}</span>
             <div className="flex items-baseline gap-1">
                 <span className="text-4xl font-black text-base-900 dark:text-white tracking-tighter">{value}</span>

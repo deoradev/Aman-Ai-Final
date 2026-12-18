@@ -3,8 +3,10 @@ import React, { memo } from 'react';
 import { NavLink } from 'react-router-dom';
 import { DailyChallenge, MoodEntry } from '../types';
 import { useLocalization } from '../hooks/useLocalization';
+import { challengeTitle, challengeTask } from '../utils';
 
 interface TodayFocusProps {
+  programId?: string;
   dailyChallenge: DailyChallenge | null;
   isChallengeCompleted: boolean;
   onCompleteChallenge: () => void;
@@ -14,6 +16,7 @@ interface TodayFocusProps {
 }
 
 const TodayFocus: React.FC<TodayFocusProps> = ({
+  programId = '',
   dailyChallenge,
   isChallengeCompleted,
   onCompleteChallenge,
@@ -24,7 +27,7 @@ const TodayFocus: React.FC<TodayFocusProps> = ({
   const { t } = useLocalization();
 
   return (
-    <section className="bg-white/60 dark:bg-base-900/60 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-soft border border-base-200 dark:border-base-800">
+    <section className="aman-card p-6 sm:p-8 rounded-2xl shadow-soft border border-base-200 dark:border-base-800">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
             <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">{t('dashboard.today_focus.title')}</h2>
             <NavLink to="/analytics" className="text-sm font-semibold text-primary-500 hover:underline">
@@ -58,8 +61,8 @@ const TodayFocus: React.FC<TodayFocusProps> = ({
                 {dailyChallenge && (
                     <div className="p-5 bg-primary-50 dark:bg-primary-900/20 rounded-xl border border-primary-100 dark:border-primary-800">
                         <h3 className="text-xs font-black uppercase text-primary-600 dark:text-primary-400 mb-2 tracking-widest">{t('dashboard.today_focus.challenge_title')}</h3>
-                        <p className="font-bold text-base-900 dark:text-base-100 mb-1">{dailyChallenge.title}</p>
-                        <p className="text-sm text-base-600 dark:text-base-400 italic mb-4">"{dailyChallenge.task}"</p>
+                        <p className="font-bold text-base-900 dark:text-base-100 mb-1">{challengeTitle(t, programId, dailyChallenge.day, dailyChallenge.title)}</p>
+                        <p className="text-sm text-base-600 dark:text-base-400 italic mb-4">"{challengeTask(t, programId, dailyChallenge.day, dailyChallenge.task)}"</p>
                         <button 
                             onClick={onCompleteChallenge}
                             disabled={isChallengeCompleted}

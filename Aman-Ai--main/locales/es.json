@@ -40,7 +40,9 @@
   "footer": {
     "subtitle": "Tu compañero confidencial para la recuperación de adicciones y el bienestar mental.",
     "copyright": "© {year} Aman Digital Care. Una iniciativa sin fines de lucro de la Fundación AMAN AI. Todos los derechos reservados.",
-    "policies": "Políticas y Legal"
+    "policies": "Políticas y Legal",
+    "technical_support": "Soporte técnico",
+    "legacy_line": "Una iniciativa distinguida de Legacy House of Deora & Co."
   },
   "community": {
     "title": "Muro de la Comunidad",
@@ -278,6 +280,11 @@
     "challenge_button": {
       "complete": "Marcar como Completado",
       "completed": "Desafío Terminado ✓"
+    },
+    "wellness": {
+      "activity_high": "Alta",
+      "activity_moderate": "Moderada",
+      "activity_low": "Baja"
     }
   },
   "analytics": {
@@ -623,6 +630,26 @@
     },
     "keywords": {
       "default": "recuperación de adicciones, app de sobriedad, apoyo salud mental, compañero IA gratis, asesoramiento TCC, prevención de recaídas, vida sobria, ayuda drogadicción"
+    },
+    "resources": {
+      "title": "Biblioteca y recursos de recuperación | Aman Digital Care",
+      "description": "Guías y ejercicios para la recuperación de adicciones y el bienestar mental de Aman Digital Care."
+    },
+    "privacy_policy": {
+      "title": "Política de Privacidad | Aman Digital Care",
+      "description": "Cómo maneja Aman Digital Care tu información: datos personales almacenados en tu dispositivo, tus derechos a exportarlos o eliminarlos, y cómo se utilizan los servicios de terceros."
+    },
+    "terms_of_service": {
+      "title": "Términos de Servicio | Aman Digital Care",
+      "description": "Términos que rigen tu uso de Aman Digital Care, incluidos el descargo médico, las responsabilidades del usuario, la privacidad, la responsabilidad, la terminación y la ley aplicable."
+    },
+    "cookie_policy": {
+      "title": "Política de Cookies | Aman Digital Care",
+      "description": "Cómo utiliza Aman Digital Care el almacenamiento local de tu navegador en lugar de cookies de seguimiento o publicidad, qué se almacena y cómo puedes borrarlo."
+    },
+    "disclaimer": {
+      "title": "Descargo Clínico | Aman Digital Care",
+      "description": "Aman Digital Care es una herramienta de bienestar y autoayuda, no un dispositivo médico ni un proveedor de atención médica. Busca siempre asesoramiento profesional; en una emergencia, llama al 911."
     }
   },
   "about_page": {
@@ -710,7 +737,10 @@
     "view_story": "Ver historia",
     "garden": "Evolución del jardín",
     "reflection": "Reflexión profunda",
-    "encryption": "Cifrado local activo"
+    "encryption": "Cifrado local activo",
+    "mood_week": "Ánimo — últimos 7 días",
+    "journal_week": "Diario — últimos 7 días",
+    "growth_points": "{count} puntos de crecimiento"
   },
   "prog": {
     "free_line": "Gratis · A tu ritmo · Sin juicios",
@@ -728,6 +758,675 @@
     "ai_companion": "Compañero de IA"
   },
   "err": {
-    "title": "Algo salió mal."
+    "title": "Algo salió mal.",
+    "body": "Sentimos las molestias. Intenta actualizar la página. Si el problema continúa, contacta con soporte.",
+    "refresh": "Actualizar página",
+    "init_title": "Error de inicialización del sistema"
+  },
+  "about": {
+    "seo_title": "Nuestra misión y legado | Devanshu Deora | Aman Digital Care",
+    "seo_description": "Fundada en la creencia de la bondad por Devanshu Deora, Aman Digital Care continúa un legado familiar de ayudar a miles de personas a encontrar sanación.",
+    "seo_keywords": "Devanshu Deora, Aman Foundation, bondad en la salud mental, IA para el bien, recuperación sin fines de lucro",
+    "schema_description": "Compañero global de salud mental y recuperación de adicciones que aprovecha la inteligencia artificial para que el apoyo sea accesible para todos.",
+    "hero_eyebrow": "La historia humana",
+    "hero_title": "Arraigados en la bondad",
+    "hero_quote": "\"Aman Digital Care no es solo un algoritmo. Es el legado de la devoción de una familia por la sanación, reinventado por un hijo que cree que la bondad es la medicina más poderosa del mundo.\"",
+    "vision_title": "La visión de Devanshu Deora",
+    "vision_p1": "Nuestro fundador, **Devanshu Deora**, creció presenciando el poder transformador del cuidado compasivo. Su familia ha acompañado a miles de personas en los momentos más oscuros de la adicción.",
+    "vision_p2": "Devanshu se dio cuenta de que, aunque el legado era profundo, la necesidad era global. Creó Aman AI para garantizar que, estés donde estés —desde un pequeño pueblo hasta una metrópolis bulliciosa—, tengas acceso a la misma bondad y al apoyo basado en evidencia que su familia ha brindado durante décadas.",
+    "legacy_badge": "Legado familiar",
+    "authority_title": "Autoridad global (E-A-T)",
+    "legacy_title": "Legado",
+    "legacy_text": "Un legado familiar de apoyo en desintoxicación y rehabilitación, llevado adelante con tecnología.",
+    "impact_title": "Impacto",
+    "impact_text": "Miles de vidas tocadas a través del cuidado presencial — ahora llegando a cualquier persona con un teléfono.",
+    "vision_card_title": "Visión",
+    "vision_card_text": "Pioneros en IA ética para cerrar la brecha de accesibilidad en la salud mental global.",
+    "join_title": "Únete al movimiento",
+    "join_text": "Sé parte de una misión donde la tecnología sirve a la humanidad. Explora nuestros programas gratuitos y comienza tu camino hoy.",
+    "join_cta": "Comienza tu camino gratuito"
+  },
+  "approach": {
+    "seo_title": "Nuestro enfoque basado en evidencia | Apoyo gratuito con IA para la adicción",
+    "seo_description": "Descubre cómo Aman AI combina CBT clínica, mindfulness y 20 años de experiencia en rehabilitación para ofrecer apoyo de recuperación gratuito y confidencial.",
+    "seo_keywords": "aplicación CBT para la recuperación, herramienta de mindfulness para la adicción, IA gratuita de salud mental, compañero confidencial de sobriedad",
+    "faq1_q": "¿Cómo ayuda la IA en la recuperación de la adicción?",
+    "faq1_a": "Aman AI utiliza técnicas basadas en evidencia como la terapia cognitivo-conductual (CBT) y el mindfulness para brindar apoyo confidencial 24/7, ayudando a las personas a identificar desencadenantes y gestionar los antojos en tiempo real.",
+    "faq2_q": "¿Existe una aplicación gratuita para apoyo confidencial de salud mental?",
+    "faq2_a": "Sí, Aman Digital Care es una iniciativa completamente gratuita y sin fines de lucro de la AMAN AI Foundation, diseñada para brindar apoyo privado de salud mental y adicciones a nivel global.",
+    "clinical_title": "Construido sobre bases clínicas",
+    "clinical_intro": "Nuestra metodología cierra la brecha entre la ciencia clínica tradicional y la tecnología moderna accesible.",
+    "cbt_title": "Enfoque CBT",
+    "cbt_text": "Transformar patrones de pensamiento negativos en conductas cognitivas saludables mediante la guía de la IA.",
+    "mindfulness_title": "Mindfulness",
+    "mindfulness_text": "Técnicas basadas en MBSR para crear una pausa entre los antojos y las acciones.",
+    "mi_title": "Estrategia MI",
+    "mi_text": "Fortalecer la motivación interna para un cambio de conducta duradero.",
+    "alt_title": "Aman AI: la mejor alternativa gratuita a las aplicaciones de recuperación de pago",
+    "anonymous_title": "Anónimo y seguro",
+    "anonymous_text": "A diferencia de muchas aplicaciones de salud mental, Aman Digital Care almacena tus datos personales localmente. No necesitamos tu identidad real para ayudarte a sanar. Esto nos convierte en la opción principal para una recuperación confidencial.",
+    "availability_title": "Disponibilidad 24/7",
+    "availability_text": "El antojo no espera al horario laboral. Nuestro compañero de IA está listo para hablar a las 3 a. m. o a las 3 p. m., brindando ejercicios de conexión inmediata y apoyo emocional cuando más lo necesitas.",
+    "cta_title": "Comienza tu camino de recuperación",
+    "cta_text": "Únete a miles de personas que usan herramientas basadas en evidencia para una vida más saludable.",
+    "cta_button": "Explorar programas gratuitos"
+  },
+  "clinical": {
+    "badge": "Resumen privado: compártelo solo si tú lo eliges",
+    "title": "Sincronización clínica",
+    "subtitle": "Genera un resumen profesional de progreso para tu médico o terapeuta.",
+    "prepare_button": "Preparar resumen médico",
+    "view_button": "Ver resumen preparado",
+    "report_title": "Informe de progreso del paciente",
+    "report_subtitle": "Generado por Aman AI Companion",
+    "situation_heading": "Situación clínica",
+    "triggers_heading": "Desencadenantes identificados",
+    "positives_heading": "Observaciones positivas",
+    "concerns_heading": "Preocupaciones profesionales",
+    "footer": "Informe confidencial solo para uso profesional"
+  },
+  "insight": {
+    "heading": "La visión profunda de Aman",
+    "daily_thought_title": "Un pensamiento diario",
+    "stop_echo": "Detener eco",
+    "listen_echo": "Escuchar el eco",
+    "live_voice_chat": "Chat de voz en vivo",
+    "audio_failed_toast": "La reproducción de audio falló. Revisa tu volumen."
+  },
+  "crisis_extra": {
+    "telemanas_title": "Tele-MANAS — 14416 (India, gratuito, 24×7)",
+    "telemanas_description": "Línea de ayuda de salud mental del Gobierno de la India. Gratuita, confidencial, muchos idiomas. Sin costo: 1800-891-4416.",
+    "emergency_title": "Emergencia — 112 (India)",
+    "emergency_description": "Si tú u otra persona están en peligro inmediato, llama ahora al 112."
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "send_message": "Enviar mensaje",
+    "close_modal": "Cerrar ventana",
+    "loading": "Cargando",
+    "crisis_support": "Apoyo en crisis",
+    "read_more": "Leer más",
+    "switch_light": "Cambiar a modo claro",
+    "switch_dark": "Cambiar a modo oscuro",
+    "logo_alt": "Logotipo de Aman Digital Care",
+    "saving": "Guardando...",
+    "user": "Usuario",
+    "retry": "Intentar de nuevo"
+  },
+  "dashboard_extra": {
+    "seo_title": "Centro de bienestar | Aman AI",
+    "seo_description": "Panel terapéutico digital confidencial.",
+    "program_journey": "Viaje de {program}",
+    "day_of_90": "Día {day} de 90",
+    "journal_placeholder": "Escribe aquí tus pensamientos privados. Se guardan solo en tu dispositivo.",
+    "entry_secured": "Entrada guardada ✓",
+    "lock_entry": "Guardar entrada",
+    "top": "Top"
+  },
+  "analytics_extra": {
+    "share_button": "Compartir mi historia",
+    "share_title": "Mi camino de sanación",
+    "share_text": "He llegado al día {day} en mi camino hacia el bienestar con Aman AI. Sanar es un viaje, ¡y estoy orgulloso/a de mi progreso! #AmanAI #Wellness",
+    "share_copied": "¡Progreso copiado al portapapeles! Compártelo en tus redes sociales.",
+    "achieved": "logrados"
+  },
+  "milestones": {
+    "day_1": {
+      "title": "Primer día completado",
+      "description": "Comenzaste el viaje."
+    },
+    "streak_7": {
+      "title": "Diario semanal",
+      "description": "7 días de reflexión."
+    },
+    "challenge_10": {
+      "title": "Orientado a la acción",
+      "description": "10 desafíos completados."
+    }
+  },
+  "contact_extra": {
+    "counselor_heading": "Consejero dedicado para India",
+    "counselor_desc": "Ofrece apoyo personal directo y orientación para la recuperación.",
+    "call": "Llamar al {number}",
+    "mail_subject": "Formulario de contacto - {name}",
+    "mail_name": "Nombre",
+    "mail_email": "Correo electrónico",
+    "mail_message": "Mensaje",
+    "contact_type": "Atención al cliente",
+    "keywords_prefix": "contactar Aman Digital Care, soporte, alianza"
+  },
+  "chatbot_extra": {
+    "crisis_message": "Estoy en crisis ahora mismo.",
+    "yes_help": "Sí, necesito ayuda",
+    "change_persona": "Cambiar personaje",
+    "init_error": "No se pudo iniciar. Revisa tu conexión."
+  },
+  "conversation_extra": {
+    "with_persona": "con {name}",
+    "feedback_well": "Lo que salió bien",
+    "feedback_improve": "Cosas para intentar la próxima vez",
+    "fallback_well": "¡Gran trabajo practicando!",
+    "fallback_improve": "Sigue con el gran trabajo."
+  },
+  "community_extra": {
+    "image_too_large": "La imagen es demasiado grande. Elige una imagen de menos de 5 MB.",
+    "image_read_failed": "No se pudo leer el archivo de imagen."
+  },
+  "prevention_extra": {
+    "continue_building": "Seguir creando el plan",
+    "start_building": "Empezar a crear el plan",
+    "connection_lost": "Se perdió la conexión. Inténtalo de nuevo.",
+    "mic_error": "No se pudo acceder al micrófono.",
+    "save_failed": "No se pudo guardar el plan."
+  },
+  "live_extra": {
+    "connection_failed": "La conexión falló. Revisa tu micrófono y tu red.",
+    "not_enrolled": "No se pudo preparar la instrucción del sistema. ¿Estás inscrito/a en un programa?",
+    "audio_worklet_unsupported": "AudioWorklet no es compatible con este navegador."
+  },
+  "home_extra": {
+    "alt_hero": "Un joven respirando con calma mientras amanece sobre una azotea",
+    "talk_to_aman": "Hablar con Aman",
+    "alt_night": "Un hombre despierto a las 2 a. m., con la luz del teléfono en una habitación oscura",
+    "alt_counsellor": "Un consejero amable escuchando en la cálida luz de la mañana",
+    "alt_sunrise": "Caminando hacia el amanecer junto a un puesto de té"
+  },
+  "resources_extra": {
+    "schema_name": "Recursos de recuperación de Aman Digital Care",
+    "keywords_prefix": "recursos de recuperación"
+  },
+  "programs_extra": {
+    "keywords_prefix": "programas de recuperación"
+  },
+  "seo_extra": {
+    "default_keywords": "recuperación de adicciones, app de sobriedad, apoyo en salud mental, compañero de IA gratuito, consejería TCC, prevención de recaídas, vida sobria, recuperación del alcohol, ayuda contra drogas, terapéutica digital, terapeuta de IA, Aman Digital Care, Aman AI, amandigitalcare.com",
+    "founder_job_title": "Fundador visionario",
+    "founder_description": "Un líder dedicado a aprovechar la IA para la bondad global y la restauración de la salud mental, continuando un legado familiar de cuidado.",
+    "org_description": "Compañero global de salud mental y recuperación de adicciones que aprovecha la inteligencia artificial."
+  },
+  "resources_data": {
+    "r1": {
+      "title": "Comprender tus desencadenantes",
+      "description": "Aprende a identificar a las personas, los lugares y las emociones que provocan antojos."
+    },
+    "r2": {
+      "title": "Meditación de atención plena de 5 minutos",
+      "description": "Un ejercicio sencillo para centrarte cuando te sientes abrumado o ansioso."
+    },
+    "r3": {
+      "title": "Crear una red de apoyo",
+      "description": "Pasos para encontrar y cultivar relaciones sanas que apoyen tu recuperación."
+    },
+    "r4": {
+      "title": "La ciencia de la adicción",
+      "description": "Comprende cómo afecta la adicción a tu cerebro y por qué la recuperación es un camino."
+    },
+    "r5": {
+      "title": "El diario de gratitud",
+      "description": "Una práctica diaria para dirigir tu atención hacia lo positivo y aquello por lo que estás agradecido."
+    },
+    "r6": {
+      "title": "Superar una recaída",
+      "description": "Una guía compasiva para ayudarte a retomar el camino si sufres un contratiempo."
+    },
+    "types": {
+      "article": "Artículo",
+      "exercise": "Ejercicio",
+      "guide": "Guía"
+    }
+  },
+  "personas_data": {
+    "therapist": {
+      "name": "Compañero de apoyo",
+      "description": "Una presencia compasiva y orientadora, centrada en técnicas basadas en la evidencia."
+    },
+    "peer": {
+      "name": "Compañero de recuperación",
+      "description": "Alguien que ha pasado por lo mismo y puede comprender tus dificultades."
+    },
+    "coach": {
+      "name": "Entrenador de atención plena",
+      "description": "Un guía para ayudarte a mantenerte presente y centrado en el momento."
+    },
+    "wellness_coach": {
+      "name": "Coach de objetivos SMART y bienestar",
+      "description": "Un experto para ayudarte a fijar objetivos y crear planes de salud."
+    }
+  },
+  "role_personas": {
+    "pushy_friend": {
+      "name": "Un amigo insistente",
+      "description": "No entiende realmente tu camino y podría presionarte."
+    },
+    "curious_family": {
+      "name": "Familiar curioso",
+      "description": "Se preocupa por ti, pero podría hacerte algunas preguntas incómodas."
+    },
+    "supportive_partner": {
+      "name": "Pareja comprensiva",
+      "description": "Alguien que quiere comprenderte y ayudarte."
+    },
+    "worried_friend": {
+      "name": "Un amigo preocupado",
+      "description": "Un amigo bienintencionado que está preocupado por tu ansiedad, pero quizá no sepa qué decir."
+    },
+    "skeptical_relative": {
+      "name": "Un familiar escéptico",
+      "description": "Un familiar que no comprende muy bien la salud mental."
+    },
+    "old_acquaintance": {
+      "name": "Un viejo conocido",
+      "description": "Alguien de tu pasado que sigue consumiendo drogas."
+    },
+    "healthcare_professional": {
+      "name": "Un profesional de la salud",
+      "description": "Un médico o terapeuta con quien necesitas abrirte."
+    }
+  },
+  "scenarios": {
+    "refusing_drink": {
+      "title": "Rechazar una bebida en una fiesta",
+      "description": "Practica decir «no» con confianza cuando te ofrezcan una bebida en un entorno social."
+    },
+    "explaining_recovery": {
+      "title": "Explicar tu recuperación",
+      "description": "Practica hablar de tu camino de recuperación con alguien que siente curiosidad."
+    },
+    "setting_boundary": {
+      "title": "Establecer un límite",
+      "description": "Practica establecer un límite sano con un amigo o un familiar."
+    },
+    "opening_up_anxiety": {
+      "title": "Abrirte sobre tu ansiedad",
+      "description": "Practica contarle a un amigo o pareja preocupado cómo se siente la ansiedad."
+    },
+    "handling_unsolicited_advice": {
+      "title": "Manejar consejos no solicitados",
+      "description": "Practica responder a consejos bienintencionados pero poco útiles sobre tu salud mental."
+    },
+    "turning_down_hard_drugs": {
+      "title": "Rechazar drogas duras",
+      "description": "Practica un rechazo de alto riesgo ante un conocido de tu pasado."
+    },
+    "declining_cannabis": {
+      "title": "Rechazar cannabis en sociedad",
+      "description": "Practica rechazar cannabis en un ambiente social informal donde otros lo están consumiendo."
+    },
+    "talking_to_doctor": {
+      "title": "Hablar con un médico",
+      "description": "Practica describir con claridad tus síntomas de salud mental a un profesional de la salud."
+    }
+  },
+  "programs_data": {
+    "mindfulness-mastery": {
+      "name": "Dominio de la atención plena",
+      "description": "Un viaje de 90 días para cultivar la conciencia, manejar los antojos y reducir el estrés mediante prácticas de atención plena.",
+      "features": {
+        "f1": "Meditaciones guiadas diarias",
+        "f2": "Ejercicios de conciencia plena",
+        "f3": "Técnicas para reducir el estrés"
+      },
+      "challenge_title": "Momento consciente — Día {day}",
+      "challenge_description": "Integrar la atención plena en tu rutina diaria para manejar el estrés y los antojos.",
+      "tasks": {
+        "t1": "Practica 5 minutos de respiración lenta. Observa la respiración sin juzgarla.",
+        "t2": "Come una comida o un tentempié despacio, prestando atención al sabor, la textura y la temperatura.",
+        "t3": "Da un paseo de 10 minutos y nombra cinco cosas que puedas ver y cuatro que puedas oír.",
+        "t4": "Haz un escaneo corporal de 5 minutos de la cabeza a los pies, relajando cada zona a medida que avanzas.",
+        "t5": "Siéntate en silencio durante 3 minutos y etiqueta cada pensamiento como «pensando», luego vuelve a la respiración.",
+        "t6": "Bebe un vaso de agua despacio, prestando atención a cada sorbo.",
+        "t7": "Estírate suavemente durante 5 minutos, prestando atención a cada movimiento.",
+        "t8": "Escucha una canción entera sin hacer nada más.",
+        "t9": "Escribe tres sensaciones que notes en tu cuerpo ahora mismo.",
+        "t10": "Practica la respiración en caja: inhala 4, retén 4, exhala 4, retén 4, durante 2 minutos.",
+        "t11": "Sal fuera y observa el cielo, el aire y los sonidos durante 3 minutos.",
+        "t12": "Haz una tarea rutinaria (lavar, limpiar) prestando plena atención a cada paso.",
+        "t13": "Observa un impulso o antojo, ponle nombre y míralo subir y bajar durante 5 minutos sin actuar.",
+        "t14": "Practica la gratitud: nombra tres cosas pequeñas de hoy, despacio.",
+        "t15": "Sostén algo caliente (té, café) y concéntrate solo en su calor y su aroma.",
+        "t16": "Cuenta tus respiraciones hasta 20; si pierdes la cuenta, empieza de nuevo con suavidad.",
+        "t17": "Observa tu postura y ajústala con amabilidad; revísala tres veces hoy.",
+        "t18": "Pasa 5 minutos en la naturaleza o cerca de una planta, observando los detalles.",
+        "t19": "Escribe una nota breve para ti sobre cómo te sientes ahora mismo, sin editarla.",
+        "t20": "Practica escuchar: en una conversación, solo escucha, no prepares respuestas.",
+        "t21": "Haz una relajación guiada de 5 minutos o imagina un lugar tranquilo con detalle.",
+        "t22": "Observa los sonidos a tu alrededor durante 2 minutos, cercanos y lejanos, sin llamarlos buenos o malos.",
+        "t23": "Respira lenta y profundamente tres veces antes de cada comida de hoy.",
+        "t24": "Observa tus manos mientras haces una tarea; nota el movimiento y el tacto.",
+        "t25": "Nombra tu emoción actual en una palabra, tres veces durante el día.",
+        "t26": "Camina despacio durante 5 minutos, sintiendo cómo cada paso toca el suelo.",
+        "t27": "Mira un objeto familiar como si lo vieras por primera vez, durante 2 minutos.",
+        "t28": "Practica la autocompasión: dite una frase amable, en voz alta si puedes.",
+        "t29": "Termina el día con 3 minutos de respiración tranquila antes de dormir.",
+        "t30": "Revisa el mes: escribe qué práctica de atención plena te ayudó más y por qué."
+      }
+    },
+    "cbt-foundations": {
+      "name": "Fundamentos de CBT",
+      "description": "Aprende a identificar, cuestionar y reencuadrar los patrones de pensamiento negativos que contribuyen a la adicción.",
+      "features": {
+        "f1": "Herramientas de reestructuración cognitiva",
+        "f2": "Tareas de activación conductual",
+        "f3": "Exploración de creencias centrales"
+      },
+      "challenge_title": "Reencuadre de pensamientos — Día {day}",
+      "challenge_description": "Identificar y cuestionar patrones de pensamiento negativos usando técnicas de CBT.",
+      "tasks": {
+        "t1": "Escribe un pensamiento negativo automático de hoy y una alternativa más equilibrada.",
+        "t2": "Haz una lista de pruebas a favor y en contra de un pensamiento preocupante.",
+        "t3": "Nombra la emoción detrás de un momento difícil de hoy; califica su intensidad del 1 al 10.",
+        "t4": "Detecta un pensamiento de «todo o nada» y reescríbelo en tonos de gris.",
+        "t5": "Escribe qué le dirías a un amigo que hoy tuviera exactamente tu mismo pensamiento.",
+        "t6": "Identifica un desencadenante de hoy y el pensamiento que lo siguió.",
+        "t7": "Registra un antojo: situación, pensamiento, emoción, acción. Sin juzgar.",
+        "t8": "Cuestiona una afirmación con «debería»; reescríbela como una preferencia.",
+        "t9": "Escribe tres cosas de hoy que salieron bien, por pequeñas que sean.",
+        "t10": "Detecta la lectura de mente («piensan que soy…»); escribe dos explicaciones alternativas.",
+        "t11": "Divide una tarea evitada en el primer paso más pequeño y haz solo eso.",
+        "t12": "Escribe una frase de afrontamiento que puedas usar cuando llegue un antojo.",
+        "t13": "Haz una lista de tus señales de alerta personales y una acción para cada una.",
+        "t14": "Reinterpreta un contratiempo como información: ¿qué te enseñó?",
+        "t15": "Programa una actividad agradable y sin sustancias para mañana.",
+        "t16": "Identifica una creencia central («yo soy…») y una prueba en su contra.",
+        "t17": "Escribe los pros y los contras de un viejo hábito, con honestidad, en ambas columnas.",
+        "t18": "Practica la resolución de problemas: define un problema, enumera opciones y elige un paso pequeño.",
+        "t19": "Detecta el catastrofismo; escribe el resultado más probable en lugar del peor.",
+        "t20": "Registra un momento que manejaste mejor de lo que lo habrías hecho antes.",
+        "t21": "Escribe una carta a tu yo futuro sobre por qué estás haciendo esto.",
+        "t22": "Identifica un pensamiento que alimenta los impulsos y prepara una respuesta con antelación.",
+        "t23": "Califica tu confianza para mantenerte en el camino hoy del 1 al 10; escribe qué la subiría un punto.",
+        "t24": "Enumera personas, lugares y rutinas que apoyan tu recuperación; planifica un contacto.",
+        "t25": "Escribe un miedo y una forma suave y segura de ponerlo a prueba esta semana.",
+        "t26": "Revisa un día difícil pasado que superaste; anota qué te ayudó.",
+        "t27": "Haz un plan sencillo de si-entonces: «Si el antojo llega de noche, entonces yo…»",
+        "t28": "Escribe tres valores importantes para ti y una acción acorde con cada uno.",
+        "t29": "Observa un cambio positivo en tu forma de pensar este mes; escríbelo.",
+        "t30": "Revisa el mes: ¿qué herramientas de pensamiento te ayudaron más? Tenlas cerca."
+      }
+    },
+    "connection-pathways": {
+      "name": "Rutas de conexión",
+      "description": "Concéntrate en reconstruir relaciones sanas y desarrollar un sólido sistema de apoyo para una recuperación duradera.",
+      "features": {
+        "f1": "Desarrollo de habilidades de comunicación",
+        "f2": "Ejercicios para establecer límites",
+        "f3": "Mapeo de la red de apoyo"
+      },
+      "challenge_title": "Construyendo apoyo — Día {day}",
+      "challenge_description": "Fortalecer tu sistema de apoyo y fomentar conexiones sanas.",
+      "tasks": {
+        "t1": "Envía un mensaje a una persona que te apoya solo para saber cómo está, sin ningún objetivo.",
+        "t2": "Agradece a alguien que te ha ayudado, de forma concreta y sincera.",
+        "t3": "Comparte hoy un sentimiento honesto con una persona de confianza.",
+        "t4": "Pregunta a alguien cómo está, y escucha de verdad la respuesta.",
+        "t5": "Escribe una lista de personas a las que puedes llamar en un día difícil; tenla visible.",
+        "t6": "Discúlpate por algo pequeño que llevas tiempo queriendo, si es seguro hacerlo.",
+        "t7": "Pasa 15 minutos con tu familia o un amigo, sin el teléfono.",
+        "t8": "Ofrece ayuda a alguien de una forma pequeña y concreta.",
+        "t9": "Únete o busca una reunión de apoyo o un grupo comunitario cerca de ti.",
+        "t10": "Cuéntale a una persona un objetivo en el que estás trabajando.",
+        "t11": "Practica decir no con amabilidad a algo que no favorece tu recuperación.",
+        "t12": "Escribe una carta sin enviar expresando algo que has estado guardando.",
+        "t13": "Reconecta con una persona de una etapa más saludable de tu vida.",
+        "t14": "Pregunta a una persona de confianza qué nota que ha cambiado en ti.",
+        "t15": "Comparte una comida con alguien en lugar de comer solo.",
+        "t16": "Haz hoy un cumplido sincero a alguien.",
+        "t17": "Establece un límite claro y comunícalo con calma.",
+        "t18": "Escucha la historia de alguien sin interrumpir durante 5 minutos.",
+        "t19": "Planifica una salida sin sustancias con un amigo o un familiar.",
+        "t20": "Escribe cómo es para ti una buena persona de apoyo.",
+        "t21": "Contacta antes de necesitar ayuda: una llamada de práctica para saludar.",
+        "t22": "Perdona un pequeño rencor, por tu propia paz; escribe sobre ello.",
+        "t23": "Pide ayuda con algo pequeño en lugar de cargarlo solo.",
+        "t24": "Comparte un logro de tu recuperación con alguien que lo celebrará.",
+        "t25": "Aprende algo nuevo sobre una persona cercana haciéndole preguntas.",
+        "t26": "Elimina o silencia un contacto o grupo que te arrastre hacia los viejos hábitos.",
+        "t27": "Escribe una nota de agradecimiento para tu futuro círculo de apoyo.",
+        "t28": "Ten una conversación sin mencionar problemas: solo disfruta la compañía.",
+        "t29": "Cuéntale a tu consejero o a una persona de confianza algo que sueles ocultar.",
+        "t30": "Revisa el mes: ¿quién te fortaleció? Planifica cómo seguir conectado."
+      }
+    },
+    "lifestyle-balance": {
+      "name": "Equilibrio de estilo de vida",
+      "description": "Desarrolla hábitos saludables en nutrición, ejercicio y sueño para crear una base integral de bienestar.",
+      "features": {
+        "f1": "Consejos de nutrición y planificación de comidas",
+        "f2": "Rutinas suaves de ejercicio",
+        "f3": "Mejora de la higiene del sueño"
+      },
+      "challenge_title": "Hábito saludable — Día {day}",
+      "challenge_description": "Construir un estilo de vida saludable que apoye tu recuperación a largo plazo.",
+      "tasks": {
+        "t1": "Da un paseo de 15 minutos a un ritmo cómodo.",
+        "t2": "Bebe agua con regularidad hoy; ten una botella cerca.",
+        "t3": "Come una comida equilibrada con verduras o fruta.",
+        "t4": "Fija una hora regular para despertarte y cúmplela hoy.",
+        "t5": "Estírate durante 10 minutos por la mañana.",
+        "t6": "Prepara tú mismo una comida o un tentempié sencillo y nutritivo.",
+        "t7": "Da un paseo de 20 minutos, idealmente con luz del día.",
+        "t8": "Relájate sin pantallas durante 30 minutos antes de acostarte.",
+        "t9": "Ordena una zona pequeña de tu espacio durante 10 minutos.",
+        "t10": "Haz 10 minutos de movimiento suave que disfrutes (bailar, yoga, ciclismo).",
+        "t11": "Desayuna o haz tu primera comida con proteínas.",
+        "t12": "Toma el sol al menos 10 minutos hoy.",
+        "t13": "Planifica de forma sencilla las comidas de mañana; compra o prepara un artículo.",
+        "t14": "Practica una rutina relajante antes de dormir: ducha, luces tenues, respiración lenta.",
+        "t15": "Sube las escaleras o camina un trayecto corto en lugar de ir en vehículo, si puedes.",
+        "t16": "Bebe una bebida azucarada o con cafeína menos de lo habitual; nota el efecto.",
+        "t17": "Haz una rutina corta de fuerza: sentadillas, flexiones contra la pared, según puedas.",
+        "t18": "Dedica 15 minutos a un pasatiempo que no implique sustancias.",
+        "t19": "Revisa tu postura y haz pausas de movimiento cada hora hoy.",
+        "t20": "Come despacio y detente cuando estés cómodamente lleno en una comida.",
+        "t21": "Acuéstate 30 minutos antes de lo habitual.",
+        "t22": "Camina con un amigo o un familiar durante 20 minutos.",
+        "t23": "Prepara un tentempié saludable para tenerlo listo cuando lleguen los antojos.",
+        "t24": "Haz 10 minutos de ejercicios de equilibrio o flexibilidad.",
+        "t25": "Revisa tu sueño: escribe qué te ayuda y qué lo perturba.",
+        "t26": "Cocina o prepara un plato colorido: busca variedad.",
+        "t27": "Pasa tiempo al aire libre haciendo algo activo y agradable.",
+        "t28": "Programa una pequeña cita o revisión de salud que has estado posponiendo, si es necesario.",
+        "t29": "Observa tus niveles de energía durante el día; escribe qué los eleva.",
+        "t30": "Revisa el mes: ¿qué hábito te ayudó más? Conviértelo en tu ancla."
+      }
+    },
+    "cycle_deepen": "Esta vez, observa qué se siente diferente respecto al mes pasado.",
+    "cycle_sustain": "Después, escribe una frase que podrías compartir para animar a alguien que está empezando."
+  },
+  "legal": {
+    "last_updated": "Última actualización: {date}",
+    "privacy": {
+      "title": "Política de Privacidad",
+      "introduction": {
+        "title": "Introducción",
+        "body": "Te damos la bienvenida a Aman Digital Care (\"nosotros\", \"nuestro\", \"nos\"). Estamos comprometidos a proteger tu privacidad. Esta Política de Privacidad explica cómo manejamos tu información cuando usas nuestra aplicación. Nuestro principio fundamental es la privacidad desde el diseño: tus datos personales y sensibles se almacenan en tu dispositivo, no en nuestros servidores."
+      },
+      "information": {
+        "title": "Información que recopilamos y cómo se almacena",
+        "intro_before": "Todos los datos personales que generas dentro de la aplicación se almacenan en el ",
+        "intro_strong": "Almacenamiento local",
+        "intro_after": " de tu navegador. Esto significa que los datos viven directamente en tu teléfono, tableta o computadora. No tenemos acceso a ellos. Esto incluye:",
+        "account_label": "Información de la cuenta:",
+        "account_body": "Si eliges iniciar sesión, tu dirección de correo electrónico se almacena en tu dispositivo para identificar tus datos. No la almacenamos en un servidor central.",
+        "program_label": "Datos del programa y del progreso:",
+        "program_body": "Tu programa inscrito, el día actual, los desafíos completados y los hitos se almacenan localmente.",
+        "health_label": "Datos de salud y bienestar:",
+        "health_body": "Tus registros de estado de ánimo, entradas de diario, objetivos, registros de bienestar y planes de prevención de recaídas se almacenan localmente.",
+        "ai_history_label": "Historial de conversaciones con la IA:",
+        "ai_history_body": "Tu historial de chat con el compañero de IA se almacena localmente para proporcionar contexto conversacional."
+      },
+      "how_we_use": {
+        "title": "Cómo utilizamos tu información",
+        "intro": "La información almacenada en tu dispositivo se utiliza únicamente para proporcionar y mejorar tu experiencia dentro de la aplicación:",
+        "save_progress": "Para guardar tu progreso y personalizar tu recorrido.",
+        "ai_context": "Para permitir que el compañero de IA tenga conversaciones conscientes del contexto.",
+        "offline_access": "Para permitir el acceso sin conexión a tus datos y a las funciones de la aplicación.",
+        "display_progress": "Para mostrarte tu progreso y tus análisis."
+      },
+      "data_sharing": {
+        "title": "Compartir datos y terceros",
+        "no_sale_strong": "No vendemos, alquilamos ni compartimos tus datos personales con ningún tercero.",
+        "no_sale_rest": "Como tus datos sensibles se almacenan en tu dispositivo, no tenemos acceso a ellos y, por lo tanto, no podemos compartirlos.",
+        "third_parties": "Utilizamos Google Analytics para recopilar datos de uso anónimos y agregados que nos ayudan a comprender el uso de la aplicación y mejorar nuestros servicios. Estos datos no están vinculados a tu información personal. También utilizamos la API de Gemini de Google para impulsar nuestras funciones de IA. El texto que envías a la IA es procesado por Google para generar una respuesta, pero nosotros no lo vinculamos a tu identidad. Consulta la Política de Privacidad de Google para obtener más información sobre sus prácticas de manejo de datos."
+      },
+      "rights": {
+        "title": "Tus derechos y control sobre tus datos",
+        "intro": "Tienes control total sobre tus datos. En cualquier momento, puedes:",
+        "export_label": "Exportar tus datos:",
+        "export_body": "Utiliza la función \"Export My Data\" en tu perfil para descargar una copia completa de toda tu información en formato JSON.",
+        "delete_label": "Eliminar tus datos:",
+        "delete_body": "Utiliza la función \"Delete My Account & Data\" en tu perfil para borrar permanentemente de tu dispositivo todos los datos asociados a tu cuenta. En modo anónimo, puedes borrar los datos del sitio de tu navegador para lograr el mismo resultado. Esta acción es irreversible."
+      },
+      "children": {
+        "title": "Privacidad de los niños",
+        "body": "Aman Digital Care no está destinado a personas menores de 16 años. No recopilamos a sabiendas información de niños menores de 16 años. Si nos damos cuenta de que hemos recopilado dicha información inadvertidamente, tomaremos medidas para eliminarla."
+      },
+      "changes": {
+        "title": "Cambios a esta Política de Privacidad",
+        "body": "Podemos actualizar esta Política de Privacidad de vez en cuando. Te notificaremos cualquier cambio publicando la nueva Política de Privacidad en esta página. Te recomendamos revisar esta Política de Privacidad periódicamente para ver si hay cambios."
+      },
+      "contact": {
+        "title": "Contáctanos",
+        "body": "Si tienes alguna pregunta sobre esta Política de Privacidad, contáctanos en {email}."
+      }
+    },
+    "terms": {
+      "title": "Términos de Servicio",
+      "lead": "Te damos la bienvenida a Aman Digital Care. Estos Términos de Servicio (\"Términos\") rigen tu uso de nuestra aplicación y servicios. Al acceder a nuestro servicio o utilizarlo, aceptas estar sujeto a estos Términos.",
+      "description": {
+        "title": "1. Descripción del Servicio",
+        "body": "Aman Digital Care (\"el Servicio\") es una aplicación digital que proporciona apoyo impulsado por IA, programas informados por la evidencia y herramientas de bienestar para personas en un recorrido de recuperación de adicciones y bienestar mental. El Servicio es proporcionado por AMAN AI Foundation, una iniciativa sin fines de lucro."
+      },
+      "medical": {
+        "title": "2. Descargo médico - CRÍTICO",
+        "body_strong_1": "El Servicio no sustituye el asesoramiento, diagnóstico o tratamiento médico profesional.",
+        "body_mid": "No es un dispositivo médico ni un proveedor de atención médica. Busca siempre el consejo de tu médico u otro proveedor de salud calificado ante cualquier pregunta que puedas tener sobre una condición médica. Nunca ignores el consejo médico profesional ni retrases buscarlo por algo que hayas leído, escuchado o experimentado en el Servicio.",
+        "body_strong_2": "Si estás en crisis o crees que puedes tener una emergencia, llama a tu médico o al 911 de inmediato."
+      },
+      "responsibilities": {
+        "title": "3. Responsabilidades del usuario",
+        "intended_purpose": "Aceptas utilizar el Servicio para su propósito previsto de autoayuda y apoyo personal.",
+        "account_confidentiality": "Eres responsable de mantener la confidencialidad de tu cuenta (si corresponde) y de todas las actividades que ocurran bajo tu cuenta.",
+        "unlawful_use": "Aceptas no utilizar el Servicio para ningún propósito ilegal ni para violar ninguna ley en tu jurisdicción.",
+        "community_content": "Al utilizar las funciones de la comunidad, aceptas no publicar contenido que sea odioso, amenazante, pornográfico, o que contenga desnudez o violencia gráfica o gratuita."
+      },
+      "privacy": {
+        "title": "4. Privacidad",
+        "body": "Tu privacidad es de vital importancia para nosotros. Nuestra Política de Privacidad detalla cómo manejamos tu información. Como principio fundamental, tus datos personales (entradas de diario, registros de estado de ánimo, etc.) se almacenan en tu propio dispositivo. Revisa nuestra {link} para comprender nuestras prácticas.",
+        "link_text": "Política de Privacidad"
+      },
+      "intellectual_property": {
+        "title": "5. Propiedad intelectual",
+        "body": "El Servicio y su contenido, funciones y funcionalidad originales son y seguirán siendo propiedad exclusiva de AMAN AI Foundation. Nuestras marcas comerciales y imagen comercial no pueden utilizarse en relación con ningún producto o servicio sin nuestro consentimiento previo por escrito."
+      },
+      "liability": {
+        "title": "6. Limitación de responsabilidad",
+        "body": "El Servicio se proporciona \"TAL CUAL\" y \"SEGÚN DISPONIBILIDAD\". En la máxima medida permitida por la ley aplicable, en ningún caso AMAN AI Foundation, sus directores, empleados, socios o agentes serán responsables de daños indirectos, incidentales, especiales, consecuentes o punitivos, incluidos, entre otros, la pérdida de beneficios, datos, uso, fondo de comercio u otras pérdidas intangibles, resultantes de (i) tu acceso al Servicio o uso del mismo, o tu incapacidad para acceder al Servicio o utilizarlo; (ii) cualquier conducta o contenido de terceros en el Servicio; (iii) cualquier contenido obtenido del Servicio; y (iv) el acceso, uso o alteración no autorizados de tus transmisiones o contenido, ya sea con base en garantía, contrato, responsabilidad extracontractual (incluida la negligencia) o cualquier otra teoría legal, hayamos sido informados o no de la posibilidad de dicho daño."
+      },
+      "termination": {
+        "title": "7. Terminación",
+        "body": "Podemos cancelar o suspender tu acceso a nuestro Servicio de inmediato, sin previo aviso ni responsabilidad, por cualquier motivo, incluido, entre otros, si incumples los Términos."
+      },
+      "governing_law": {
+        "title": "8. Ley aplicable",
+        "body": "Estos Términos se regirán e interpretarán de acuerdo con las leyes de la India, sin tener en cuenta sus disposiciones sobre conflicto de leyes."
+      },
+      "changes": {
+        "title": "9. Cambios a los Términos",
+        "body": "Nos reservamos el derecho, a nuestra entera discreción, de modificar o reemplazar estos Términos en cualquier momento. Notificaremos cualquier cambio publicando los nuevos Términos en esta página. Al seguir accediendo a nuestro Servicio o utilizándolo después de que esas revisiones entren en vigor, aceptas estar sujeto a los términos revisados."
+      },
+      "contact": {
+        "title": "10. Contáctanos",
+        "body": "Si tienes alguna pregunta sobre estos Términos, contáctanos en {email}."
+      }
+    },
+    "cookie": {
+      "title": "Política de Cookies",
+      "what_we_use": {
+        "title": "Qué utilizamos",
+        "body_before": "Aman Digital Care no utiliza cookies HTTP tradicionales para seguimiento o publicidad. En su lugar, utilizamos el ",
+        "body_strong": "Almacenamiento local",
+        "body_after": " de tu navegador. Es una tecnología web estándar que nos permite almacenar información directamente en tu dispositivo para que tu experiencia sea fluida y privada."
+      },
+      "how_we_use": {
+        "title": "Cómo utilizamos el almacenamiento local",
+        "intro": "Utilizamos el almacenamiento local para las funciones esenciales de la aplicación. Almacenar estos datos en tu dispositivo significa que son privados para ti y permite que la aplicación funcione sin conexión. Esto es lo que almacenamos:",
+        "user_identification_label": "Identificación del usuario:",
+        "user_identification_body": "Si inicias sesión, almacenamos tu dirección de correo electrónico para identificar tu cuenta. Si usas la aplicación de forma anónima, se almacena un identificador único para mantener tus datos separados.",
+        "program_progress_label": "Progreso del programa:",
+        "program_progress_body": "Tu programa inscrito, el día actual y los desafíos completados se guardan para que puedas continuar donde lo dejaste.",
+        "user_content_label": "Contenido generado por el usuario:",
+        "user_content_body": "Todas tus entradas de diario, registros de estado de ánimo, objetivos y otros datos personales se almacenan directamente en tu dispositivo. Estos datos no se envían a nuestros servidores.",
+        "preferences_label": "Preferencias:",
+        "preferences_body": "Tu idioma y tema elegidos (modo claro/oscuro) se guardan para una experiencia coherente.",
+        "session_data_label": "Datos de sesión:",
+        "session_data_body": "Almacenamos el historial de chat con el compañero de IA en tu dispositivo para proporcionar contexto conversacional."
+      },
+      "third_party": {
+        "title": "Servicios de terceros",
+        "body": "Utilizamos Google Analytics para recopilar datos de uso anónimos que nos ayudan a comprender cómo se utiliza la aplicación y cómo podemos mejorarla. Este servicio puede utilizar sus propias cookies para recopilar información como tu dirección IP, tipo de navegador e interacciones dentro de la aplicación. Estos datos están agregados y no te identifican personalmente. Para obtener más información, puedes revisar la Política de Privacidad de Google."
+      },
+      "your_control": {
+        "title": "Tu control",
+        "body": "Tienes control total sobre los datos almacenados en el almacenamiento local de tu navegador. Puedes borrar estos datos en cualquier momento a través de la configuración de tu navegador (que normalmente se encuentra en \"Clear Browsing Data\" o \"Site Settings\").",
+        "warning_label": "Ten en cuenta:",
+        "warning_body": "Borrar tu almacenamiento local eliminará permanentemente todos tus datos dentro de Aman Digital Care, incluido el progreso de tu programa y tus entradas de diario, a menos que hayas iniciado sesión para sincronizar tu cuenta. Si estás utilizando la aplicación de forma anónima, esta acción es irreversible."
+      }
+    },
+    "disclaimer": {
+      "title": "Descargo Clínico",
+      "not_medical": {
+        "title": "No es un dispositivo ni un servicio médico",
+        "body_before": "Aman Digital Care, incluido su compañero de IA \"Aman\", es una herramienta de apoyo para el bienestar y la autoayuda. ",
+        "body_strong": "NO",
+        "body_after": " es un dispositivo médico, un proveedor de atención médica ni una herramienta de diagnóstico. Los servicios y la información proporcionados por esta aplicación no pretenden sustituir el asesoramiento, diagnóstico o tratamiento médico profesional."
+      },
+      "informational": {
+        "title": "Solo con fines informativos y educativos",
+        "body": "El contenido, los ejercicios y las conversaciones dentro de Aman Digital Care se basan en principios de la terapia cognitivo-conductual (TCC), la atención plena y otros enfoques informados por la evidencia. Sin embargo, se proporcionan únicamente con fines informativos, educativos y de autoayuda."
+      },
+      "professional_advice": {
+        "title": "Busca siempre asesoramiento profesional",
+        "body_strong": "Nunca ignores el consejo médico profesional ni retrases buscarlo por algo que hayas leído o experimentado en esta aplicación.",
+        "body_rest": "Consulta siempre con un médico, psiquiatra, terapeuta u otro proveedor de atención médica calificado y con licencia ante cualquier pregunta que puedas tener sobre una condición médica o una preocupación de salud mental."
+      },
+      "emergency": {
+        "title": "En caso de emergencia",
+        "body_before": "Esta aplicación ",
+        "body_strong_1": "NO",
+        "body_mid": " está supervisada para situaciones de crisis. Si estás experimentando una emergencia médica o de salud mental, o si tienes pensamientos suicidas, ",
+        "body_strong_2": "llama al 911 (o a tu número local de emergencias) de inmediato",
+        "body_after": " o ve a la sala de emergencias más cercana. El botón \"SOS\" dentro de la aplicación es un recurso para ayudarte a encontrar líneas externas de ayuda en crisis, pero no sustituye llamar a los servicios de emergencia."
+      },
+      "acknowledgment": "Al utilizar Aman Digital Care, reconoces y aceptas este descargo de responsabilidad."
+    }
+  },
+  "ai": {
+    "error_retry": "Aman no pudo conectarse ahora. No se perdió nada: inténtalo de nuevo."
+  },
+  "garden": {
+    "title": "Tu jardín vivo",
+    "subtitle": "Cada día honesto riega esta planta.",
+    "stage": {
+      "seed": "Una semilla de valor",
+      "sprout": "Primer brote",
+      "leaves": "Hojas creciendo",
+      "bloom": "En flor",
+      "tree": "El árbol brillante"
+    },
+    "tap_hint": "Toca tu planta para regarla",
+    "watered": "Regada con cariño",
+    "stat_day": "Día {day} de 90",
+    "stat_streak": "Racha de diario de {count} días",
+    "stat_challenges": "{count} desafíos completados",
+    "stat_moods": "{count} registros de ánimo",
+    "affirmation_1": "Sigues aquí. Eso es crecer.",
+    "affirmation_2": "Las raíces también crecen en la oscuridad.",
+    "affirmation_3": "Un día tranquilo a la vez.",
+    "affirmation_4": "Tu yo futuro está orgulloso de hoy.",
+    "affirmation_5": "Respira. El jardín cree en ti.",
+    "next_stage": "{count} puntos de crecimiento para la siguiente etapa",
+    "max_stage": "Floración plena: sigue brillando"
   }
 }

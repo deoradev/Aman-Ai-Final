@@ -75,12 +75,13 @@ const Dropdown: React.FC<{ item: NavItem }> = ({ item }) => {
 
 /** Shield theme toggle: yellow shield by day, green shield by night (original Aman palette). */
 const ShieldThemeToggle: React.FC<{ theme: string; onToggle: () => void; className?: string }> = ({ theme, onToggle, className = '' }) => {
+  const { t } = useLocalization();
   const dark = theme !== 'light';
   return (
     <button
       onClick={onToggle}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={dark ? t('common.switch_light') : t('common.switch_dark')}
+      title={dark ? t('common.switch_light') : t('common.switch_dark')}
       className={`glass rounded-2xl p-2 cursor-pointer active:scale-90 hover:scale-105 ${className}`}
       style={{ transition: 'transform .45s cubic-bezier(0.22,1.2,0.36,1), background .6s ease, box-shadow .6s ease' }}
     >
@@ -218,7 +219,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-    <header className="bg-base-50/70 dark:bg-base-950/70 backdrop-blur-3xl shadow-soft sticky top-0 z-40 border-b border-base-200/40 dark:border-base-800/40 h-20">
+    <header className="bg-[#fbf7ee]/75 dark:bg-[#07050f]/75 backdrop-blur-3xl shadow-soft sticky top-0 z-40 border-b border-amber-600/10 dark:border-purple-300/15 h-20">
       {isTranslating && (
         <div className="absolute top-full left-0 w-full bg-primary-500 text-white text-[9px] font-black py-1 px-4 text-center z-30 uppercase tracking-[0.4em] shadow-lg animate-pulse">
           {t('nav.translating', { lang: targetLanguageName })}
@@ -244,7 +245,7 @@ const Header: React.FC = () => {
               <NavLink
                 key={link.to}
                 to={link.to!}
-                className={({ isActive }) => `px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all ${isActive ? 'text-primary-500 bg-primary-500/5' : 'text-base-700 dark:text-base-300 hover:text-primary-500'}`}
+                className={({ isActive }) => `px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all ${isActive ? 'text-primary-600 dark:text-fuchsia-300 bg-primary-500/10 dark:bg-fuchsia-500/15' : 'text-base-700 dark:text-purple-100/70 hover:text-primary-600 dark:hover:text-fuchsia-300'}`}
               >
                 {link.text}
               </NavLink>
@@ -333,7 +334,7 @@ const Header: React.FC = () => {
               <div className="w-6 h-6 rounded-full bg-base-200 dark:bg-base-700 flex items-center justify-center overflow-hidden border border-black/5">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" /></svg>
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{currentUser ? getUserName(currentUser) : t('nav.login')}</span>
+              <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{currentUser ? getUserName(currentUser, t('common.user')) : t('nav.login')}</span>
             </NavLink>
             
             <ShieldThemeToggle theme={theme} onToggle={toggleTheme} />
@@ -459,7 +460,7 @@ const Header: React.FC = () => {
                 >
                     <div className="text-left">
                         <p className="text-[10px] uppercase font-black tracking-widest opacity-80">{t('nav.account')}</p>
-                        <p className="text-xl font-black mt-1 truncate max-w-[200px]">{currentUser ? getUserName(currentUser) : t('nav.login')}</p>
+                        <p className="text-xl font-black mt-1 truncate max-w-[200px]">{currentUser ? getUserName(currentUser, t('common.user')) : t('nav.login')}</p>
                     </div>
                     <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                 </NavLink>
