@@ -77,8 +77,11 @@ const HomePage: React.FC = () => {
       <div ref={rootRef} className="aman-v2">
         <section className="hero">
           {videoOk && (
-            <video className="hero-video" src="/assets/hero.mp4" autoPlay muted loop playsInline
-              onError={() => setVideoOk(false)} aria-hidden="true" />
+            <video className="hero-video" poster="/assets/hero-poster.jpg" autoPlay muted loop playsInline
+              onError={() => setVideoOk(false)} aria-hidden="true">
+              <source src="/assets/hero-mobile.mp4" media="(max-width: 720px)" type="video/mp4" />
+              <source src="/assets/hero.mp4" type="video/mp4" />
+            </video>
           )}
           <div className="hero-dawn" aria-hidden="true" />
           <canvas ref={canvasRef} className="embers" aria-hidden="true" />
@@ -167,7 +170,7 @@ const HomePage: React.FC = () => {
         .aman-v2 h1 em,.aman-v2 h2 em{color:#f59e0b;font-style:italic}
         .aman-v2 h2{font-size:clamp(34px,6.5vw,58px);line-height:1.08;font-weight:500;margin:18px 0 16px}
         .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 20px 70px;overflow:hidden}
-        .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+        .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
         .hero-dawn{position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 82%,rgba(245,158,11,.5),rgba(180,83,9,.22) 48%,transparent 74%),radial-gradient(ellipse 70% 40% at 50% -5%,rgba(255,237,213,.13),transparent 70%),linear-gradient(180deg,rgba(11,9,6,.55),rgba(11,9,6,.15) 45%,#0b0906 96%)}
         .embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
         .grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
