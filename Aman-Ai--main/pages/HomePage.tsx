@@ -10,11 +10,11 @@ import Logo from '../components/Logo';
 // Media constants — swap these URLs for preview/production hosting as needed.
 const HERO_VIDEO = 'https://muse.ai/files/667841669754352/1770254731332665/y1ij4rdlenepzlzyrnzckyn6/hero.mp4';
 const HERO_VIDEO_MOBILE = 'https://muse.ai/files/667841669754352/2188298219225816/sq0o3um28zvk8yypzuqyijs7/hero-mobile.mp4';
-const HERO_POSTER = '/assets/hero-poster.jpg';
+const HERO_POSTER = 'https://www.amandigitalcare.com/assets/hero-poster.jpg?v=3';
 const ORB_VIDEO = 'https://muse.ai/files/667841669754352/1210610021916816/55viqsbvppyryglkipgdnqwa/orb.mp4';
-const PHOTO_NIGHT = '/assets/night.jpg';
-const PHOTO_COUNSELLOR = '/assets/counsellor.jpg';
-const PHOTO_SUNRISE = '/assets/sunrise.jpg';
+const PHOTO_NIGHT = 'https://www.amandigitalcare.com/assets/night.jpg?v=3';
+const PHOTO_COUNSELLOR = 'https://www.amandigitalcare.com/assets/counsellor.jpg?v=3';
+const PHOTO_SUNRISE = 'https://www.amandigitalcare.com/assets/sunrise.jpg?v=3';
 
 const SecurityBadge: React.FC = () => (
     <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-base-900/5 dark:bg-white/10 border border-base-900/10 dark:border-white/10 backdrop-blur-md mb-8 animate-fade-in-up">
