@@ -58,3 +58,17 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe 
 .skeleton { border-radius: 1.25rem; background: linear-gradient(100deg, rgba(148,163,184,.16) 40%, rgba(255,255,255,.55) 50%, rgba(148,163,184,.16) 60%); background-size: 200% 100%; animation: aman-shimmer 1.4s infinite; }
 .dark .skeleton { background: linear-gradient(100deg, rgba(71,85,105,.25) 40%, rgba(148,163,184,.35) 50%, rgba(71,85,105,.25) 60%); background-size:200% 100%; }
 @media (prefers-reduced-motion: reduce) { .aman-rise, .skeleton { animation: none; } .glass-card { transition: none; } }
+
+/* Language switcher — unique glass motion */
+@keyframes aman-globe-flip { 0%{transform:rotateY(0) scale(1)} 45%{transform:rotateY(180deg) scale(1.25)} 100%{transform:rotateY(360deg) scale(1)} }
+.aman-globe { animation: aman-globe-flip .65s var(--aman-spring) both; transform-style:preserve-3d; }
+.aman-lang-pill { position:relative; overflow:hidden; background:linear-gradient(120deg,rgba(245,158,11,.14),rgba(255,255,255,.55) 45%,rgba(16,185,129,.14)); backdrop-filter:blur(18px) saturate(1.6); transition:transform .35s var(--aman-spring), box-shadow .35s; }
+.aman-lang-pill:hover { transform:translateY(-1px) scale(1.03); box-shadow:0 10px 28px rgba(245,158,11,.22),0 4px 14px rgba(16,185,129,.16); }
+.aman-lang-pill:active { transform:scale(.96); }
+@keyframes aman-lang-panel { from{opacity:0;transform:translateY(-8px) scale(.96)} to{opacity:1;transform:none} }
+.aman-lang-panel { animation:aman-lang-panel .38s var(--aman-spring) both; transform-origin:top right; }
+@keyframes aman-check-pop { 0%{transform:scale(0) rotate(-40deg)} 70%{transform:scale(1.35) rotate(8deg)} 100%{transform:scale(1)} }
+.aman-check { animation:aman-check-pop .4s var(--aman-spring) both; }
+@keyframes aman-lang-enter { from{opacity:.35;transform:translateY(8px)} to{opacity:1;transform:none} }
+.aman-lang-enter { animation:aman-lang-enter .45s var(--aman-spring) both; }
+@media (prefers-reduced-motion: reduce){ .aman-globe,.aman-lang-panel,.aman-check,.aman-lang-enter{animation:none} }

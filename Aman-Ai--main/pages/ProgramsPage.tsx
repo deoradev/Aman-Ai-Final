@@ -298,10 +298,10 @@ const ProgramCard: React.FC<{ program: Program; onEnroll: (program: Program) => 
       <div className="p-6">
         <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">{program.name}</h2>
         <p className="mt-2 text-base-600 dark:text-base-300 flex-grow">{program.description}</p>
-        <p className="mt-4 font-semibold text-accent-600 dark:text-accent-400">Free · Self-paced · No judgment</p>
+        <p className="mt-4 font-semibold text-accent-600 dark:text-accent-400">{t('prog.free_line')}</p>
       </div>
       <div className="p-6 bg-base-100 dark:bg-base-800/50">
-        <h3 className="font-semibold text-base-800 dark:text-base-200 mb-2">Key Features:</h3>
+        <h3 className="font-semibold text-base-800 dark:text-base-200 mb-2">{t('prog.key_features')}</h3>
         <ul className="space-y-1 text-sm text-base-700 dark:text-base-300">
           {program.features.map((feature, i) => <li key={i} className="flex items-start"><span className="text-primary-500 mr-2 mt-1">&#10003;</span> {feature}</li>)}
         </ul>

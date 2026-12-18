@@ -1,20 +1,7 @@
 import React, { ReactNode } from 'react';
-
+import { useLocalization } from '../hooks/useLocalization';
 const PageWrapper: React.FC<{ children: ReactNode }> = ({ children }) => {
-    return (
-        <div className="page-fade-in">
-            {children}
-            <style>{`
-                @keyframes fadeIn {
-                    from { opacity: 0; transform: translateY(10px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                .page-fade-in {
-                    animation: fadeIn 0.5s ease-out forwards;
-                }
-            `}</style>
-        </div>
-    );
+    const { language } = useLocalization();
+    return <div key={language} className="aman-lang-enter">{children}</div>;
 };
-
 export default PageWrapper;

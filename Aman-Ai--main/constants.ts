@@ -463,3 +463,6 @@ export const PROGRAMS: Program[] = [
         dailyChallenges: lifestyleBalanceChallenges,
     }
 ];
+export const RTL_LANGUAGES = new Set(['ar','ur','fa','he','ps','sd','yi','dv','ku','ckb']);
+export const isRTLLanguage = (code: string) => RTL_LANGUAGES.has(code.split('-')[0]);
+export const BUNDLED_LANGUAGES = ['en','hi','es'];

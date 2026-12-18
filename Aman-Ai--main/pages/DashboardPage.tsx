@@ -23,7 +23,7 @@ const getGreeting = (t: (key: string) => string) => {
   return t('dashboard.greeting.evening');
 };
 
-const ProgressRing: React.FC<{ percentage: number; day: number }> = ({ percentage, day }) => (
+const ProgressRing: React.FC<{ percentage: number; day: number }> = ({ percentage, day }) => { const { t } = useLocalization(); return (
     <div className="relative flex items-center justify-center w-32 h-32 group transition-transform duration-500 hover:scale-105">
         <svg className="w-full h-full transform -rotate-90">
             <circle cx="64" cy="64" r="58" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-base-200 dark:text-base-700" />
@@ -36,10 +36,10 @@ const ProgressRing: React.FC<{ percentage: number; day: number }> = ({ percentag
         </svg>
         <div className="absolute flex flex-col items-center">
             <span className="text-3xl font-black text-base-900 dark:text-white tracking-tighter">{day}</span>
-            <span className="text-[10px] uppercase font-black text-base-500 tracking-widest">Day</span>
+            <span className="text-[10px] uppercase font-black text-base-500 tracking-widest">{t('dash.day')}</span>
         </div>
     </div>
-);
+); };
 
 const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -164,7 +164,7 @@ const DashboardPage: React.FC = () => {
                 <div className="border-l border-base-200 dark:border-base-700 h-16" />
                 <div className="text-center pr-6">
                     <p className="text-4xl font-black text-primary-500 tracking-tighter group-hover:scale-110 transition-transform">{journalStreak}</p>
-                    <p className="text-[10px] uppercase font-black text-base-400 tracking-widest mt-1">Streak</p>
+                    <p className="text-[10px] uppercase font-black text-base-400 tracking-widest mt-1">{t('dash.streak')}</p>
                 </div>
               </div>
             </header>
@@ -176,15 +176,15 @@ const DashboardPage: React.FC = () => {
                         <div className="absolute -right-10 -bottom-10 text-white/10 text-9xl font-black rotate-12 group-hover:rotate-45 transition-transform duration-1000 uppercase select-none">Top</div>
                         <span className="text-7xl filter drop-shadow-2xl">{m.icon}</span>
                         <div className="relative z-10">
-                            <p className="text-[10px] uppercase font-black tracking-[0.3em] text-white/70">Elite Milestone Unlocked</p>
+                            <p className="text-[10px] uppercase font-black tracking-[0.3em] text-white/70">{t('dash.milestone')}</p>
                             <h2 className="text-3xl font-black tracking-tight mt-1">{m.title}</h2>
                             <div className="flex gap-4 mt-4">
                                 <button onClick={() => {
                                     const seen = safeParse(localStorage.getItem(getScopedKey('seenMilestones')), []);
                                     localStorage.setItem(getScopedKey('seenMilestones'), JSON.stringify([...seen, m.id]));
                                     setNewMilestones(prev => prev.filter(x => x.id !== m.id));
-                                }} className="bg-white text-primary-600 font-black px-6 py-2 rounded-xl text-xs uppercase tracking-widest hover:bg-primary-50 transition-all">Dismiss</button>
-                                <NavLink to="/analytics" className="bg-primary-700/30 backdrop-blur-md text-white border border-white/20 font-black px-6 py-2 rounded-xl text-xs uppercase tracking-widest hover:bg-primary-700 transition-all">View Story</NavLink>
+                                }} className="bg-white text-primary-600 font-black px-6 py-2 rounded-xl text-xs uppercase tracking-widest hover:bg-primary-50 transition-all">{t('dash.dismiss')}</button>
+                                <NavLink to="/analytics" className="bg-primary-700/30 backdrop-blur-md text-white border border-white/20 font-black px-6 py-2 rounded-xl text-xs uppercase tracking-widest hover:bg-primary-700 transition-all">{t('dash.view_story')}</NavLink>
                             </div>
                         </div>
                     </div>
@@ -231,13 +231,13 @@ const DashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
                     <section className="bg-white/30 dark:bg-base-900/30 backdrop-blur-3xl p-8 rounded-[2rem] glass-card aman-rise aman-rise-2 shadow-soft border border-white/20 dark:border-base-800">
-                        <h2 className="text-xs font-black text-base-400 uppercase tracking-[0.3em] mb-6">Garden Evolution</h2>
+                        <h2 className="text-xs font-black text-base-400 uppercase tracking-[0.3em] mb-6">{t('dash.garden')}</h2>
                         <GrowthGarden day={currentDay} journalStreak={journalStreak} completedChallenges={completedChallengesCount} />
                     </section>
                 </div>
 
                 <section ref={journalSectionRef} className="bg-white/50 dark:bg-base-900/50 backdrop-blur-3xl p-10 rounded-[2.5rem] glass-card aman-rise aman-rise-3 shadow-soft border border-white/20 dark:border-base-800">
-                    <h2 className="text-3xl font-black text-base-900 dark:text-white tracking-tighter mb-8">Clinical Reflection</h2>
+                    <h2 className="text-3xl font-black text-base-900 dark:text-white tracking-tighter mb-8">{t('dash.reflection')}</h2>
                     <textarea 
                         value={journalText}
                         onChange={(e) => setJournalText(e.target.value)}
@@ -248,7 +248,7 @@ const DashboardPage: React.FC = () => {
                     <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
                         <div className="flex items-center gap-3">
                             <div className="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></div>
-                            <span className="text-[10px] font-black text-base-400 uppercase tracking-widest">End-to-End Local Encryption Active</span>
+                            <span className="text-[10px] font-black text-base-400 uppercase tracking-widest">{t('dash.encryption')}</span>
                         </div>
                         <button onClick={handleSaveJournal} className="w-full sm:w-auto bg-base-900 text-white dark:bg-base-100 dark:text-base-900 font-black py-4 px-12 rounded-2xl hover:bg-primary-500 hover:text-white transition-all shadow-xl hover:-translate-y-1 active:scale-95 text-xs uppercase tracking-[0.2em]">
                              {isJournalSaved ? 'Entry Secured ✓' : 'Lock Entry'}

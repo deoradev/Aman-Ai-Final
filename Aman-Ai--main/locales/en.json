@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "home": "Home",
@@ -19,7 +18,18 @@
     "contact": "Contact",
     "our_approach": "Our Approach",
     "login": "Login / Profile",
-    "policies_legal": "Policies & Legal"
+    "policies_legal": "Policies & Legal",
+    "talk": "Talk",
+    "today": "Today",
+    "journey": "Journey",
+    "support": "Support",
+    "choose_language": "Choose Language",
+    "search_languages": "Search 100+ Languages",
+    "select_language": "Select Language",
+    "account": "Account",
+    "open_menu": "Open menu",
+    "translating": "Translating to {lang}...",
+    "spaces": "Aman spaces"
   },
   "header": {
     "welcome_user": "Welcome, {name}",
@@ -59,8 +69,8 @@
     "report_cancel_button": "Cancel",
     "report_success": "Post reported.",
     "voice_note": {
-        "play_aria": "Play voice note",
-        "pause_aria": "Pause voice note"
+      "play_aria": "Play voice note",
+      "pause_aria": "Pause voice note"
     }
   },
   "onboarding": {
@@ -101,7 +111,8 @@
   "language_modal": {
     "title": "Welcome to Aman Digital Care",
     "subtitle": "Please select your language to continue.",
-    "search_placeholder": "Search for a language..."
+    "search_placeholder": "Search for a language...",
+    "none": "No languages found."
   },
   "loading_screen": {
     "message": "Preparing your path to recovery..."
@@ -273,7 +284,9 @@
     "subtitle": "Visualize your path to wellness.",
     "no_program": "No active program found.",
     "select_program_link": "Select a Program",
-    "program_progress": { "title": "Program Day" },
+    "program_progress": {
+      "title": "Program Day"
+    },
     "stat": {
       "progress_subtitle": "Days Completed",
       "challenges_subtitle": "Wins Logged"
@@ -286,20 +299,26 @@
       "title": "Achievements",
       "empty": "Your first milestone is waiting!"
     },
-    "mood": { "title": "Mood Patterns" },
-    "wellness": { 
+    "mood": {
+      "title": "Mood Patterns"
+    },
+    "wellness": {
       "title": "Sleep & Activity",
       "no_data": "No sleep or activity data logged yet.",
       "sleep_label": "Sleep",
       "activity_label": "Activity"
     },
-    "recent_entries": { "title": "Recent Journaling" },
+    "recent_entries": {
+      "title": "Recent Journaling"
+    },
     "no_journal_entries": "No entries yet.",
     "insights": {
       "title": "Aman's Analysis",
       "error": "Could not generate insights right now."
     },
-    "mood_distribution": { "title": "Emotional Balance" },
+    "mood_distribution": {
+      "title": "Emotional Balance"
+    },
     "mood_dist": {
       "happy": "Positive",
       "neutral": "Stable",
@@ -530,8 +549,10 @@
     "daily_focus_fallback": "Today is a new opportunity to grow. Focus on your breath and stay present."
   },
   "utils": {
-    "user_name": { "guest": "Friend" },
-    "time": { 
+    "user_name": {
+      "guest": "Friend"
+    },
+    "time": {
       "just_now": "just now",
       "minute_ago": "1m ago",
       "minutes_ago": "{count}m ago",
@@ -551,19 +572,57 @@
     "a_generous_donation": "a kind contribution"
   },
   "seo": {
-    "home": { "title": "Aman Digital Care | AI Companion for Addiction & Sobriety", "description": "Begin your journey to lasting recovery with Aman Digital Care. Get 24/7 free, confidential AI-driven support, clinical CBT exercises, and personalized guidance for addiction and mental health." },
-    "analytics": { "title": "My Healing Insights & Progress | Aman Digital Care", "description": "Monitor your sobriety progress, daily mood trends, and clinical sync logs in your private recovery dashboard." },
-    "community": { "title": "Private Reflection Wall | Aman Digital Care", "description": "A private reflection wall saved only on this device, for your recovery journey." },
-    "programs": { "title": "Addiction Recovery & Wellness Programs | Aman Digital Care", "description": "Explore scientific, clinical 90-day relapse prevention paths and cognitive behavioral therapy (CBT) programs." },
-    "profile": { "title": "My Profile (Saved on This Device) | Aman Digital Care", "description": "Manage your Aman profile and recovery data, saved only on this device." },
-    "contact": { "title": "Contact & Support | Aman Digital Care", "description": "Connect with the Aman AI Foundation. Reach out to our visionary team with feedback, partnership opportunities, or questions." },
-    "live_talk": { "title": "Live Voice Chat & AI Counseling | Aman Digital Care", "description": "Speak directly with an empathetic, 24/7 available voice companion optimized for calming anxiety and addiction support." },
-    "toolkit": { "title": "CBT & Mindfulness Toolkit | Aman Digital Care", "description": "Access powerful mental health tools including mindfulness timers, craving management helpers, and CBT worksheets." },
-    "sober_circle": { "title": "Sober Circle Locator & Safe Spaces | Aman Digital Care", "description": "Find and locate safe, sober-friendly spaces, support meetings, and recovery community centers near you." },
-    "conversation_practice": { "title": "Tough Conversation Practice Simulator | Aman Digital Care", "description": "Practice setting healthy boundaries, managing peer pressure, and telling loved ones about your sobriety journey." },
-    "group_session": { "title": "Practice Circles with AI-Simulated Peers | Aman Digital Care", "description": "Rehearse difficult conversations safely with AI-simulated peers. Not real people; a practice space for recovery." },
-    "prevention_plan": { "title": "Relapse Prevention Plan & Safety Net | Aman Digital Care", "description": "Build a comprehensive relapse prevention guide with triggers, coping mechanisms, and emergency support networks." },
-    "keywords": { "default": "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics" }
+    "home": {
+      "title": "Aman Digital Care | AI Companion for Addiction & Sobriety",
+      "description": "Begin your journey to lasting recovery with Aman Digital Care. Get 24/7 free, confidential AI-driven support, clinical CBT exercises, and personalized guidance for addiction and mental health."
+    },
+    "analytics": {
+      "title": "My Healing Insights & Progress | Aman Digital Care",
+      "description": "Monitor your sobriety progress, daily mood trends, and clinical sync logs in your private recovery dashboard."
+    },
+    "community": {
+      "title": "Private Reflection Wall | Aman Digital Care",
+      "description": "A private reflection wall saved only on this device, for your recovery journey."
+    },
+    "programs": {
+      "title": "Addiction Recovery & Wellness Programs | Aman Digital Care",
+      "description": "Explore scientific, clinical 90-day relapse prevention paths and cognitive behavioral therapy (CBT) programs."
+    },
+    "profile": {
+      "title": "My Profile (Saved on This Device) | Aman Digital Care",
+      "description": "Manage your Aman profile and recovery data, saved only on this device."
+    },
+    "contact": {
+      "title": "Contact & Support | Aman Digital Care",
+      "description": "Connect with the Aman AI Foundation. Reach out to our visionary team with feedback, partnership opportunities, or questions."
+    },
+    "live_talk": {
+      "title": "Live Voice Chat & AI Counseling | Aman Digital Care",
+      "description": "Speak directly with an empathetic, 24/7 available voice companion optimized for calming anxiety and addiction support."
+    },
+    "toolkit": {
+      "title": "CBT & Mindfulness Toolkit | Aman Digital Care",
+      "description": "Access powerful mental health tools including mindfulness timers, craving management helpers, and CBT worksheets."
+    },
+    "sober_circle": {
+      "title": "Sober Circle Locator & Safe Spaces | Aman Digital Care",
+      "description": "Find and locate safe, sober-friendly spaces, support meetings, and recovery community centers near you."
+    },
+    "conversation_practice": {
+      "title": "Tough Conversation Practice Simulator | Aman Digital Care",
+      "description": "Practice setting healthy boundaries, managing peer pressure, and telling loved ones about your sobriety journey."
+    },
+    "group_session": {
+      "title": "Practice Circles with AI-Simulated Peers | Aman Digital Care",
+      "description": "Rehearse difficult conversations safely with AI-simulated peers. Not real people; a practice space for recovery."
+    },
+    "prevention_plan": {
+      "title": "Relapse Prevention Plan & Safety Net | Aman Digital Care",
+      "description": "Build a comprehensive relapse prevention guide with triggers, coping mechanisms, and emergency support networks."
+    },
+    "keywords": {
+      "default": "addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics"
+    }
   },
   "about_page": {
     "title": "Our Legacy",
@@ -576,14 +635,98 @@
   "policies_page": {
     "title": "Legal & Ethics",
     "subtitle": "How we keep your journey safe and private.",
-    "privacy": { "title": "Privacy Policy", "description": "Your data never leaves your phone." },
-    "terms": { "title": "Terms of Service", "description": "Guidelines for using our foundation's tools." },
-    "disclaimer": { "title": "Clinical Disclaimer", "description": "Important medical context." },
-    "cookies": { "title": "Cookie Policy", "description": "We use local storage, not tracking cookies." }
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Your data never leaves your phone."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Guidelines for using our foundation's tools."
+    },
+    "disclaimer": {
+      "title": "Clinical Disclaimer",
+      "description": "Important medical context."
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "We use local storage, not tracking cookies."
+    }
   },
   "resources": {
     "title": "Recovery Library",
     "subtitle": "Knowledge is power in the path to wellness.",
     "read_more": "Read Full Article"
+  },
+  "home2": {
+    "badge": "Private by design · Your data stays on your device",
+    "methodology": "Our Methodology",
+    "holistic1": "Holistic Healing",
+    "holistic2": "In Your Pocket.",
+    "structure": "Structure",
+    "structure_d": "Choose a free, structured 90-day program with a small, doable task every day.",
+    "support_t": "Support",
+    "support_d": "Talk to Aman, your 24/7 AI companion for cravings, anxiety and hard nights — Hindi or English.",
+    "strength": "Strength",
+    "strength_d": "Build resilience with daily tools like journaling, mood tracking, and mindfulness.",
+    "spark": "The Spark Behind The Mission",
+    "quote": "This thought started from a son who believes in the power of kindness.",
+    "founder": "Founder, Aman AI Foundation",
+    "better_kicker": "A Better Path",
+    "better1": "A Better Path",
+    "better2": "to Wellness.",
+    "values": "Values",
+    "traditional": "Traditional",
+    "cost": "Cost",
+    "free_forever": "Free Forever",
+    "availability": "Availability",
+    "privacy": "Privacy",
+    "anonymity": "Full Anonymity",
+    "healing": "Healing",
+    "starts": "Starts Here.",
+    "hero_sub": "Your free, confidential AI companion for addiction recovery and mental wellness.",
+    "our_story": "Our Story",
+    "boliye": "Boliye — Aman sun raha hai",
+    "night_h": "When the craving comes at night, Aman is awake.",
+    "night_p": "No appointment. No judgment. Thousands of people helped, one honest conversation at a time — and crisis help, Tele-MANAS 14416, always one tap away.",
+    "human_kicker": "Human Support",
+    "human_h": "When AI isn't enough, a human answers.",
+    "human_p": "Aman is a companion, not a therapist. When you need a person, our counsellor and India's crisis lines — 112 and Tele-MANAS 14416 — come first.",
+    "get_support": "Get Support",
+    "companion_t": "24/7 Companion",
+    "companion_d": "Always awake, always listening. No judgment, just support whenever you need it.",
+    "privacy_t": "Local Privacy",
+    "privacy_d": "Your data stays on your device. We don't see your journals, logs, or chats.",
+    "sunrise": "Every sunrise is a second chance.",
+    "ready": "Ready to begin?",
+    "ready_p": "Start a free 90-day program today. Free forever. Private by design.",
+    "claim": "Claim Your Program"
+  },
+  "dash": {
+    "day": "Day",
+    "streak": "Streak",
+    "milestone": "Elite Milestone Unlocked",
+    "dismiss": "Dismiss",
+    "view_story": "View Story",
+    "garden": "Garden Evolution",
+    "reflection": "Clinical Reflection",
+    "encryption": "End-to-End Local Encryption Active"
+  },
+  "prog": {
+    "free_line": "Free · Self-paced · No judgment",
+    "key_features": "Key Features:"
+  },
+  "nf": {
+    "title": "This page wandered off.",
+    "body": "No worries — Aman is still here. Head back, or talk for a while.",
+    "home": "Go Home",
+    "talk": "Talk to Aman",
+    "help": "Need help now? Call",
+    "or": "or Tele-MANAS"
+  },
+  "chat": {
+    "ai_companion": "AI Companion"
+  },
+  "err": {
+    "title": "Something went wrong."
   }
 }

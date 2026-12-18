@@ -70,20 +70,20 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
-const NotFoundPage: React.FC = () => (
+const NotFoundPage: React.FC = () => { const { t } = useLocalization(); return (
   <div className="flex-grow flex items-center justify-center px-4 py-24 text-center">
     <div className="glass glass-card max-w-md w-full p-10 aman-rise">
       <div className="w-20 h-20 mx-auto mb-6 rounded-full" style={{background:'radial-gradient(circle at 35% 30%,#ffe9b8,#f59e0b 55%,#0f766e 110%)'}} aria-hidden="true" />
-      <h1 className="text-3xl font-black tracking-tight text-base-900 dark:text-white mb-3">This page wandered off.</h1>
-      <p className="text-base-600 dark:text-base-400 font-medium mb-8">No worries — Aman is still here. Head back, or talk for a while.</p>
+      <h1 className="text-3xl font-black tracking-tight text-base-900 dark:text-white mb-3">{t('nf.title')}</h1>
+      <p className="text-base-600 dark:text-base-400 font-medium mb-8">{t('nf.body')}</p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <NavLink to="/" className="bg-primary-500 text-white font-black py-3.5 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">Go Home</NavLink>
-        <NavLink to="/talk" className="glass font-black py-3.5 px-8 rounded-full text-base-900 dark:text-white hover:scale-105 active:scale-95 transition-transform">Talk to Aman</NavLink>
+        <NavLink to="/" className="bg-primary-500 text-white font-black py-3.5 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">{t('nf.home')}</NavLink>
+        <NavLink to="/talk" className="glass font-black py-3.5 px-8 rounded-full text-base-900 dark:text-white hover:scale-105 active:scale-95 transition-transform">{t('nf.talk')}</NavLink>
       </div>
-      <p className="mt-8 text-sm text-base-500">Need help now? Call <a className="font-bold underline" href="tel:112">112</a> or Tele-MANAS <a className="font-bold underline" href="tel:14416">14416</a>.</p>
+      <p className="mt-8 text-sm text-base-500">{t('nf.help')} <a className="font-bold underline" href="tel:112">112</a> {t('nf.or')} <a className="font-bold underline" href="tel:14416">14416</a>.</p>
     </div>
   </div>
-);
+); };
 
 const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
     <button

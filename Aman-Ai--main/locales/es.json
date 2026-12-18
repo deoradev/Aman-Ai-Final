@@ -18,7 +18,18 @@
     "contact": "Contacto",
     "our_approach": "Nuestro Enfoque",
     "login": "Iniciar sesión / Perfil",
-    "policies_legal": "Políticas y Legal"
+    "policies_legal": "Políticas y Legal",
+    "talk": "Hablar",
+    "today": "Hoy",
+    "journey": "Camino",
+    "support": "Apoyo",
+    "choose_language": "Elige idioma",
+    "search_languages": "Buscar 100+ idiomas",
+    "select_language": "Seleccionar idioma",
+    "account": "Cuenta",
+    "open_menu": "Abrir menú",
+    "translating": "Traduciendo a {lang}...",
+    "spaces": "Espacios de Aman"
   },
   "header": {
     "welcome_user": "Bienvenido, {name}",
@@ -100,7 +111,8 @@
   "language_modal": {
     "title": "Bienvenido a Aman Digital Care",
     "subtitle": "Por favor, selecciona tu idioma para continuar.",
-    "search_placeholder": "Buscar un idioma..."
+    "search_placeholder": "Buscar un idioma...",
+    "none": "No se encontraron idiomas."
   },
   "loading_screen": {
     "message": "Preparando tu camino a la recuperación..."
@@ -644,5 +656,77 @@
     "title": "Biblioteca de Recuperación",
     "subtitle": "El conocimiento es poder en el camino hacia el bienestar.",
     "read_more": "Leer Artículo Completo"
+  },
+  "home2": {
+    "badge": "Privado por diseño · Tus datos quedan en tu dispositivo",
+    "methodology": "Nuestra metodología",
+    "holistic1": "Sanación integral",
+    "holistic2": "En tu bolsillo.",
+    "structure": "Estructura",
+    "structure_d": "Elige un programa gratuito de 90 días con una tarea pequeña cada día.",
+    "support_t": "Apoyo",
+    "support_d": "Habla con Aman, tu compañero 24/7 para antojos, ansiedad y noches difíciles.",
+    "strength": "Fuerza",
+    "strength_d": "Fortalécete con diario, registro de ánimo y mindfulness.",
+    "spark": "La chispa detrás de la misión",
+    "quote": "Esta idea nació de un hijo que cree en el poder de la bondad.",
+    "founder": "Fundador, Aman AI Foundation",
+    "better_kicker": "Un camino mejor",
+    "better1": "Un camino mejor",
+    "better2": "hacia el bienestar.",
+    "values": "Valores",
+    "traditional": "Tradicional",
+    "cost": "Costo",
+    "free_forever": "Gratis siempre",
+    "availability": "Disponibilidad",
+    "privacy": "Privacidad",
+    "anonymity": "Anonimato total",
+    "healing": "Sanación",
+    "starts": "Empieza aquí.",
+    "hero_sub": "Tu compañero de IA gratuito y confidencial para la recuperación y el bienestar mental.",
+    "our_story": "Nuestra historia",
+    "boliye": "Habla — Aman te escucha",
+    "night_h": "Cuando el antojo llega de noche, Aman está despierto.",
+    "night_p": "Sin cita. Sin juicios. Miles de personas ayudadas, una conversación honesta a la vez — y ayuda en crisis, Tele-MANAS 14416, a un toque.",
+    "human_kicker": "Apoyo humano",
+    "human_h": "Cuando la IA no basta, responde una persona.",
+    "human_p": "Aman es un compañero, no un terapeuta. Cuando necesitas una persona, nuestro consejero y las líneas de crisis de India — 112 y Tele-MANAS 14416 — van primero.",
+    "get_support": "Obtener apoyo",
+    "companion_t": "Compañero 24/7",
+    "companion_d": "Siempre despierto, siempre escuchando. Sin juicios, solo apoyo cuando lo necesitas.",
+    "privacy_t": "Privacidad local",
+    "privacy_d": "Tus datos quedan en tu dispositivo. No vemos tus diarios, registros ni chats.",
+    "sunrise": "Cada amanecer es una segunda oportunidad.",
+    "ready": "¿Listo para empezar?",
+    "ready_p": "Empieza hoy un programa gratuito de 90 días. Gratis siempre. Privado por diseño.",
+    "claim": "Empieza tu programa"
+  },
+  "dash": {
+    "day": "Día",
+    "streak": "Racha",
+    "milestone": "Hito especial desbloqueado",
+    "dismiss": "Descartar",
+    "view_story": "Ver historia",
+    "garden": "Evolución del jardín",
+    "reflection": "Reflexión profunda",
+    "encryption": "Cifrado local activo"
+  },
+  "prog": {
+    "free_line": "Gratis · A tu ritmo · Sin juicios",
+    "key_features": "Características:"
+  },
+  "nf": {
+    "title": "Esta página se perdió.",
+    "body": "No te preocupes — Aman sigue aquí. Vuelve, o habla un rato.",
+    "home": "Ir al inicio",
+    "talk": "Hablar con Aman",
+    "help": "¿Necesitas ayuda ahora? Llama al",
+    "or": "o Tele-MANAS"
+  },
+  "chat": {
+    "ai_companion": "Compañero de IA"
+  },
+  "err": {
+    "title": "Algo salió mal."
   }
 }

@@ -139,6 +139,7 @@ const Header: React.FC = () => {
   const FEATURED_LANGUAGES = useMemo(() => [
     { code: 'en', name: 'English' },
     { code: 'hi', name: 'हिन्दी' },
+    { code: 'es', name: 'Español' },
     { code: 'ur', name: 'اردو' },
     { code: 'pa', name: 'ਪੰਜਾਬੀ' },
     { code: 'mr', name: 'मराठी' },
@@ -176,10 +177,10 @@ const Header: React.FC = () => {
   // Four calm spaces (Phase 2). Everything else lives one level down,
   // grouped by the space it belongs to — never competing in the top bar.
   const navLinks: NavItem[] = [
-    { to: '/talk', text: 'Talk' },
-    { to: '/today', text: 'Today' },
+    { to: '/talk', text: t('nav.talk') },
+    { to: '/today', text: t('nav.today') },
     {
-      text: 'Journey',
+      text: t('nav.journey'),
       children: [
         { to: '/journey', text: t('nav.programs') },
         { to: '/analytics', text: t('nav.analytics') },
@@ -189,7 +190,7 @@ const Header: React.FC = () => {
       ],
     },
     {
-      text: 'Support',
+      text: t('nav.support'),
       children: [
         { to: '/support', text: t('nav.resources') },
         { to: '/community', text: t('nav.community_wall') },
@@ -213,7 +214,7 @@ const Header: React.FC = () => {
     <header className="bg-base-50/70 dark:bg-base-950/70 backdrop-blur-3xl shadow-soft sticky top-0 z-40 border-b border-base-200/40 dark:border-base-800/40 h-20">
       {isTranslating && (
         <div className="absolute top-full left-0 w-full bg-primary-500 text-white text-[9px] font-black py-1 px-4 text-center z-30 uppercase tracking-[0.4em] shadow-lg animate-pulse">
-          Translating to {targetLanguageName}...
+          {t('nav.translating', { lang: targetLanguageName })}
         </div>
       )}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
@@ -248,10 +249,10 @@ const Header: React.FC = () => {
             <div className="relative" ref={langDropdownNode}>
               <button
                 onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-                className="flex items-center gap-2 pl-3.5 pr-4 py-2 rounded-full border border-base-200 dark:border-base-800 bg-base-100/50 dark:bg-base-800/50 text-base-800 dark:text-base-100 shadow-soft hover:border-primary-500/50 hover:bg-base-100 dark:hover:bg-base-800 transition-all duration-300 group cursor-pointer"
-                aria-label="Select Language"
+                className="aman-lang-pill flex items-center gap-2 pl-3.5 pr-4 py-2 rounded-full border border-base-200 dark:border-base-800 bg-base-100/50 dark:bg-base-800/50 text-base-800 dark:text-base-100 shadow-soft hover:border-primary-500/50 hover:bg-base-100 dark:hover:bg-base-800 transition-all duration-300 group cursor-pointer"
+                aria-label={t('nav.select_language')}
               >
-                <span className="text-base group-hover:rotate-12 transition-transform duration-300">🌐</span>
+                <span key={language} className="aman-globe text-base inline-block">🌐</span>
                 <span className="text-[10px] font-black uppercase tracking-widest text-base-700 dark:text-base-300">
                   {currentLangObject.name}
                 </span>
@@ -266,9 +267,9 @@ const Header: React.FC = () => {
               </button>
 
               {isLangDropdownOpen && (
-                <div className="absolute right-0 mt-3 w-80 bg-white/95 dark:bg-base-900/95 backdrop-blur-3xl rounded-[2rem] shadow-2xl p-5 border border-base-100 dark:border-base-800 z-50 animate-enter">
+                <div className="absolute right-0 mt-3 w-80 bg-white/95 dark:bg-base-900/95 backdrop-blur-3xl rounded-[2rem] shadow-2xl p-5 border border-base-100 dark:border-base-800 z-50 aman-lang-panel">
                   <div className="flex items-center justify-between mb-4 pb-2 border-b border-base-100 dark:border-base-800/50">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500">Choose Language</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500">{t('nav.choose_language')}</p>
                     <span className="text-[9px] px-2 py-0.5 bg-primary-500/10 text-primary-500 rounded-full font-black uppercase tracking-widest">
                       {currentLangObject.code}
                     </span>
@@ -293,7 +294,7 @@ const Header: React.FC = () => {
                         >
                           <span>{lang.name}</span>
                           {isSelected && (
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 aman-check" viewBox="0 0 20 20" fill="currentColor">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                           )}
@@ -311,7 +312,7 @@ const Header: React.FC = () => {
                       }}
                       className="w-full text-center py-2.5 px-4 bg-base-100 dark:bg-base-800 text-primary-500 hover:text-primary-600 hover:bg-primary-500/5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 border border-base-200/50 dark:border-base-700/50 cursor-pointer"
                     >
-                      <span>🔍 Search 100+ Languages</span>
+                      <span>🔍 {t('nav.search_languages')}</span>
                     </button>
                   </div>
                 </div>
@@ -336,14 +337,14 @@ const Header: React.FC = () => {
              <button 
                 onClick={() => setShowFullLanguageModal(true)} 
                 className="p-2 rounded-xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 flex items-center justify-center gap-1.5 cursor-pointer border border-base-200/50 dark:border-base-700/50"
-                aria-label="Select Language"
+                aria-label={t('nav.select_language')}
              >
-                <span className="text-base">🌐</span>
+                <span key={language} className="aman-globe text-base inline-block">🌐</span>
                 <span className="text-[10px] font-black uppercase tracking-widest">{currentLangObject.code}</span>
              </button>
 
              <ShieldThemeToggle theme={theme} onToggle={toggleTheme} />
-             <button aria-label="Open menu" onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white cursor-pointer">
+             <button aria-label={t('nav.open_menu')} onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white cursor-pointer">
                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
              </button>
           </div>
@@ -404,7 +405,7 @@ const Header: React.FC = () => {
             <div className="mt-8 pt-8 border-t border-base-100 dark:border-base-800 text-left">
               <div className="flex items-center gap-2 mb-4 px-2">
                 <span className="text-lg">🌐</span>
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-500">Showcase Languages / भाषा चुनें</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary-500">{t('nav.choose_language')}</p>
               </div>
               <div className="grid grid-cols-2 gap-2 px-1">
                 {FEATURED_LANGUAGES.map((lang) => {
@@ -438,7 +439,7 @@ const Header: React.FC = () => {
                   }}
                   className="col-span-2 py-3 px-4 text-center bg-base-100 dark:bg-base-800 text-primary-500 hover:text-primary-600 hover:bg-primary-500/5 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 border border-dashed border-primary-500/30 cursor-pointer"
                 >
-                  <span>🔍 Search 100+ Languages</span>
+                  <span>🔍 {t('nav.search_languages')}</span>
                 </button>
               </div>
             </div>
@@ -450,7 +451,7 @@ const Header: React.FC = () => {
                     className="flex items-center justify-between p-6 bg-primary-500 rounded-3xl text-white shadow-xl shadow-primary-500/20 active:scale-95 transition-transform"
                 >
                     <div className="text-left">
-                        <p className="text-[10px] uppercase font-black tracking-widest opacity-80">Account</p>
+                        <p className="text-[10px] uppercase font-black tracking-widest opacity-80">{t('nav.account')}</p>
                         <p className="text-xl font-black mt-1 truncate max-w-[200px]">{currentUser ? getUserName(currentUser) : t('nav.login')}</p>
                     </div>
                     <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>

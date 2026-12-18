@@ -1,3 +1,5 @@
+const LANG_NAMES: Record<string,string>={en:'English',hi:'Hindi (Devanagari script)',es:'Spanish'};
+const langName=(c:string)=>LANG_NAMES[c]||c;
 import { GoogleGenAI, Type, GenerateContentResponse, Modality } from "@google/genai";
 import { MoodEntry, Resource, AIInsight, JournalEntry, ChatMessage, ToolkitType, DoctorReport } from '../types';
 import { getUserContext } from "../utils";
@@ -27,7 +29,7 @@ export const getAnalyticsInsights = async (data: AnalyticsData): Promise<AIInsig
     - BE POSITIVE AND ENCOURAGING. Frame insights around positive patterns and strengths.
     - DO NOT give medical advice.
     - Keep each insight to a single, easy-to-read sentence.
-    - Respond ONLY in the user's specified language: ${data.language}.
+    - Respond ONLY in the user's specified language: ${langName(data.language)}.
     - For at least one insight, suggest a concrete, helpful action the user can take based on their data.
     - The entire response must be a valid JSON array of objects.
     
@@ -107,7 +109,7 @@ export const getClinicalDoctorReport = async (
         "concerns": ["Potential warning signs"],
         "positives": ["Strengths demonstrated"]
     }
-    Respond ONLY in: ${language}.
+    Respond ONLY in: ${langName(language)}.
     `;
 
     try {
@@ -149,7 +151,7 @@ export const getJournalReflection = async (journalText: string, language: string
     - DO NOT ask questions.
     - Your goal is simply to make the user feel heard and understood.
     - Start your reflection with something like "Thank you for sharing that..." or "It sounds like...".
-    - The response MUST be in the user's specified language: ${language}.
+    - The response MUST be in the user's specified language: ${langName(language)}.
     - Respond ONLY with the text of the reflection, no extra formatting.
     `;
     try {
@@ -182,7 +184,7 @@ export const generateToolkitExercise = async (
     USER CONTEXT:
     - Program: ${context.program}
     - Day: ${context.day} of 90
-    - Language: ${context.language}
+    - Language: ${langName(context.language)}
     - Age: ${context.age || 'Not provided'}
     - Gender: ${context.gender || 'Not provided'}
 
@@ -200,7 +202,7 @@ export const generateToolkitExercise = async (
     - Use markdown for structure where applicable (CBT, Nutrition, Meditation, Gratitude).
     - For 'future_self', provide only the raw script text for text-to-speech. No titles or markdown.
     - The tone must be empathetic, supportive, and aligned with the principles of addiction recovery.
-    - The response MUST be entirely in the user's specified language: ${context.language}.
+    - The response MUST be entirely in the user's specified language: ${langName(context.language)}.
     - Do not include any introductory or concluding conversational text like "Here is your exercise..." or "I hope this helps." Just provide the generated content directly.
     `;
 
@@ -273,7 +275,7 @@ export const getConversationFeedback = async (
     - Your tone must be supportive, encouraging, and non-judgmental.
     - Keep the feedback concise and easy to understand.
     - Use Markdown for formatting (e.g., "**Bold Headings**", "* lists").
-    - Respond ONLY with the feedback text, in the user's specified language: ${language}.
+    - Respond ONLY with the feedback text, in the user's specified language: ${langName(language)}.
     - Do not include any conversational intro/outro like "Here is your feedback...".
     `;
 
@@ -329,7 +331,7 @@ export const getSponsorInsight = async (data: SponsorInsightData): Promise<AIIns
     - Current Journal Streak: ${data.journalStreak} days
     - Growth Garden Status: The stem represents day ${data.currentDay}/90. It has ${Math.floor(data.completedChallenges / 2)} leaves and ${Math.floor(data.journalStreak / 7)} flowers.
     - Recent Journal Summary: "${journalSummary}"
-    - Language to respond in: ${data.language}
+    - Language to respond in: ${langName(data.language)}
     ---
     `;
 
@@ -367,7 +369,7 @@ export const generateNotificationMessage = async (type: 'morning' | 'journal_nud
     You are Aman AI, a caring Sober Sponsor. Your task is to generate a single, short, and encouraging push notification message (under 20 words).
     - If the type is 'morning', write a positive and gentle message to start the day.
     - If the type is 'journal_nudge', write a gentle, no-pressure reminder to journal in the evening.
-    - Respond ONLY with the notification text, in the user's specified language: ${language}.
+    - Respond ONLY with the notification text, in the user's specified language: ${langName(language)}.
     - Do not include any titles or labels.
     `;
     try {
@@ -442,6 +444,7 @@ export const getGroupSessionResponse = async (userMessage: string, topicTitle: s
     USER MESSAGE: "${userMessage}"
     
     YOUR TASK:
+    ALL moderator and peer responses must be fully in ${langName(language)} (mirror user only if they clearly write another language).
     Respond with a JSON object containing two keys: "moderatorResponse" and "simulatedPeerResponses".
     `;
 
@@ -521,7 +524,7 @@ export const summarizeRecentJournals = async (entries: JournalEntry[], language:
     const prompt = `
     You are an expert psychological analyst creating a concise "memory" summary for a companion AI named Aman.
     Analyze the following recent journal entries from a user in recovery.
-    Respond ONLY with the summary text, in the user's specified language: ${language}.
+    Respond ONLY with the summary text, in the user's specified language: ${langName(language)}.
 
     RECENT JOURNAL ENTRIES:
     ---
@@ -551,7 +554,7 @@ export const summarizeChatHistory = async (messages: ChatMessage[], language: st
     const prompt = `
     You are an expert psychological analyst creating a concise "memory" summary for a companion AI named Aman.
     Synthesize your analysis into a dense, third-person summary of about 60-80 words.
-    Respond ONLY with the summary text, in the user's specified language: ${language}.
+    Respond ONLY with the summary text, in the user's specified language: ${langName(language)}.
 
     CONVERSATION TRANSCRIPT:
     ---

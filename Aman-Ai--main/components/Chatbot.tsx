@@ -182,7 +182,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
                 </div>
                 <div>
                     <h2 className="font-bold leading-tight">{activePersona.name}</h2>
-                    <p className="text-xs opacity-90 font-medium">AI Companion</p>
+                    <p className="text-xs opacity-90 font-medium">{t('chat.ai_companion')}</p>
                 </div>
             </div>
             <button 

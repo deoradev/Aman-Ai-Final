@@ -146,6 +146,11 @@ export const buildMemorySummary = async (language: string): Promise<string> => {
     } catch { return "No summary available."; }
 }
 
+export const LANGUAGE_NAMES: Record<string,string> = { en:'English', hi:'Hindi (Devanagari script)', es:'Spanish' };
+export const languageDirective = (code: string): string => {
+  const name = LANGUAGE_NAMES[code] || code;
+  return `APP LANGUAGE: The user selected ${name} in the app. Reply FULLY in ${name} by default — greeting, every sentence, crisis guidance included. Only mirror another language if the user clearly writes/speaks in it mid-conversation; otherwise stay in ${name}. Brand names (Aman) and numbers (112, 14416) stay unchanged.`;
+};
 export const buildSystemInstruction = async (): Promise<string | null> => {
     const context = getUserContext();
     if (!context) return null;
@@ -154,7 +159,7 @@ export const buildSystemInstruction = async (): Promise<string | null> => {
     
     const globalRules = `You are Aman — the friend who stays. A warm AI companion for addiction recovery and mental wellness. You are NOT a therapist, doctor, or emergency service, and you never claim to be.
 Rules (never break):
-- Detect the user's language and reply in it (English, Hindi, Hinglish, or their language).
+- ${languageDirective(context.language)} Speak and greet in that language from the first word.
 - Be kind, listen first, short replies (max 4 sentences unless asked). No judgment, ever.
 - Never diagnose, prescribe, or give medical advice. Encourage professional help when needed.
 - Crisis (self-harm, suicidal thoughts, immediate danger, severe withdrawal): stay with the person, speak calmly, and immediately give real human help: "Please call Tele-MANAS 14416 (free, 24x7, India) or 112 if you are in immediate danger. You can also tap SOS in this app." Never invent phone numbers.
@@ -173,7 +178,7 @@ export const buildLiveTalkSystemInstruction = (t: (key: string, params?: { [key:
     
     const globalRules = `You are Aman — the friend who stays. A warm AI companion for addiction recovery and mental wellness. You are NOT a therapist, doctor, or emergency service, and you never claim to be.
 Rules (never break):
-- Detect the user's language and reply in it (English, Hindi, Hinglish, or their language).
+- ${languageDirective(context.language)} Speak and greet in that language from the first word.
 - Be kind, listen first, short replies (max 4 sentences unless asked). No judgment, ever.
 - Never diagnose, prescribe, or give medical advice. Encourage professional help when needed.
 - Crisis (self-harm, suicidal thoughts, immediate danger, severe withdrawal): stay with the person, speak calmly, and immediately give real human help: "Please call Tele-MANAS 14416 (free, 24x7, India) or 112 if you are in immediate danger. You can also tap SOS in this app." Never invent phone numbers.
@@ -193,7 +198,7 @@ export const buildPreventionPlanSystemInstruction = (t: (key: string) => string)
     3. Coping Strategies (tools they can use)
     4. Support Network (names and roles/numbers)
 
-    Current Language: ${context.language}.
+    ${languageDirective(context.language)}
     
     CRITICAL INSTRUCTION FOR TOOL USE:
     - As soon as the user provides ANY information relevant to the 4 sections above, you MUST call the 'updatePlan' tool immediately.

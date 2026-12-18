@@ -3,6 +3,9 @@ import React, { createContext, useState, useContext, useEffect, ReactNode, useCa
 import { translateAll } from '../services/translationService';
 import { safeLocalStorage } from '../utils';
 import enTranslations from '../locales/en.json';
+import hiTranslations from '../locales/hi.json';
+import esTranslations from '../locales/es.json';
+const BUNDLED: Record<string, Translations> = { en: enTranslations, hi: hiTranslations, es: esTranslations };
 
 // Define the structure for our translations
 type Translations = { [key: string]: any };
@@ -28,7 +31,7 @@ export const LocalizationProvider: React.FC<{ children: ReactNode }> = ({ childr
   });
   
   const [sourceTranslations, setSourceTranslations] = useState<Translations>(enTranslations);
-  const [activeTranslations, setActiveTranslations] = useState<Translations>(enTranslations);
+  const [activeTranslations, setActiveTranslations] = useState<Translations>(() => BUNDLED[safeLocalStorage.getItem('amandigitalcare-language') || 'en'] || enTranslations);
   const [isLoaded, setIsLoaded] = useState(true);
   const [isTranslating, setIsTranslating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,9 +48,12 @@ export const LocalizationProvider: React.FC<{ children: ReactNode }> = ({ childr
 
     safeLocalStorage.setItem('amandigitalcare-language', language);
     document.documentElement.lang = language;
+    document.documentElement.dir = ['ar','ur','fa','he','ps','sd','yi','dv','ku','ckb'].includes(language.split('-')[0]) ? 'rtl' : 'ltr';
 
-    if (language === 'en') {
-      setActiveTranslations(sourceTranslations);
+    if (BUNDLED[language]) {
+      // Bundled locales apply instantly — no AI round-trip, no English flash.
+      setActiveTranslations(BUNDLED[language]);
+      setIsTranslating(false);
       return;
     }
 
@@ -59,7 +65,7 @@ export const LocalizationProvider: React.FC<{ children: ReactNode }> = ({ childr
     const performTranslation = async () => {
       setIsTranslating(true);
       try {
-        const translatedData = await translateAll(sourceTranslations, language);
+        const translatedData = await translateAll(sourceTranslations, language, (partial) => setActiveTranslations(partial));
         setActiveTranslations(translatedData);
       } catch (e) {
         console.error(`Translation failed for: ${language}`, e);

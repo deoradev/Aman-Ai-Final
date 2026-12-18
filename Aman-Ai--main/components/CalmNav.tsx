@@ -1,20 +1,21 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useLocalization } from '../hooks/useLocalization';
 
 /**
  * CalmNav — the four spaces, always one thumb away (Phase 2).
  * Talk · Today · Journey · Support. Nothing else competes for attention.
  */
 const SPACES = [
-  { to: '/talk', label: 'Talk', icon: '◐' },
-  { to: '/today', label: 'Today', icon: '☀' },
-  { to: '/journey', label: 'Journey', icon: '↗' },
-  { to: '/support', label: 'Support', icon: '♥' },
+  { to: '/talk', labelKey: 'nav.talk', icon: '◐' },
+  { to: '/today', labelKey: 'nav.today', icon: '☀' },
+  { to: '/journey', labelKey: 'nav.journey', icon: '↗' },
+  { to: '/support', labelKey: 'nav.support', icon: '♥' },
 ];
 
-const CalmNav: React.FC = () => (
+const CalmNav: React.FC = () => { const { t } = useLocalization(); return (
   <nav
-    aria-label="Aman spaces"
+    aria-label={t('nav.spaces')}
     className="fixed bottom-0 inset-x-0 z-40 lg:hidden glass-nav pb-[env(safe-area-inset-bottom)]"
   >
     <div className="grid grid-cols-4 max-w-md mx-auto">
@@ -33,11 +34,11 @@ const CalmNav: React.FC = () => (
           <span className="text-lg leading-none" aria-hidden="true">
             {space.icon}
           </span>
-          {space.label}
+          {t(space.labelKey)}
         </NavLink>
       ))}
     </div>
   </nav>
-);
+ ); };
 
 export default CalmNav;

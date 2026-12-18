@@ -8,7 +8,7 @@ interface LanguageModalProps {
 }
 
 const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
-  const { t } = useLocalization();
+  const { t, language } = useLocalization();
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredLanguages = useMemo(() => {
@@ -24,7 +24,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
 
   return (
     <div className="fixed inset-0 bg-base-900 bg-opacity-80 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-16" role="dialog" aria-modal="true" aria-labelledby="language-modal-title">
-      <div className="bg-white dark:bg-base-800 rounded-2xl shadow-soft-lg w-full max-w-2xl m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter flex flex-col max-h-[90vh]">
+      <div className="glass aman-lang-panel rounded-[2rem] shadow-soft-lg w-full max-w-2xl m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter flex flex-col max-h-[90vh]">
         <div className="p-6 md:p-8 text-center border-b border-base-200 dark:border-base-700">
           <div className="flex justify-center mb-4">
             <Logo size="large" />
@@ -54,13 +54,13 @@ const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
               <button
                 key={code}
                 onClick={() => onSelectLanguage(code)}
-                className="w-full text-center py-3 px-2 border border-base-300 dark:border-base-600 rounded-lg text-base-700 dark:text-base-200 bg-base-50 dark:bg-base-700 hover:bg-primary-500 hover:text-white dark:hover:bg-primary-500 dark:hover:text-white transition-all duration-200 transform hover:scale-105"
+                className={`w-full text-center py-3 px-2 border rounded-2xl transition-all duration-200 transform hover:scale-105 ${language===code ? 'bg-primary-500 text-white border-primary-500 shadow-lg shadow-primary-500/25' : 'border-base-300 dark:border-base-600 text-base-700 dark:text-base-200 bg-white/50 dark:bg-base-700/50 hover:bg-primary-500 hover:text-white'}`}
               >
-                <span className="font-semibold">{name}</span>
+                <span className="font-semibold">{name}{language===code ? ' ✓' : ''}</span>
               </button>
             ))}
              {filteredLanguages.length === 0 && (
-                <p className="col-span-full text-center text-base-500 dark:text-base-400 py-8">No languages found.</p>
+                <p className="col-span-full text-center text-base-500 dark:text-base-400 py-8">{t('language_modal.none')}</p>
             )}
           </div>
         </div>
