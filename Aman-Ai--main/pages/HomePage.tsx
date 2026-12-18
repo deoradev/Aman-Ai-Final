@@ -79,8 +79,8 @@ const HomePage: React.FC = () => {
           {videoOk && (
             <video className="hero-video" poster="/assets/hero-poster.jpg" autoPlay muted loop playsInline
               onError={() => setVideoOk(false)} aria-hidden="true">
-              <source src="/assets/hero-mobile.mp4" media="(max-width: 720px)" type="video/mp4" />
-              <source src="/assets/hero.mp4" type="video/mp4" />
+              <source src="https://muse.ai/files/667841669754352/2188298219225816/sq0o3um28zvk8yypzuqyijs7/hero-mobile.mp4" media="(max-width: 720px)" type="video/mp4" />
+              <source src="https://muse.ai/files/667841669754352/1770254731332665/y1ij4rdlenepzlzyrnzckyn6/hero.mp4" type="video/mp4" />
             </video>
           )}
           <div className="hero-dawn" aria-hidden="true" />
@@ -93,7 +93,9 @@ const HomePage: React.FC = () => {
               When the craving comes at 2&nbsp;AM, when nobody picks up —
               Aman is awake. Hindi. English. Free. Judgment-free.
             </p>
-            <button className="orb fade-4" aria-label="Talk to Aman" onClick={() => navigate('/talk')} />
+            <button className="orb fade-4" aria-label="Talk to Aman" onClick={() => navigate('/talk')}>
+              <video src="https://muse.ai/files/667841669754352/1210610021916816/55viqsbvppyryglkipgdnqwa/orb.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+            </button>
             <p className="aman-says fade-4" aria-live="polite">{amanSays}</p>
             <div className="chips fade-5">
               {CHIPS.map((chip) => (
@@ -117,6 +119,7 @@ const HomePage: React.FC = () => {
           </p>
         </section>
 
+        <figure className="photo reveal"><img src="/assets/night.jpg" alt="A man awake at 2 AM, phone light in a dark room" loading="lazy" /></figure>
         <section className="story alt reveal">
           <p className="kicker">The difference</p>
           <h2>Others sell privacy for ₹19,900.<br /><em>Aman gives presence — free.</em></h2>
@@ -133,6 +136,8 @@ const HomePage: React.FC = () => {
           </p>
         </section>
 
+        <figure className="photo reveal"><img src="/assets/counsellor.jpg" alt="A kind counsellor listening in warm morning light" loading="lazy" />
+          <figcaption>When AI isn't enough, a human answers.</figcaption></figure>
         <section className="story reveal">
           <p className="kicker">Four calm spaces</p>
           <h2>Nothing else <em>to learn.</em></h2>
@@ -155,6 +160,7 @@ const HomePage: React.FC = () => {
           <span className="role">Founder, Aman Digital Care</span>
         </section>
 
+        <figure className="photo reveal"><img src="/assets/sunrise.jpg" alt="Walking toward sunrise past a tea stall" loading="lazy" /></figure>
         <section className="finale reveal">
           <div className="orb small" aria-hidden="true" />
           <h2>Ready when <em>you are.</em></h2>
@@ -178,6 +184,12 @@ const HomePage: React.FC = () => {
         .hero-sub{font-family:system-ui,sans-serif;font-size:clamp(15px,2.4vw,19px);line-height:1.65;color:#e3d3b4;max-width:560px}
         .orb{width:128px;height:128px;border:none;border-radius:50%;cursor:pointer;margin:38px auto 16px;background:radial-gradient(circle at 38% 34%,#fff7e0,#fcd34d 32%,#f59e0b 58%,#92400e 90%);box-shadow:0 0 80px 26px rgba(245,158,11,.45),0 0 180px 70px rgba(245,158,11,.16);animation:breathe 4.5s ease-in-out infinite;transition:transform .3s}
         .orb:hover{transform:scale(1.06)}
+        .orb{overflow:hidden;padding:0}
+        .orb video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+        .photo{margin:0;position:relative}
+        .photo img{width:100%;height:min(78vh,720px);object-fit:cover;display:block;filter:saturate(1.05)}
+        .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0906 0%,transparent 22%,transparent 72%,#0b0906 100%)}
+        .photo figcaption{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-style:italic;font-size:clamp(18px,3vw,26px);color:#fde9c8;z-index:2;text-shadow:0 2px 24px rgba(0,0,0,.8)}
         .orb.small{width:64px;height:64px;cursor:default;margin:0 auto 26px}
         @keyframes breathe{0%,100%{scale:1}50%{scale:1.09}}
         .aman-says{font-style:italic;font-size:clamp(16px,2.6vw,20px);color:#fde9c8;min-height:56px;max-width:520px;line-height:1.5}
