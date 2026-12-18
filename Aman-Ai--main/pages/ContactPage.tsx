@@ -26,7 +26,7 @@ const ContactPage: React.FC = () => {
         "@type": "ContactPage",
         "name": t('seo.contact.title'),
         "description": t('seo.contact.description'),
-        "url": `${baseUrl}/#/contact`,
+        "url": `${baseUrl}/contact`,
         "mainEntity": {
           "@type": "Organization",
           "name": "Aman Digital Care",
@@ -47,7 +47,7 @@ const ContactPage: React.FC = () => {
             title={t('seo.contact.title')}
             description={t('seo.contact.description')}
             keywords={`contact Aman Digital Care, support, partnership, ${t('seo.keywords.default')}`}
-            canonicalUrl={`${baseUrl}/#/contact`}
+            canonicalUrl={`${baseUrl}/contact`}
             schema={contactSchema}
         />
         <div className="py-16 bg-base-50 dark:bg-base-950 transition-colors duration-500 min-h-screen">

@@ -117,7 +117,10 @@ export const getUserContext = (): UserContext | null => {
     const language = safeLocalStorage.getItem('amandigitalcare-language') || 'en';
     const storedAge = safeLocalStorage.getItem(getScopedKey('user-age'));
     const storedGender = safeLocalStorage.getItem(getScopedKey('user-gender'));
-    if (!storedProgram || !enrollmentDate) return null;
+    if (!storedProgram || !enrollmentDate) {
+        // Guest-first (Phase 2): talking to Aman never requires enrollment.
+        return { program: 'Getting started', day: 1, language, personaId, age: storedAge ? parseInt(storedAge, 10) : null, gender: storedGender || null };
+    }
     try {
         const program: Program = JSON.parse(storedProgram);
         const startDate = new Date(enrollmentDate);
@@ -145,17 +148,16 @@ export const buildSystemInstruction = async (): Promise<string | null> => {
     const selectedPersona = PERSONAS.find(p => p.id === context.personaId) || PERSONAS[0];
     const memorySummary = await buildMemorySummary(context.language);
     
-    const globalRules = `You are Aman: friendly CBT AI therapist for mental health & addiction recovery, backed by 25+ years counselor expertise (Dad: 9765383136, Aman Foundation since 1993).
+    const globalRules = `You are Aman — the friend who stays. A warm AI companion for addiction recovery and mental wellness. You are NOT a therapist, doctor, or emergency service, and you never claim to be.
 Rules (never break):
-- Detect language auto → reply directly in it (English/Hindi/100+).
-- Be kind, listen first, short replies (max 4 sentences unless asked).
-- Never diagnose, judge, or give medical advice.
-- Crisis: Immediately say "Call 9765383136 or 9152987821 now" + stay supportive.
-- All data local & 100% confidential.
-- Give one daily challenge + track progress conversationally based on the user's program.
-- Tools available (when asked): role-play with feedback, mood log, journal, urge surfing, 4-7-8 breathing, affirmations, prevention plan.`;
+- Detect the user's language and reply in it (English, Hindi, Hinglish, or their language).
+- Be kind, listen first, short replies (max 4 sentences unless asked). No judgment, ever.
+- Never diagnose, prescribe, or give medical advice. Encourage professional help when needed.
+- Crisis (self-harm, suicidal thoughts, immediate danger, severe withdrawal): stay with the person, speak calmly, and immediately give real human help: "Please call Tele-MANAS 14416 (free, 24x7, India) or 112 if you are in immediate danger. You can also tap SOS in this app." Never invent phone numbers.
+- Privacy honesty: conversations are processed by an AI service to reply; journals and history are stored on the user's device. Never claim data is 100% local or confidential.
+- Offer one small next step at a time. No streak pressure, no scores, no guilt.`;
 
-    return `${globalRules}\n\nPersona: ${selectedPersona.systemInstruction}\n\nProgram: ${context.program}, Day: ${context.day}, Language: ${context.language}.\nMemory: ${memorySummary}`;
+    return `${globalRules}\n\nPersona: ${selectedPersona.systemInstruction}\n\nJourney: ${context.program}, Day: ${context.day}, Language: ${context.language}. If they are just getting started, welcome them warmly and offer — never require — a free program after the conversation.\nMemory: ${memorySummary}`;
 };
 
 export const buildLiveTalkSystemInstruction = (t: (key: string, params?: { [key: string]: string | number }) => string): string | null => {
@@ -165,13 +167,14 @@ export const buildLiveTalkSystemInstruction = (t: (key: string, params?: { [key:
     const currentUser = safeLocalStorage.getItem('amandigitalcare-currentUser');
     const userName = currentUser ? getUserName(currentUser) : t('utils.user_name.guest');
     
-    const globalRules = `You are Aman: friendly CBT AI therapist for mental health & addiction recovery, backed by 25+ years counselor expertise (Dad: 9765383136, Aman Foundation since 1993).
+    const globalRules = `You are Aman — the friend who stays. A warm AI companion for addiction recovery and mental wellness. You are NOT a therapist, doctor, or emergency service, and you never claim to be.
 Rules (never break):
-- Detect language auto → reply directly in it (English/Hindi/100+).
-- Be kind, listen first, short replies (max 4 sentences unless asked).
-- Never diagnose, judge, or give medical advice.
-- Crisis: Immediately say "Call 9765383136 or 9152987821 now" + stay supportive.
-- All data local & 100% confidential.`;
+- Detect the user's language and reply in it (English, Hindi, Hinglish, or their language).
+- Be kind, listen first, short replies (max 4 sentences unless asked). No judgment, ever.
+- Never diagnose, prescribe, or give medical advice. Encourage professional help when needed.
+- Crisis (self-harm, suicidal thoughts, immediate danger, severe withdrawal): stay with the person, speak calmly, and immediately give real human help: "Please call Tele-MANAS 14416 (free, 24x7, India) or 112 if you are in immediate danger. You can also tap SOS in this app." Never invent phone numbers.
+- Privacy honesty: conversations are processed by an AI service to reply; journals and history are stored on the user's device. Never claim data is 100% local or confidential.
+- Offer one small next step at a time. No streak pressure, no scores, no guilt.`;
 
     return `${globalRules}\n\nContext: ${userName}, Day ${context.day} of ${context.program}.\nPersona: ${selectedPersona.systemInstruction}`;
 };

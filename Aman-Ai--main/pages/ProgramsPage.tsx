@@ -298,7 +298,7 @@ const ProgramCard: React.FC<{ program: Program; onEnroll: (program: Program) => 
       <div className="p-6">
         <h2 className="text-2xl font-bold text-primary-600 dark:text-primary-400">{program.name}</h2>
         <p className="mt-2 text-base-600 dark:text-base-300 flex-grow">{program.description}</p>
-        <p className="mt-4 font-semibold text-accent-600 dark:text-accent-400">{t('programs.success_rate', { rate: program.successRate })}</p>
+        <p className="mt-4 font-semibold text-accent-600 dark:text-accent-400">Free · Self-paced · No judgment</p>
       </div>
       <div className="p-6 bg-base-100 dark:bg-base-800/50">
         <h3 className="font-semibold text-base-800 dark:text-base-200 mb-2">Key Features:</h3>
@@ -419,7 +419,7 @@ const ProgramsPage: React.FC = () => {
             title={t('seo.programs.title')}
             description={t('seo.programs.description')}
             keywords={`recovery programs, ${t('seo.keywords.default')}`}
-            canonicalUrl={`${baseUrl}/#/programs`}
+            canonicalUrl={`${baseUrl}/programs`}
             schema={programsSchema}
         />
         <div className="py-16 bg-base-50 dark:bg-base-950 transition-colors duration-500 min-h-screen">

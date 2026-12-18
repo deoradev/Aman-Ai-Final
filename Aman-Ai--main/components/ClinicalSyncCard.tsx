@@ -33,7 +33,7 @@ const ClinicalSyncCard: React.FC<ClinicalSyncCardProps> = ({ moods, journals, pr
         <section className="bg-white/80 dark:bg-base-900/80 backdrop-blur-2xl p-8 rounded-[2.5rem] shadow-soft border border-white/40 dark:border-base-800 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4">
                 <div className="bg-primary-500/10 text-primary-600 dark:text-primary-400 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">
-                    HIPAA Friendly Mode
+                    Private summary — share only if you choose
                 </div>
             </div>
             

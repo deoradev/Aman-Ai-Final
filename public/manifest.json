@@ -1,14 +1,17 @@
 {
-  "name": "Aman Digital Care - Your Recovery Companion",
-  "short_name": "Aman Digital Care",
-  "description": "Aman Digital Care offers free, confidential, 24/7 AI-powered support for addiction recovery and mental health. Start your journey with personalized programs and a compassionate digital companion.",
+  "name": "Aman \u2014 The friend who stays",
+  "short_name": "Aman",
+  "description": "Private, judgment-free AI companion for addiction recovery and mental wellness. 24/7, Hindi and English, free.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f8fafc",
-  "theme_color": "#0ea5e9",
+  "theme_color": "#f59e0b",
   "scope": "/",
-  "categories": ["health", "lifestyle", "medical"],
+  "categories": [
+    "health",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/assets/icons/icon-72x72.png",

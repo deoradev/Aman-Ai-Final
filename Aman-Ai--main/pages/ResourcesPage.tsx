@@ -72,7 +72,7 @@ const ResourcesPage: React.FC = () => {
         title={t('seo.resources.title')}
         description={t('seo.resources.description')}
         keywords={`recovery resources, ${t('seo.keywords.default')}`}
-        canonicalUrl={`${baseUrl}/#/resources`}
+        canonicalUrl={`${baseUrl}/resources`}
         schema={resourcesSchema}
     />
     <div className="py-16">

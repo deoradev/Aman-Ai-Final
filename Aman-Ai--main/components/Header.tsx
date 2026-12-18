@@ -140,22 +140,29 @@ const Header: React.FC = () => {
     return ALL_LANGUAGES.find(l => l.code === language)?.name || language;
   }, [language]);
 
+  // Four calm spaces (Phase 2). Everything else lives one level down,
+  // grouped by the space it belongs to — never competing in the top bar.
   const navLinks: NavItem[] = [
-    { to: '/', text: t('nav.home') },
-    { to: '/dashboard', text: t('nav.dashboard') },
-    { to: '/programs', text: t('nav.programs') },
+    { to: '/talk', text: 'Talk' },
+    { to: '/today', text: 'Today' },
     {
-      text: t('nav.features'),
+      text: 'Journey',
       children: [
+        { to: '/journey', text: t('nav.programs') },
         { to: '/analytics', text: t('nav.analytics') },
-        { to: '/resources', text: t('nav.resources') },
-        { to: '/community', text: t('nav.community_wall') },
-        { to: '/group-session', text: t('nav.group_session') },
-        { to: '/live-talk', text: t('nav.live_talk') },
         { to: '/toolkit', text: t('nav.toolkit') },
         { to: '/conversation-practice', text: t('nav.conversation_practice') },
         { to: '/prevention-plan', text: t('nav.prevention_plan') },
+      ],
+    },
+    {
+      text: 'Support',
+      children: [
+        { to: '/support', text: t('nav.resources') },
+        { to: '/community', text: t('nav.community_wall') },
+        { to: '/group-session', text: t('nav.group_session') },
         { to: '/sober-circle', text: t('nav.sober_circle') },
+        { to: '/contact', text: t('nav.contact') },
       ],
     },
     {
@@ -163,7 +170,6 @@ const Header: React.FC = () => {
       children: [
         { to: '/about', text: t('nav.about') },
         { to: '/our-approach', text: t('nav.our_approach') },
-        { to: '/contact', text: t('nav.contact') },
         { to: '/policies', text: t('nav.policies_legal') },
       ],
     },
@@ -182,12 +188,7 @@ const Header: React.FC = () => {
           <div className="flex items-center gap-8">
             <NavLink to="/" className="hover:scale-105 transition-transform"><Logo /></NavLink>
             
-            {currentUser && streak > 0 && (
-                <div className="hidden sm:flex items-center gap-2 px-4 py-1.5 bg-orange-500/10 rounded-full border border-orange-500/20 shadow-inner group cursor-default">
-                    <span className="text-lg group-hover:scale-125 transition-transform">🔥</span>
-                    <span className="text-[10px] font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest">{streak} Day Streak</span>
-                </div>
-            )}
+            {/* No streak pressure (Phase 2): recovery is not a scoreboard. */}
 
             {!isOnline && (
                 <span className="flex items-center gap-2 px-3 py-1 bg-warning-500 text-white text-[9px] font-black rounded-full uppercase tracking-widest shadow-lg animate-pulse">
