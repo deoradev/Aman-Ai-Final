@@ -230,12 +230,15 @@ const HomePage: React.FC = () => {
                     </NavLink>
                 </div>
 
-                <div className="relative mt-16 w-full max-w-4xl aman-rise aman-rise-3">
+                <div className="relative mt-16 mb-14 w-full max-w-4xl aman-rise aman-rise-3">
                     <div className="glass glass-card overflow-hidden p-2">
-                        <video className="w-full aspect-video object-cover rounded-[1.4rem]" autoPlay muted loop playsInline poster={HERO_POSTER} aria-label="A young man breathing calmly as dawn breaks over a rooftop">
+                        <div className="relative w-full aspect-video rounded-[1.4rem] overflow-hidden bg-gradient-to-br from-amber-200 via-orange-100 to-emerald-100">
+                            <img src={HERO_POSTER} alt="A young man breathing calmly as dawn breaks over a rooftop" className="absolute inset-0 w-full h-full object-cover" />
+                            <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline poster={HERO_POSTER} onError={(e)=>{(e.target as HTMLVideoElement).style.display='none'}} aria-label="A young man breathing calmly as dawn breaks over a rooftop">
                             <source src={HERO_VIDEO_MOBILE} media="(max-width: 720px)" type="video/mp4" />
                             <source src={HERO_VIDEO} type="video/mp4" />
-                        </video>
+                            </video>
+                        </div>
                     </div>
                     <NavLink to="/talk" aria-label="Talk to Aman" className="absolute -bottom-8 right-6 sm:right-10 flex items-center gap-3 glass rounded-full pl-1.5 pr-5 py-1.5 shadow-xl hover:scale-105 active:scale-95 transition-transform">
                         <video className="w-12 h-12 rounded-full object-cover" src={ORB_VIDEO} autoPlay muted loop playsInline aria-hidden="true" />
@@ -248,7 +251,7 @@ const HomePage: React.FC = () => {
         {/* 2 AM story */}
         <section className="px-4 pb-4 bg-base-50 dark:bg-base-950">
             <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden grid md:grid-cols-2">
-                <img src={PHOTO_NIGHT} alt="A man awake at 2 AM, phone light glowing in a dark room" loading="lazy" className="w-full h-72 md:h-full object-cover" />
+                <img src={PHOTO_NIGHT} alt="A man awake at 2 AM, phone light glowing in a dark room" loading="lazy" className="w-full h-72 md:h-full object-cover bg-gradient-to-br from-slate-800 to-amber-900" />
                 <figcaption className="p-10 md:p-14 flex flex-col justify-center">
                     <p className="text-primary-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4">2:07 AM</p>
                     <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-base-900 dark:text-white mb-5 leading-[0.95]">When the craving comes at night, Aman is awake.</h2>
@@ -269,7 +272,7 @@ const HomePage: React.FC = () => {
                     <p className="text-lg text-base-600 dark:text-base-400 font-medium leading-relaxed">Aman is a companion, not a therapist. When you need a person, our counsellor and India's crisis lines — 112 and Tele-MANAS 14416 — come first.</p>
                     <NavLink to="/support" className="mt-8 inline-block w-fit bg-primary-500 text-white font-black py-4 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">Get Support</NavLink>
                 </figcaption>
-                <img src={PHOTO_COUNSELLOR} alt="A kind counsellor listening in warm morning light" loading="lazy" className="w-full h-72 md:h-full object-cover order-1 md:order-2" />
+                <img src={PHOTO_COUNSELLOR} alt="A kind counsellor listening in warm morning light" loading="lazy" className="w-full h-72 md:h-full object-cover order-1 md:order-2 bg-gradient-to-br from-amber-100 to-emerald-100" />
             </figure>
         </section>
 
@@ -302,7 +305,7 @@ const HomePage: React.FC = () => {
 
         <section className="px-4 bg-base-50 dark:bg-base-950">
             <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden relative">
-                <img src={PHOTO_SUNRISE} alt="Walking toward sunrise past a tea stall" loading="lazy" className="w-full h-[420px] object-cover" />
+                <img src={PHOTO_SUNRISE} alt="Walking toward sunrise past a tea stall" loading="lazy" className="w-full h-[420px] object-cover bg-gradient-to-br from-amber-200 to-orange-100" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-black/55 to-transparent">
                     <p className="text-white text-2xl md:text-4xl font-black tracking-tight">Every sunrise is a second chance.</p>
                 </figcaption>
