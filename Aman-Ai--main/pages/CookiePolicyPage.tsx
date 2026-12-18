@@ -17,7 +17,7 @@ const CookiePolicyPage: React.FC = () => {
       <SEOMeta
         title={t('seo.cookie_policy.title')}
         description={t('seo.cookie_policy.description')}
-        noIndex={true}
+        
       />
       <div className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">

@@ -309,7 +309,7 @@ const LiveTalkPage: React.FC = () => {
 
   return (
     <>
-      <SEOMeta title={t('seo.live_talk.title')} description={t('seo.live_talk.description')} noIndex={true} />
+      <SEOMeta title={t('seo.live_talk.title')} description={t('seo.live_talk.description')}  />
       <div className="py-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
           <div className="text-center mb-10">

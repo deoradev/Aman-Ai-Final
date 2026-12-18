@@ -428,7 +428,6 @@ const ToolkitPage: React.FC = () => {
             <SEOMeta
                 title={t('seo.toolkit.title')}
                 description={t('seo.toolkit.description')}
-                noIndex={true}
             />
             <div className="py-12">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">

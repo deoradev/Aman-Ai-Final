@@ -1,20 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amandigitalcare.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://amandigitalcare.com/talk</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://amandigitalcare.com/journey</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://amandigitalcare.com/support</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://amandigitalcare.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://amandigitalcare.com/our-approach</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/resources</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://amandigitalcare.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://amandigitalcare.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://amandigitalcare.com/programs</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/community</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/group-session</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/sober-circle</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/prevention-plan</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/terms-of-service</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://amandigitalcare.com/cookie-policy</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.amandigitalcare.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/"/>
+    <lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/talk</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/talk"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/talk?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/talk?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/talk"/>
+    <lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/journey</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/journey"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/journey?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/journey?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/journey"/>
+    <lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/support"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/support?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/support?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/support"/>
+    <lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/about?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/about?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/about"/>
+    <lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/our-approach</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/our-approach"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/our-approach?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/our-approach?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/our-approach"/>
+    <lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/toolkit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/toolkit"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/toolkit?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/toolkit?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/toolkit"/>
+    <lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/contact?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/contact?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/contact"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/policies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/policies"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/policies?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/policies?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/policies"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/privacy-policy?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/privacy-policy?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/privacy-policy"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/terms-of-service</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/terms-of-service"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/terms-of-service?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/terms-of-service?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/terms-of-service"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/disclaimer?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/disclaimer?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/disclaimer"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.amandigitalcare.com/cookie-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amandigitalcare.com/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.amandigitalcare.com/cookie-policy?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.amandigitalcare.com/cookie-policy?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amandigitalcare.com/cookie-policy"/>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+  </url>
 </urlset>

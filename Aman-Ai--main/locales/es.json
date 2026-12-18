@@ -582,8 +582,8 @@
   },
   "seo": {
     "home": {
-      "title": "Aman Digital Care | Compañero de IA para Adicciones y Sobriedad",
-      "description": "Comienza tu camino hacia una recuperación duradera con Aman Digital Care. Obtén apoyo gratuito y confidencial 24/7 impulsado por IA, ejercicios de TCC y guía personalizada."
+      "title": "Compañero de IA gratuito para la recuperación de adicciones | Aman Digital Care",
+      "description": "Aman es un compañero de IA gratuito y confidencial para la recuperación de adicciones y el bienestar mental, en hindi, inglés y español, 24/7. Ayuda con antojos a las 2 AM y para dejar el alcohol y el tabaco."
     },
     "analytics": {
       "title": "Mis Perspectivas y Progreso de Sanación | Aman Digital Care",
@@ -594,24 +594,24 @@
       "description": "Conéctate, comparte y encuentra esperanza en nuestro muro de apoyo anónimo. Somos más fuertes juntos en la sobriedad."
     },
     "programs": {
-      "title": "Programas de Bienestar y Recuperación | Aman Digital Care",
-      "description": "Explora rutas científicas de 90 días para la prevención de recaídas y programas de terapia cognitivo-conductual (TCC)."
+      "title": "Programas gratuitos de 90 días para dejar el alcohol y el tabaco | Aman",
+      "description": "Programas gratuitos de recuperación de 90 días: una tarea diaria suave, registro de ánimo y diario, herramientas contra antojos y prevención de recaídas."
     },
     "profile": {
       "title": "Mi Perfil Seguro y Ajustes | Aman Digital Care",
       "description": "Gestiona tus configuraciones seguras, preferencias de idioma y datos privados localizados."
     },
     "contact": {
-      "title": "Contacto y Soporte | Aman Digital Care",
-      "description": "Conéctate con la Fundación Aman AI. Contacta a nuestro equipo visionario con comentarios o preguntas."
+      "title": "Contacto | Aman Digital Care",
+      "description": "Contacta con Aman Digital Care sobre apoyo gratuito de recuperación, consejería, comentarios o alianzas."
     },
     "live_talk": {
-      "title": "Voz en Vivo y Asesoramiento con IA | Aman Digital Care",
-      "description": "Habla directamente con un compañero de voz empático disponible 24/7 para calmar la ansiedad y apoyar la recuperación."
+      "title": "Habla con Aman — compañero de voz de IA gratuito contra antojos y ansiedad",
+      "description": "Habla con Aman en español, hindi o inglés, de día o de noche, sin juicios. Sin registro para empezar."
     },
     "toolkit": {
-      "title": "Herramientas de TCC y Mindfulness | Aman Digital Care",
-      "description": "Accede a poderosas herramientas de salud mental que incluyen temporizadores de mindfulness y hojas de trabajo de TCC."
+      "title": "Kit contra antojos — respiración y calma | Aman",
+      "description": "Herramientas gratuitas de respiración, grounding y mindfulness para la recuperación y la ansiedad."
     },
     "sober_circle": {
       "title": "Localizador de Círculos y Espacios Seguros | Aman Digital Care",
@@ -630,11 +630,11 @@
       "description": "Construye una guía completa con disparadores, mecanismos de afrontamiento y redes de apoyo de emergencia."
     },
     "keywords": {
-      "default": "recuperación de adicciones, app de sobriedad, apoyo salud mental, compañero IA gratis, asesoramiento TCC, prevención de recaídas, vida sobria, ayuda drogadicción"
+      "default": "recuperación de adicciones, dejar el alcohol, dejar de fumar, ayuda con antojos, prevención de recaídas, salud mental, compañero de IA gratuito, Aman Digital Care"
     },
     "resources": {
-      "title": "Biblioteca y recursos de recuperación | Aman Digital Care",
-      "description": "Guías y ejercicios para la recuperación de adicciones y el bienestar mental de Aman Digital Care."
+      "title": "Recursos de recuperación y ayuda en crisis | Aman Digital Care",
+      "description": "Guías de recuperación, herramientas contra antojos y ayuda en crisis: Tele-MANAS 14416 y 112 en India, y un consejero humano."
     },
     "privacy_policy": {
       "title": "Política de Privacidad | Aman Digital Care",
@@ -954,10 +954,10 @@
     "keywords_prefix": "programas de recuperación"
   },
   "seo_extra": {
-    "default_keywords": "recuperación de adicciones, app de sobriedad, apoyo en salud mental, compañero de IA gratuito, consejería TCC, prevención de recaídas, vida sobria, recuperación del alcohol, ayuda contra drogas, terapéutica digital, terapeuta de IA, Aman Digital Care, Aman AI, amandigitalcare.com",
+    "default_keywords": "recuperación de adicciones, dejar el alcohol, dejar de fumar, ayuda con antojos, prevención de recaídas, salud mental, compañero de IA gratuito, Aman Digital Care",
     "founder_job_title": "Fundador visionario",
     "founder_description": "Un líder dedicado a aprovechar la IA para la bondad global y la restauración de la salud mental, continuando un legado familiar de cuidado.",
-    "org_description": "Compañero global de salud mental y recuperación de adicciones que aprovecha la inteligencia artificial."
+    "org_description": "Compañero de IA gratuito para la recuperación de adicciones y el bienestar mental, con ayuda en crisis a un toque. Miles de personas ayudadas."
   },
   "resources_data": {
     "r1": {

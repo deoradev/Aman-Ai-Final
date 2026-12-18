@@ -1,82 +1,27 @@
 {
-  "name": "Aman \u2014 The friend who stays",
+  "name": "Aman Digital Care \u2014 The friend who stays",
   "short_name": "Aman",
-  "description": "Private, judgment-free AI companion for addiction recovery and mental wellness. 24/7, Hindi and English, free.",
+  "description": "Free, confidential AI companion for addiction recovery and mental wellness in Hindi and English. Talk or chat 24/7 \u2014 craving help, quit alcohol and smoking support, relapse prevention.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f8fafc",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "background_color": "#fffbeb",
   "theme_color": "#f59e0b",
-  "scope": "/",
   "categories": [
     "health",
-    "lifestyle"
+    "lifestyle",
+    "social"
   ],
   "icons": [
     {
       "src": "/assets/icons/icon-72x72.png",
       "sizes": "72x72",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icons/icon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icons/icon-128x128.png",
-      "sizes": "128x128",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icons/icon-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icons/icon-152x152.png",
-      "sizes": "152x152",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icons/icon-192x192.png",
-      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/assets/icons/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/icons/icon-maskable-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/assets/icons/icon-maskable-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/assets/screenshots/screenshot1.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Aman Digital Care Dashboard"
-    },
-    {
-      "src": "/assets/screenshots/screenshot2.png",
-      "sizes": "720x1280",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Aman Digital Care Chat"
     }
   ]
 }

@@ -134,7 +134,7 @@ const AnalyticsPage: React.FC = () => {
   if (!program) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] p-8 text-center">
-        <h1 className="text-3xl font-bold text-base-800 dark:text-base-200 mb-4">{t('analytics.no_program')}</h1>
+        <h2 className="text-3xl font-bold text-base-800 dark:text-base-200 mb-4">{t('analytics.no_program')}</h2>
         <NavLink to="/programs" className="text-primary-600 dark:text-primary-400 font-bold text-lg hover:underline">
           {t('analytics.select_program_link')}
         </NavLink>

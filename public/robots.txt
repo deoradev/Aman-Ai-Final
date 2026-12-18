@@ -1,12 +1,20 @@
+# Aman Digital Care — free AI companion for addiction recovery & mental wellness
 User-agent: *
 Allow: /
 
+# Private app surfaces (also noindex,follow in-page)
 Disallow: /today
 Disallow: /dashboard
 Disallow: /profile
 Disallow: /analytics
-Disallow: /toolkit
+Disallow: /community
+Disallow: /group-session
+Disallow: /sober-circle
 Disallow: /conversation-practice
+Disallow: /prevention-plan
+Disallow: /offline
+
+# API — never index
 Disallow: /api/
 
-Sitemap: https://amandigitalcare.com/sitemap.xml
+Sitemap: https://www.amandigitalcare.com/sitemap.xml
