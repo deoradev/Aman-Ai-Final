@@ -13,7 +13,7 @@ interface SEOMetaProps {
 }
 
 const SITE = 'https://www.amandigitalcare.com';
-const OG_IMAGE = `${SITE}/assets/hero-poster.jpg`;
+const OG_IMAGE = `${SITE}/api/og`;
 const OG_ALT = 'A man breathing calmly at dawn — Aman Digital Care, free AI companion for addiction recovery';
 
 /** Alias routes canonicalise to one primary URL per intent. */
