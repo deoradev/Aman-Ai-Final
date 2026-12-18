@@ -1,4 +1,5 @@
 import { ai } from './geminiService';
+import { safeParse } from '../safeParse';
 
 /**
  * Translates an entire JSON object of strings to a target language using the Gemini API,
@@ -15,7 +16,7 @@ export const translateAll = async (source: object, targetLanguage: string): Prom
         if (cachedTranslation) {
             // NOTE: This basic cache doesn't check if the source `en.json` has changed.
             // For a production app, a versioning system would be needed to invalidate old caches.
-            return JSON.parse(cachedTranslation);
+            return safeParse(cachedTranslation, null);
         }
     } catch (e) {
         console.error("Could not read from translation cache", e);

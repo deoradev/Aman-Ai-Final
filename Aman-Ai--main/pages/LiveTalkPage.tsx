@@ -6,6 +6,7 @@ import { LiveServerMessage, Modality, Type, FunctionDeclaration } from '@google/
 import { ai } from '../services/geminiService';
 import { MoodEntry } from '../types';
 import { buildLiveTalkSystemInstruction, createBlob, decode, decodeAudioData, getPlaybackAudioContext } from '../utils';
+import { safeParse } from '../safeParse';
 import VoiceVisualizer from '../components/VoiceVisualizer';
 import SEOMeta from '../components/SEOMeta';
 import TranscriptionBubble from '../components/TranscriptionBubble';
@@ -228,7 +229,7 @@ const LiveTalkPage: React.FC = () => {
                         const moodArg = fc.args.mood as string;
                         const todayStr = new Date().toISOString().split('T')[0];
                         const key = getScopedKey('mood-history');
-                        const moods: MoodEntry[] = JSON.parse(localStorage.getItem(key) || '[]') as MoodEntry[];
+                        const moods: MoodEntry[] = safeParse(localStorage.getItem(key), []);
                         const newMoods = moods.filter(m => m.date !== todayStr);
                         newMoods.push({ date: todayStr, mood: moodArg as any });
                         localStorage.setItem(key, JSON.stringify(newMoods));

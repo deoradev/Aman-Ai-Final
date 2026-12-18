@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import { MoodEntry, JournalEntry, Program, Goal, Milestone, WellnessEntry } from '../types';
 import { calculateJournalStreak, calculateMilestones, formatTimeAgo } from '../utils';
+import { safeParse } from '../safeParse';
 import MoodTrendChart from '../components/MoodTrendChart';
 import { getAnalyticsInsights } from '../services/geminiService';
 import SEOMeta from '../components/SEOMeta';
@@ -32,16 +33,16 @@ const AnalyticsPage: React.FC = () => {
     try {
       const progStr = localStorage.getItem(getScopedKey('program'));
       if (progStr) {
-        const prog: Program = JSON.parse(progStr);
+        const prog: Program = safeParse(progStr, null as unknown as Program);
         setProgram(prog);
         const enrollmentDateStr = localStorage.getItem(getScopedKey('enrollmentDate'));
         const day = Math.floor(Math.abs(new Date().getTime() - new Date(enrollmentDateStr!).getTime()) / (1000 * 60 * 60 * 24)) + 1;
         setCurrentDay(day > 90 ? 90 : day);
         
-        const journal: JournalEntry[] = JSON.parse(localStorage.getItem(getScopedKey('journal-entries')) || '[]');
-        const moods: MoodEntry[] = JSON.parse(localStorage.getItem(getScopedKey('mood-history')) || '[]');
-        const wellness: WellnessEntry[] = JSON.parse(localStorage.getItem(getScopedKey('wellness-log')) || '[]');
-        const completed: number[] = JSON.parse(localStorage.getItem(getScopedKey('completedChallenges')) || '[]');
+        const journal: JournalEntry[] = safeParse(localStorage.getItem(getScopedKey('journal-entries')), []);
+        const moods: MoodEntry[] = safeParse(localStorage.getItem(getScopedKey('mood-history')), []);
+        const wellness: WellnessEntry[] = safeParse(localStorage.getItem(getScopedKey('wellness-log')), []);
+        const completed: number[] = safeParse(localStorage.getItem(getScopedKey('completedChallenges')), []);
         
         setJournalEntries(journal);
         setMoodHistory(moods);

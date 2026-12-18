@@ -7,6 +7,15 @@ import Onboarding from '../components/Onboarding';
 import SEOMeta from '../components/SEOMeta';
 import Logo from '../components/Logo';
 
+// Media constants — swap these URLs for preview/production hosting as needed.
+const HERO_VIDEO = 'https://muse.ai/files/667841669754352/1770254731332665/y1ij4rdlenepzlzyrnzckyn6/hero.mp4';
+const HERO_VIDEO_MOBILE = 'https://muse.ai/files/667841669754352/2188298219225816/sq0o3um28zvk8yypzuqyijs7/hero-mobile.mp4';
+const HERO_POSTER = '/assets/hero-poster.jpg';
+const ORB_VIDEO = 'https://muse.ai/files/667841669754352/1210610021916816/55viqsbvppyryglkipgdnqwa/orb.mp4';
+const PHOTO_NIGHT = '/assets/night.jpg';
+const PHOTO_COUNSELLOR = '/assets/counsellor.jpg';
+const PHOTO_SUNRISE = '/assets/sunrise.jpg';
+
 const SecurityBadge: React.FC = () => (
     <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-base-900/5 dark:bg-white/10 border border-base-900/10 dark:border-white/10 backdrop-blur-md mb-8 animate-fade-in-up">
         <span className="relative flex h-2 w-2">
@@ -14,7 +23,7 @@ const SecurityBadge: React.FC = () => (
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-base-900 dark:text-white">
-            Encrypted & HIPAA-Compliant Architecture
+            Private by design · Your data stays on your device
         </span>
     </div>
 );
@@ -43,13 +52,13 @@ const HowItWorksSection: React.FC = () => {
                     {[
                         {
                             title: "Structure",
-                            desc: "Choose a free, 90-day clinical program tailored to your specific recovery needs.",
+                            desc: "Choose a free, structured 90-day program with a small, doable task every day.",
                             icon: "📍",
                             delay: "delay-100"
                         },
                         {
                             title: "Support",
-                            desc: "Talk to Aman, your 24/7 AI companion trained in CBT, empathy, and crisis support.",
+                            desc: "Talk to Aman, your 24/7 AI companion for cravings, anxiety and hard nights — Hindi or English.",
                             icon: "🤝",
                             delay: "delay-200"
                         },
@@ -220,12 +229,49 @@ const HomePage: React.FC = () => {
                         Our Story
                     </NavLink>
                 </div>
+
+                <div className="relative mt-16 w-full max-w-4xl aman-rise aman-rise-3">
+                    <div className="glass glass-card overflow-hidden p-2">
+                        <video className="w-full aspect-video object-cover rounded-[1.4rem]" autoPlay muted loop playsInline poster={HERO_POSTER} aria-label="A young man breathing calmly as dawn breaks over a rooftop">
+                            <source src={HERO_VIDEO_MOBILE} media="(max-width: 720px)" type="video/mp4" />
+                            <source src={HERO_VIDEO} type="video/mp4" />
+                        </video>
+                    </div>
+                    <NavLink to="/talk" aria-label="Talk to Aman" className="absolute -bottom-8 right-6 sm:right-10 flex items-center gap-3 glass rounded-full pl-1.5 pr-5 py-1.5 shadow-xl hover:scale-105 active:scale-95 transition-transform">
+                        <video className="w-12 h-12 rounded-full object-cover" src={ORB_VIDEO} autoPlay muted loop playsInline aria-hidden="true" />
+                        <span className="font-black text-sm text-base-900 dark:text-white">Boliye — Aman sun raha hai</span>
+                    </NavLink>
+                </div>
             </div>
+        </section>
+
+        {/* 2 AM story */}
+        <section className="px-4 pb-4 bg-base-50 dark:bg-base-950">
+            <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden grid md:grid-cols-2">
+                <img src={PHOTO_NIGHT} alt="A man awake at 2 AM, phone light glowing in a dark room" loading="lazy" className="w-full h-72 md:h-full object-cover" />
+                <figcaption className="p-10 md:p-14 flex flex-col justify-center">
+                    <p className="text-primary-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4">2:07 AM</p>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-base-900 dark:text-white mb-5 leading-[0.95]">When the craving comes at night, Aman is awake.</h2>
+                    <p className="text-lg text-base-600 dark:text-base-400 font-medium leading-relaxed">No appointment. No judgment. Thousands of people helped, one honest conversation at a time — and crisis help, Tele-MANAS 14416, always one tap away.</p>
+                </figcaption>
+            </figure>
         </section>
 
         <HowItWorksSection />
 
         <ComparisonSection />
+
+        <section className="px-4 pb-24 bg-base-50 dark:bg-base-950">
+            <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden grid md:grid-cols-2">
+                <figcaption className="p-10 md:p-14 flex flex-col justify-center order-2 md:order-1">
+                    <p className="text-primary-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4">Human Support</p>
+                    <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-base-900 dark:text-white mb-5 leading-[0.95]">When AI isn't enough, a human answers.</h2>
+                    <p className="text-lg text-base-600 dark:text-base-400 font-medium leading-relaxed">Aman is a companion, not a therapist. When you need a person, our counsellor and India's crisis lines — 112 and Tele-MANAS 14416 — come first.</p>
+                    <NavLink to="/support" className="mt-8 inline-block w-fit bg-primary-500 text-white font-black py-4 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">Get Support</NavLink>
+                </figcaption>
+                <img src={PHOTO_COUNSELLOR} alt="A kind counsellor listening in warm morning light" loading="lazy" className="w-full h-72 md:h-full object-cover order-1 md:order-2" />
+            </figure>
+        </section>
 
         <FounderQuoteSection />
 
@@ -233,25 +279,34 @@ const HomePage: React.FC = () => {
         <section className="py-24 px-4 bg-base-50 dark:bg-base-950 transition-colors duration-500">
             <div className="container mx-auto max-w-6xl">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-base-50 dark:bg-base-900 rounded-[2.5rem] p-10 shadow-soft border border-base-100 dark:border-base-800 flex flex-col justify-between min-h-[300px] group hover:border-primary-500/30 transition-all">
+                    <div className="glass glass-card p-10 flex flex-col justify-between min-h-[300px] group">
                         <div className="w-16 h-16 bg-primary-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">💬</div>
                         <div>
                             <h3 className="text-3xl font-black tracking-tight mb-4 text-base-900 dark:text-white">24/7 Companion</h3>
                             <p className="text-lg text-base-600 dark:text-base-400 font-medium">Always awake, always listening. No judgment, just support whenever you need it.</p>
                         </div>
                     </div>
-                    <div className="bg-base-950 dark:bg-base-900 text-base-50 dark:text-base-100 rounded-[2.5rem] p-10 shadow-soft border border-base-800 dark:border-base-700 flex flex-col justify-between min-h-[300px] relative overflow-hidden group">
+                    <div className="glass glass-card text-base-900 dark:text-base-100 p-10 flex flex-col justify-between min-h-[300px] relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:opacity-20 transition-opacity">
                             <Logo size="large" />
                         </div>
                         <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-3xl mb-6 backdrop-blur-sm">🔒</div>
                         <div className="relative z-10">
                             <h3 className="text-3xl font-black tracking-tight mb-4">Local Privacy</h3>
-                            <p className="text-lg text-base-400 dark:text-base-300 font-medium">Your data stays on your device. We don't see your journals, logs, or chats.</p>
+                            <p className="text-lg text-base-600 dark:text-base-400 font-medium">Your data stays on your device. We don't see your journals, logs, or chats.</p>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section className="px-4 bg-base-50 dark:bg-base-950">
+            <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden relative">
+                <img src={PHOTO_SUNRISE} alt="Walking toward sunrise past a tea stall" loading="lazy" className="w-full h-[420px] object-cover" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-black/55 to-transparent">
+                    <p className="text-white text-2xl md:text-4xl font-black tracking-tight">Every sunrise is a second chance.</p>
+                </figcaption>
+            </figure>
         </section>
 
         {/* Final CTA */}
@@ -261,7 +316,7 @@ const HomePage: React.FC = () => {
                     Ready to begin?
                 </h2>
                 <p className="text-base-600 dark:text-base-400 text-xl font-medium mb-12 max-w-xl mx-auto">
-                    Enroll in a evidence-informed program today. <br/>100% Free. 100% Anonymous.
+                    Start a free 90-day program today. <br/>Free forever. Private by design.
                 </p>
                 <NavLink to="/programs" className="inline-block bg-primary-500 text-white font-black py-6 px-16 rounded-[2.5rem] text-2xl hover:scale-105 transition-all shadow-2xl uppercase tracking-widest active:scale-95 shadow-primary-500/30">
                     Claim Your Program

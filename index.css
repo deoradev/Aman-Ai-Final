@@ -35,3 +35,26 @@ body {
 .dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(71, 85, 105, 0.8);
 }
+
+/* --- Aman glass iOS design system (2026-12-19) --- */
+:root { --aman-spring: cubic-bezier(0.22, 1.2, 0.36, 1); }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, sans-serif; letter-spacing: -0.01em; }
+.glass {
+  background: rgba(255,255,255,0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.65);
+  box-shadow: 0 8px 32px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+.dark .glass { background: rgba(15,23,42,0.55); border-color: rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08); }
+.glass-card { border-radius: 1.75rem; transition: transform .45s var(--aman-spring), box-shadow .45s var(--aman-spring); }
+.glass-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 44px rgba(15,23,42,0.13), inset 0 1px 0 rgba(255,255,255,0.7); }
+.glass-nav { background: rgba(255,255,255,0.72); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); border-top: 1px solid rgba(255,255,255,0.6); }
+.dark .glass-nav { background: rgba(2,6,23,0.65); border-top-color: rgba(255,255,255,0.1); }
+@keyframes aman-fade-up { from { opacity:0; transform: translateY(22px) scale(.99);} to { opacity:1; transform:none;} }
+.aman-rise { animation: aman-fade-up .7s var(--aman-spring) both; }
+.aman-rise-1 { animation-delay:.06s } .aman-rise-2 { animation-delay:.12s } .aman-rise-3 { animation-delay:.18s } .aman-rise-4 { animation-delay:.24s }
+@keyframes aman-shimmer { from { background-position: 200% 0;} to { background-position: -200% 0;} }
+.skeleton { border-radius: 1.25rem; background: linear-gradient(100deg, rgba(148,163,184,.16) 40%, rgba(255,255,255,.55) 50%, rgba(148,163,184,.16) 60%); background-size: 200% 100%; animation: aman-shimmer 1.4s infinite; }
+.dark .skeleton { background: linear-gradient(100deg, rgba(71,85,105,.25) 40%, rgba(148,163,184,.35) 50%, rgba(71,85,105,.25) 60%); background-size:200% 100%; }
+@media (prefers-reduced-motion: reduce) { .aman-rise, .skeleton { animation: none; } .glass-card { transition: none; } }

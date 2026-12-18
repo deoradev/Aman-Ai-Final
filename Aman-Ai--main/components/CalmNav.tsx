@@ -15,7 +15,7 @@ const SPACES = [
 const CalmNav: React.FC = () => (
   <nav
     aria-label="Aman spaces"
-    className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-base-50/85 dark:bg-base-950/85 backdrop-blur-2xl border-t border-base-200/60 dark:border-base-800/60 pb-[env(safe-area-inset-bottom)]"
+    className="fixed bottom-0 inset-x-0 z-40 lg:hidden glass-nav pb-[env(safe-area-inset-bottom)]"
   >
     <div className="grid grid-cols-4 max-w-md mx-auto">
       {SPACES.map((space) => (

@@ -7,6 +7,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { useAuth } from '../hooks/useAuth';
 import { buildSystemInstruction, getScopedKey } from '../utils';
+import { safeParse } from '../safeParse';
 import ConfirmModal from './ConfirmModal';
 import { PERSONAS } from '../constants';
 
@@ -66,7 +67,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
             const systemInstruction = await buildSystemInstruction();
             if (!systemInstruction) throw new Error("Could not load user context.");
 
-            const storedHistory: ChatMessage[] = JSON.parse(localStorage.getItem(getScopedKey('chat-history')) || '[]');
+            const storedHistory: ChatMessage[] = safeParse(localStorage.getItem(getScopedKey('chat-history')), []);
             const historyForAI = storedHistory.length > 0 
                 ? storedHistory
                     .filter((msg, index) => !(index === 0 && msg.role === 'model'))

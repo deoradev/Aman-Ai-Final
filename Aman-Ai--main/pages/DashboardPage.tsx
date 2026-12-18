@@ -8,6 +8,7 @@ import Chatbot from '../components/Chatbot';
 import { PERSONAS, RESOURCES } from '../constants';
 import SEOMeta from '../components/SEOMeta';
 import { calculateJournalStreak, getUserName, calculateMilestones } from '../utils';
+import { safeParse } from '../safeParse';
 import GrowthGarden from '../components/GrowthGarden';
 import SponsorInsightCard from '../components/AIInsightCard';
 import TodayFocus from '../components/TodayFocus';
@@ -69,12 +70,12 @@ const DashboardPage: React.FC = () => {
       const enrollmentDate = localStorage.getItem(getScopedKey('enrollmentDate'));
       
       if (storedProgram && enrollmentDate) {
-        const parsedProgram: Program = JSON.parse(storedProgram);
+        const parsedProgram: Program = safeParse(storedProgram, null as unknown as Program);
         setProgram(parsedProgram);
 
-        const completedChallenges: number[] = JSON.parse(localStorage.getItem(getScopedKey('completedChallenges')) || '[]');
-        const journals: JournalEntry[] = JSON.parse(localStorage.getItem(getScopedKey('journal-entries')) || '[]');
-        const moods: MoodEntry[] = JSON.parse(localStorage.getItem(getScopedKey('mood-history')) || '[]');
+        const completedChallenges: number[] = safeParse(localStorage.getItem(getScopedKey('completedChallenges')), []);
+        const journals: JournalEntry[] = safeParse(localStorage.getItem(getScopedKey('journal-entries')), []);
+        const moods: MoodEntry[] = safeParse(localStorage.getItem(getScopedKey('mood-history')), []);
         
         setMoodHistory(moods);
         setJournalEntries(journals);
@@ -87,7 +88,7 @@ const DashboardPage: React.FC = () => {
         const day = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
         
         const allMilestones = calculateMilestones({ currentDay: day, journalStreak: calculateJournalStreak(journals), completedChallenges: completedChallenges.length });
-        const seenMilestones: string[] = JSON.parse(localStorage.getItem(getScopedKey('seenMilestones')) || '[]');
+        const seenMilestones: string[] = safeParse(localStorage.getItem(getScopedKey('seenMilestones')), []);
         const unseen = allMilestones.filter(m => !seenMilestones.includes(m.id));
         if (unseen.length > 0) setNewMilestones(unseen);
 
@@ -109,7 +110,7 @@ const DashboardPage: React.FC = () => {
     setSelectedMood(mood);
     const todayStr = new Date().toISOString().split('T')[0];
     const key = getScopedKey('mood-history');
-    const moods: MoodEntry[] = JSON.parse(localStorage.getItem(key) || '[]');
+    const moods: MoodEntry[] = safeParse(localStorage.getItem(key), []);
     const newMoods = moods.filter(m => m.date !== todayStr);
     newMoods.push({ date: todayStr, mood });
     localStorage.setItem(key, JSON.stringify(newMoods));
@@ -120,7 +121,7 @@ const DashboardPage: React.FC = () => {
     if (journalText.trim() === '' || !program) return;
     const todayStr = new Date().toISOString().split('T')[0];
     const key = getScopedKey('journal-entries');
-    const journals: JournalEntry[] = JSON.parse(localStorage.getItem(key) || '[]');
+    const journals: JournalEntry[] = safeParse(localStorage.getItem(key), []);
     const newJournals = [...journals.filter(j => j.date !== todayStr), { date: todayStr, text: journalText }];
     localStorage.setItem(key, JSON.stringify(newJournals));
     setJournalEntries(newJournals);
@@ -158,7 +159,7 @@ const DashboardPage: React.FC = () => {
                     <span className="text-xs font-bold text-base-500 italic">Day {currentDay} of 90</span>
                 </div>
               </div>
-              <div className="bg-white/40 dark:bg-base-900/40 backdrop-blur-3xl p-5 rounded-[2.5rem] shadow-soft-lg border border-white/20 dark:border-base-800 flex items-center gap-8 group">
+              <div className="bg-white/40 dark:bg-base-900/40 backdrop-blur-3xl p-5 rounded-[2.5rem] glass-card aman-rise shadow-soft-lg border border-white/20 dark:border-base-800 flex items-center gap-8 group">
                 <ProgressRing percentage={(currentDay/90)*100} day={currentDay} />
                 <div className="border-l border-base-200 dark:border-base-700 h-16" />
                 <div className="text-center pr-6">
@@ -179,7 +180,7 @@ const DashboardPage: React.FC = () => {
                             <h2 className="text-3xl font-black tracking-tight mt-1">{m.title}</h2>
                             <div className="flex gap-4 mt-4">
                                 <button onClick={() => {
-                                    const seen = JSON.parse(localStorage.getItem(getScopedKey('seenMilestones')) || '[]');
+                                    const seen = safeParse(localStorage.getItem(getScopedKey('seenMilestones')), []);
                                     localStorage.setItem(getScopedKey('seenMilestones'), JSON.stringify([...seen, m.id]));
                                     setNewMilestones(prev => prev.filter(x => x.id !== m.id));
                                 }} className="bg-white text-primary-600 font-black px-6 py-2 rounded-xl text-xs uppercase tracking-widest hover:bg-primary-50 transition-all">Dismiss</button>
@@ -190,7 +191,7 @@ const DashboardPage: React.FC = () => {
                 ))}
 
                 {/* Persona Switcher Section */}
-                <section className="bg-white/40 dark:bg-base-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-soft border border-white/20 dark:border-base-800">
+                <section className="bg-white/40 dark:bg-base-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] glass-card aman-rise aman-rise-1 shadow-soft border border-white/20 dark:border-base-800">
                     <h2 className="text-xs font-black text-primary-500 uppercase tracking-[0.3em] mb-6">{t('dashboard.persona.title')}</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {PERSONAS.map(p => (
@@ -211,7 +212,7 @@ const DashboardPage: React.FC = () => {
                     isChallengeCompleted={isChallengeCompleted}
                     onCompleteChallenge={() => {
                         const key = getScopedKey('completedChallenges');
-                        const completed = JSON.parse(localStorage.getItem(key) || '[]');
+                        const completed = safeParse(localStorage.getItem(key), []);
                         if (!completed.includes(currentDay)) {
                             localStorage.setItem(key, JSON.stringify([...completed, currentDay]));
                             setCompletedChallengesCount(completed.length + 1);
@@ -229,13 +230,13 @@ const DashboardPage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-1 gap-10">
-                    <section className="bg-white/30 dark:bg-base-900/30 backdrop-blur-3xl p-8 rounded-[2rem] shadow-soft border border-white/20 dark:border-base-800">
+                    <section className="bg-white/30 dark:bg-base-900/30 backdrop-blur-3xl p-8 rounded-[2rem] glass-card aman-rise aman-rise-2 shadow-soft border border-white/20 dark:border-base-800">
                         <h2 className="text-xs font-black text-base-400 uppercase tracking-[0.3em] mb-6">Garden Evolution</h2>
                         <GrowthGarden day={currentDay} journalStreak={journalStreak} completedChallenges={completedChallengesCount} />
                     </section>
                 </div>
 
-                <section ref={journalSectionRef} className="bg-white/50 dark:bg-base-900/50 backdrop-blur-3xl p-10 rounded-[2.5rem] shadow-soft border border-white/20 dark:border-base-800">
+                <section ref={journalSectionRef} className="bg-white/50 dark:bg-base-900/50 backdrop-blur-3xl p-10 rounded-[2.5rem] glass-card aman-rise aman-rise-3 shadow-soft border border-white/20 dark:border-base-800">
                     <h2 className="text-3xl font-black text-base-900 dark:text-white tracking-tighter mb-8">Clinical Reflection</h2>
                     <textarea 
                         value={journalText}

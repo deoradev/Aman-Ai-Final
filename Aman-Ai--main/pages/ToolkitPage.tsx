@@ -7,6 +7,7 @@ import SimpleMarkdownRenderer from '../components/SimpleMarkdownRenderer';
 import { EchoAffirmation, ToolkitType } from '../types';
 import { useAuth } from '../hooks/useAuth';
 import { playAndReturnAudio } from '../utils';
+import { safeParse } from '../safeParse';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -211,7 +212,7 @@ const EchoesOfStrength: React.FC = () => {
         try {
             const stored = localStorage.getItem(getScopedKey('echo-affirmations'));
             if (stored) {
-                setAffirmations(JSON.parse(stored));
+                setAffirmations(safeParse(stored, []));
             }
         } catch (e) { console.error("Could not load affirmations.", e); }
         

@@ -4,6 +4,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { useAuth } from '../hooks/useAuth';
 import { CommunityPost } from '../types';
 import { formatTimeAgo } from '../utils';
+import { safeParse } from '../safeParse';
 import SEOMeta from '../components/SEOMeta';
 import PullToRefresh from '../components/PullToRefresh';
 import { useToast } from '../hooks/useToast';
@@ -145,11 +146,11 @@ const CommunityPage: React.FC = () => {
         try {
             const storedPosts = localStorage.getItem(POST_STORAGE_KEY);
             if (storedPosts) {
-                setPosts(JSON.parse(storedPosts));
+                setPosts(safeParse(storedPosts, []));
             }
             const storedReported = localStorage.getItem(getScopedKey('reported-posts'));
             if (storedReported) {
-                setReportedPostIds(new Set(JSON.parse(storedReported)));
+                setReportedPostIds(new Set(safeParse(storedReported, [] as string[])));
             }
         } catch (error) {
             console.error("Failed to load community data from localStorage", error);
