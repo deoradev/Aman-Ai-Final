@@ -26,9 +26,7 @@ export interface Program {
     id: string;
     name: string;
     description: string;
-    successRate: number;
     features: string[];
-    testimonial: Testimonial;
     dailyChallenges: DailyChallenge[];
 }
 

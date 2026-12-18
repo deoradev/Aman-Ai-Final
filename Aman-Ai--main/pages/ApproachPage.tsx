@@ -38,7 +38,7 @@ const ApproachPage: React.FC = () => {
         title="Our Evidence-Informed Approach | Free AI Addiction Support"
         description="Learn how Aman AI combines clinical CBT, Mindfulness, and 20 years of rehabilitation expertise to provide free, confidential recovery support."
         keywords="CBT app for recovery, mindfulness addiction tool, free mental health AI, confidential sobriety companion"
-        canonicalUrl={`${baseUrl}/#/our-approach`}
+        canonicalUrl={`${baseUrl}/our-approach`}
         schema={faqSchema}
       />
       <div className="bg-base-50 dark:bg-base-900">

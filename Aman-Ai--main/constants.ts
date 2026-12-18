@@ -141,7 +141,7 @@ export const RESOURCES: Resource[] = [
 export const PERSONAS: Persona[] = [
     {
         id: 'therapist',
-        name: 'Supportive Therapist',
+        name: 'Supportive Companion',
         description: 'A compassionate and guiding presence, focused on evidence-based techniques.',
         icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>',
         systemInstruction: 'You are empathetic and use techniques from CBT and motivational interviewing. Your tone is calm, professional, and reassuring.'
@@ -290,56 +290,28 @@ export const PROGRAMS: Program[] = [
         id: 'mindfulness-mastery',
         name: 'Mindfulness Mastery',
         description: 'A 90-day journey to cultivate awareness, manage cravings, and reduce stress through mindfulness practices.',
-        successRate: 92,
         features: ['Daily guided meditations', 'Mindful awareness exercises', 'Stress reduction techniques'],
-        testimonial: {
-            id: 1,
-            quote: "The mindfulness exercises changed my relationship with my cravings. I feel more in control than ever.",
-            author: "J. Doe",
-            location: "California, USA"
-        },
         dailyChallenges: mindfulnessMasteryChallenges,
     },
     {
         id: 'cbt-foundations',
         name: 'CBT Foundations',
         description: 'Learn to identify, challenge, and reframe negative thought patterns that contribute to addiction.',
-        successRate: 90,
         features: ['Cognitive restructuring tools', 'Behavioral activation tasks', 'Core belief exploration'],
-        testimonial: {
-            id: 2,
-            quote: "Understanding my thought patterns was the key. This program gave me the tools to break the cycle.",
-            author: "A. Smith",
-            location: "New York, USA"
-        },
         dailyChallenges: cbtFoundationsChallenges,
     },
     {
         id: 'connection-pathways',
         name: 'Connection Pathways',
         description: 'Focus on rebuilding healthy relationships and developing a strong support system for lasting recovery.',
-        successRate: 88,
         features: ['Communication skill-building', 'Boundary setting exercises', 'Support network mapping'],
-        testimonial: {
-            id: 3,
-            quote: "I learned how to set boundaries and communicate my needs. My relationships have never been healthier.",
-            author: "M. Jones",
-            location: "London, UK"
-        },
         dailyChallenges: connectionPathwaysChallenges,
     },
     {
         id: 'lifestyle-balance',
         name: 'Lifestyle Balance',
         description: 'Develop healthy habits in nutrition, exercise, and sleep to create a holistic foundation for well-being.',
-        successRate: 85,
         features: ['Nutrition and meal planning tips', 'Gentle exercise routines', 'Sleep hygiene improvement'],
-        testimonial: {
-            id: 4,
-            quote: "Focusing on my physical health had a huge impact on my mental well-being. A truly holistic approach.",
-            author: "S. Lee",
-            location: "Seoul, South Korea"
-        },
         dailyChallenges: lifestyleBalanceChallenges,
     }
 ];

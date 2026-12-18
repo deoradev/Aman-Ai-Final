@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Aman Digital Care — The friend who stays
 
-# Run and deploy your AI Studio app
+Private, judgment-free AI companion for addiction recovery and mental
+wellness. 24/7, in Hindi and English, on any phone. Free.
 
-This contains everything you need to run your app locally.
+Aman is a companion, not a replacement for professional care. Crisis
+help (SOS, counsellor contact, helplines) is always one tap away.
 
-View your app in AI Studio: https://ai.studio/apps/8850bc74-4a1c-4883-aca4-8c410853f6ad
+## Experience principles
+- **One promise, everywhere:** "The friend who stays."
+- **Voice-orb first:** open, tap the light, speak. Typing is the alternative.
+- **Guest-first:** no signup or language wall before the first conversation.
+- **Four calm spaces:** Talk · Today · Journey · Support.
+- **No pressure design:** no streak guilt, no scores.
+- **Your words stay yours:** local-first data, memory only with consent.
 
-## Run Locally
+## Stack
+React 19 + TypeScript + Vite, Express server proxying Gemini
+(`GEMINI_API_KEY` stays server-side), Capacitor for mobile, PWA-ready.
+Locales: English, Hindi, Spanish.
 
-**Prerequisites:**  Node.js
+## Run locally
+```bash
+npm install
+# set GEMINI_API_KEY in .env.local
+npm run dev        # Express + Vite on http://localhost:3000
+npm run build      # production build (client + server bundle)
+npm start          # serve production build
+```
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Known blockers before public push
+- `/api/proxy` needs auth + rate-limiting (quota abuse risk).
+- Static-only deploys (e.g. Vercel rewrites) have no `/api/proxy`;
+  deploy the Express server or add a serverless function.
+- App code lives in `Aman-Ai--main/` (legacy nesting) — flattening planned.
+- HashRouter URLs undercut SEO — BrowserRouter planned.

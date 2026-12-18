@@ -49,7 +49,7 @@ const TermsOfServicePage: React.FC = () => {
             </PolicySection>
 
             <PolicySection title="4. Privacy">
-              <p>Your privacy is critically important to us. Our Privacy Policy details how we handle your information. As a core principle, your personal data (journal entries, mood logs, etc.) is stored on your own device. Please review our <a href="/#/privacy-policy">Privacy Policy</a> to understand our practices.</p>
+              <p>Your privacy is critically important to us. Our Privacy Policy details how we handle your information. As a core principle, your personal data (journal entries, mood logs, etc.) is stored on your own device. Please review our <a href="/privacy-policy">Privacy Policy</a> to understand our practices.</p>
             </PolicySection>
 
             <PolicySection title="5. Intellectual Property">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense, useCallback } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { LocalizationProvider, useLocalization } from './hooks/useLocalization';
 import { AuthProvider } from './hooks/useAuth';
 import { ThemeProvider } from './hooks/useTheme';
@@ -8,6 +8,7 @@ import { PushNotificationsProvider } from './hooks/usePushNotifications';
 import { useSponsorNotifications } from './hooks/useSponsorNotifications';
 import PageWrapper from './components/PageWrapper';
 import ErrorBoundary from './components/ErrorBoundary';
+import CalmNav from './components/CalmNav';
 
 import { ToastContext, Toast, ToastType } from './hooks/useToast';
 import { ToastContainer } from './components/ToastContainer';
@@ -88,11 +89,18 @@ const AppContent: React.FC = () => {
   
   useSponsorNotifications();
 
+  // Seamless entry (Phase 1): never block the first conversation with a
+  // language wall. Language auto-detects / defaults; user can change it
+  // anytime from the header. Modal only opens on explicit request.
   useEffect(() => {
     const storedLanguage = localStorage.getItem('amandigitalcare-language');
-    if (!storedLanguage) {
-      setShowLanguageModal(true);
+    if (!storedLanguage && typeof navigator !== 'undefined') {
+      const browserLang = navigator.language?.slice(0, 2);
+      if (browserLang && ['en', 'hi', 'es'].includes(browserLang)) {
+        setLanguage(browserLang);
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLanguageSelect = (lang: string) => {
@@ -118,10 +126,15 @@ const AppContent: React.FC = () => {
       <Suspense fallback={<div className="h-16" />}>
         <Header />
       </Suspense>
-      <main className="flex-grow flex flex-col z-10 relative">
+      <main className="flex-grow flex flex-col z-10 relative pb-20 lg:pb-0">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
+            {/* The four calm spaces (Phase 2) — friendly aliases over existing pages */}
+            <Route path="/talk" element={<PageWrapper><LiveTalkPage /></PageWrapper>} />
+            <Route path="/today" element={<PageWrapper><DashboardPage /></PageWrapper>} />
+            <Route path="/journey" element={<PageWrapper><ProgramsPage /></PageWrapper>} />
+            <Route path="/support" element={<PageWrapper><ResourcesPage /></PageWrapper>} />
             <Route path="/dashboard" element={<PageWrapper><DashboardPage /></PageWrapper>} />
             <Route path="/analytics" element={<PageWrapper><AnalyticsPage /></PageWrapper>} />
             <Route path="/programs" element={<PageWrapper><ProgramsPage /></PageWrapper>} />
@@ -150,6 +163,7 @@ const AppContent: React.FC = () => {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      <CalmNav />
       <CrisisButton onClick={() => setShowCrisisModal(true)} />
       <style>{`
         .animated-gradient-bg {

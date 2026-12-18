@@ -21,7 +21,6 @@ const AboutPage: React.FC = () => {
       "@type": "Person",
       "name": "Devanshu Deora"
     },
-    "foundingDate": "2001",
     "description": "Global mental health and addiction recovery companion leveraging artificial intelligence to make support accessible to all.",
     "url": baseUrl,
     "logo": `${baseUrl}/assets/icons/icon-512x512.png`
@@ -31,9 +30,9 @@ const AboutPage: React.FC = () => {
     <>
     <SEOMeta
         title="Our Mission & Legacy | Devanshu Deora | Aman Digital Care"
-        description="Founded on the belief of kindness by Devanshu Deora, Aman Digital Care carries forward a 20-year legacy of helping over 200,000 individuals find healing."
+        description="Founded on the belief of kindness by Devanshu Deora, Aman Digital Care carries forward a family legacy of helping thousands of people find healing."
         keywords="Devanshu Deora, Aman Foundation, kindness in mental health, AI for good, non-profit recovery"
-        canonicalUrl={`${baseUrl}/#/about`}
+        canonicalUrl={`${baseUrl}/about`}
         schema={orgSchema}
     />
     <div className="bg-base-50 dark:bg-base-950 transition-colors duration-500">
@@ -52,7 +51,7 @@ const AboutPage: React.FC = () => {
           <article>
             <h2 className="text-4xl font-black text-base-900 dark:text-white mb-6 tracking-tight">The Vision of Devanshu Deora</h2>
             <p className="text-xl text-base-700 dark:text-base-300 leading-relaxed mb-6">
-              Our founder, **Devanshu Deora**, grew up witnessing the transformative power of compassionate care. His family’s NGO has been a beacon of hope in India since 2001, supporting over 200,000 people through the darkest moments of addiction.
+              Our founder, **Devanshu Deora**, grew up witnessing the transformative power of compassionate care. His family has stood beside thousands of people through the darkest moments of addiction.
             </p>
             <p className="text-xl text-base-700 dark:text-base-300 leading-relaxed">
               Devanshu realized that while the legacy was deep, the need was global. He built Aman AI to ensure that no matter where you are—from a small village to a bustling metropolis—you have access to the same kindness and evidence-based support that his family has provided for decades.
@@ -60,7 +59,7 @@ const AboutPage: React.FC = () => {
           </article>
           <div className="flex justify-center">
             <div className="p-16 bg-base-50 dark:bg-base-900 rounded-[4rem] shadow-2xl relative border border-base-100 dark:border-base-800">
-                <div className="absolute -top-4 -right-4 bg-accent-500 text-white px-6 py-2 rounded-full font-black text-xs uppercase tracking-widest">Est. 2001</div>
+                <div className="absolute -top-4 -right-4 bg-accent-500 text-white px-6 py-2 rounded-full font-black text-xs uppercase tracking-widest">Family legacy</div>
                 <Logo size="large" />
             </div>
           </div>
@@ -73,11 +72,11 @@ const AboutPage: React.FC = () => {
             <div className="grid md:grid-cols-3 gap-12 text-left">
                 <div className="p-10 bg-base-50 dark:bg-base-900 rounded-[3rem] border border-base-200 dark:border-base-800">
                     <h3 className="font-black text-primary-500 dark:text-primary-400 text-xl mb-4 uppercase tracking-tighter">Legacy</h3>
-                    <p className="text-base-600 dark:text-base-400 leading-relaxed">20+ years of clinical NGO experience in de-addiction and psychiatric rehabilitation.</p>
+                    <p className="text-base-600 dark:text-base-400 leading-relaxed">A family legacy of de-addiction and rehabilitation support, carried forward with technology.</p>
                 </div>
                 <div className="p-10 bg-base-50 dark:bg-base-900 rounded-[3rem] border border-base-200 dark:border-base-800">
                     <h3 className="font-black text-primary-500 dark:text-primary-400 text-xl mb-4 uppercase tracking-tighter">Impact</h3>
-                    <p className="text-base-600 dark:text-base-400 leading-relaxed">Verified record of 200,000+ lives impacted through offline and online initiatives.</p>
+                    <p className="text-base-600 dark:text-base-400 leading-relaxed">Thousands of lives touched through offline care — now reaching anyone with a phone.</p>
                 </div>
                 <div className="p-10 bg-base-50 dark:bg-base-900 rounded-[3rem] border border-base-200 dark:border-base-800">
                     <h3 className="font-black text-primary-500 dark:text-primary-400 text-xl mb-4 uppercase tracking-tighter">Vision</h3>

@@ -2,68 +2,38 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './Aman-Ai--main/App';
 
-// Global error handling for issues outside of React's scope
-window.addEventListener('error', (event) => {
-  console.error('Global error:', {
-    message: event.message,
-    filename: event.filename,
-    lineno: event.lineno,
-    colno: event.colno,
-    error: event.error
-  });
-
-  // Display visual error overlay on screen
+// Calm failure surface (Phase 1): users in distress should never see
+// stack traces. Log details to console for developers; show only a
+// gentle message and a way back in.
+const showCalmError = () => {
   const root = document.getElementById('root');
-  if (root) {
-    root.innerHTML = `
-      <div style="padding: 24px; color: #991b1b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-        <h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Application Startup Error Detected</h3>
-        <p style="margin: 8px 0; font-size: 14px;"><strong>Message:</strong> ${event.message}</p>
-        <p style="margin: 8px 0; font-size: 14px;"><strong>File:</strong> ${event.filename}:${event.lineno}:${event.colno}</p>
-        <div style="margin-top: 14px;">
-          <strong>Stack Trace:</strong>
-          <pre style="white-space: pre-wrap; font-family: monospace; font-size: 12px; background: #f1f5f9; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 6px; max-height: 250px; overflow-y: auto; color: #334155;">${event.error?.stack || 'No stack trace available. Make sure details are enabled.'}</pre>
-        </div>
-        <button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px; transition: background 0.2s;">Reload App</button>
-      </div>
-    `;
-  }
+  if (!root || root.dataset.amanErrorShown) return;
+  root.dataset.amanErrorShown = '1';
+  root.innerHTML = `
+    <div style="padding:40px 24px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1e293b;max-width:440px;margin:12vh auto;">
+      <div style="width:96px;height:96px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,#f59e0b 45%,#0f766e 100%);box-shadow:0 0 50px rgba(245,158,11,.4);"></div>
+      <h2 style="margin:0 0 10px;font-size:24px;">Aman hit a small bump.</h2>
+      <p style="margin:0 0 24px;color:#64748b;line-height:1.6;">Nothing you shared is lost. Take a breath, then tap below — Aman will be right here.</p>
+      <button onclick="window.location.reload()" style="background:#f59e0b;color:white;border:none;padding:14px 34px;border-radius:999px;cursor:pointer;font-weight:700;font-size:16px;">Come back in</button>
+    </div>`;
+};
+
+window.addEventListener('error', (event) => {
+  console.error('Global error:', event.error || event.message);
+  // Only replace the UI if the app never mounted.
+  if (!document.getElementById('root')?.hasChildNodes()) showCalmError();
 });
 
 window.addEventListener('unhandledrejection', (event) => {
-  console.error('Unhandled promise rejection:', {
-    reason: event.reason
-  });
-
-  // Display visual rejection overlay on screen
-  const root = document.getElementById('root');
-  if (root) {
-    const errorMsg = event.reason?.message || String(event.reason);
-    const errorStack = event.reason?.stack || 'No stack trace available.';
-    root.innerHTML = `
-      <div style="padding: 24px; color: #991b1b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-        <h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Unhandled Promise Rejection</h3>
-        <p style="margin: 8px 0; font-size: 14px;"><strong>Reason:</strong> ${errorMsg}</p>
-        <div style="margin-top: 14px;">
-          <strong>Stack Trace:</strong>
-          <pre style="white-space: pre-wrap; font-family: monospace; font-size: 12px; background: #f1f5f9; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 6px; max-height: 250px; overflow-y: auto; color: #334155;">${errorStack}</pre>
-        </div>
-        <button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px; transition: background 0.2s;">Reload App</button>
-      </div>
-    `;
-  }
+  console.error('Unhandled promise rejection:', event.reason);
 });
-
-// ---------------------------------
-
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
-  throw new Error("Could not find root element to mount to");
+  throw new Error('Could not find root element to mount to');
 }
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>

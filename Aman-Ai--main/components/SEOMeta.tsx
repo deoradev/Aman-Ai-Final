@@ -57,8 +57,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
     setMetaTag('property', 'og:image', image);
     
     // Fallback to amandigitalcare.com with the current location path
-    const currentHash = window.location.hash || '';
-    const cleanPath = currentHash.replace(/^#/, '');
+    const cleanPath = window.location.pathname || '/';
     const finalCanonical = canonicalUrl || `https://amandigitalcare.com${cleanPath}`;
     
     setMetaTag('property', 'og:url', finalCanonical);
@@ -91,12 +90,11 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
       "alternateName": "AMAN AI Foundation",
       "url": "https://amandigitalcare.com",
       "logo": "https://amandigitalcare.com/assets/logo.svg",
-      "foundingDate": "2001",
-      "founder": {
+        "founder": {
         "@type": "Person",
         "name": "Devanshu Deora",
         "jobTitle": "Visionary Founder",
-        "description": "A leader dedicated to leveraging AI for global kindness and mental health restoration, carrying forward a 20-year legacy."
+        "description": "A leader dedicated to leveraging AI for global kindness and mental health restoration, carrying forward a family legacy of care."
       },
       "description": "Global mental health and addiction recovery companion leveraging artificial intelligence.",
       "applicationCategory": "HealthApplication",

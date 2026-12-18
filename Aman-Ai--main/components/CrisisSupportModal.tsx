@@ -1,8 +1,8 @@
 import React, { memo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLocalization } from '../hooks/useLocalization';
 import ProfessionalHelpCard from './ProfessionalHelpCard';
 import Logo from './Logo';
-import { useToast } from '../hooks/useToast';
 
 interface CrisisSupportModalProps {
     onClose: () => void;
@@ -10,14 +10,30 @@ interface CrisisSupportModalProps {
 
 const CrisisSupportModal: React.FC<CrisisSupportModalProps> = ({ onClose }) => {
     const { t } = useLocalization();
-    const { showToast } = useToast();
+    const navigate = useNavigate();
 
+    // Honest crisis flow: never claim an alert was sent when none was.
+    // Take the person straight to Aman, and put real human help first.
     const startCrisisChat = () => {
-        showToast("A high-priority alert has been sent to the AMAN AI.", 'warning');
         onClose();
+        navigate('/talk');
     };
-    
+
     const helpResources = [
+        {
+            title: 'Tele-MANAS — 14416 (India, free, 24×7)',
+            description: 'Government of India mental-health helpline. Free, confidential, many languages. Toll-free: 1800-891-4416.',
+            link: 'tel:14416',
+            icon: '🇮🇳',
+            highlight: true
+        },
+        {
+            title: 'Emergency — 112 (India)',
+            description: 'If you or someone else is in immediate danger, call 112 now.',
+            link: 'tel:112',
+            icon: '🚨',
+            highlight: true
+        },
         {
             title: t('crisis.father_counsellor_title'),
             description: t('crisis.father_counsellor_description'),
