@@ -17,10 +17,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         if (storedTheme) {
             return storedTheme;
         }
-        // Always default to light mode if no theme is stored, ignoring system preference.
-        return 'light';
+        // Aman V2: cinematic dark is the default identity; light only if user chose it.
+        return 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

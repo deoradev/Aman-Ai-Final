@@ -130,12 +130,12 @@ export const ALL_LANGUAGES: { code: string; name: string }[] = [
 ];
 
 export const RESOURCES: Resource[] = [
-    { id: 1, type: 'Article', title: 'Understanding Your Triggers', description: 'Learn to identify the people, places, and feelings that lead to cravings.', link: '#'},
-    { id: 2, type: 'Exercise', title: '5-Minute Mindfulness Meditation', description: 'A simple exercise to ground yourself when you feel overwhelmed or anxious.', link: '#'},
-    { id: 3, type: 'Guide', title: 'Building a Support Network', description: 'Steps to find and cultivate healthy relationships that support your recovery.', link: '#'},
-    { id: 4, type: 'Article', title: 'The Science of Addiction', description: 'Understand how addiction affects your brain and why recovery is a journey.', link: '#'},
-    { id: 5, type: 'Exercise', title: 'The Gratitude Journal', description: 'A daily practice to shift your focus towards positivity and what you\'re thankful for.', link: '#'},
-    { id: 6, type: 'Guide', title: 'Navigating Relapse', description: 'A compassionate guide to help you get back on track if you face a setback.', link: '#'},
+    { id: 1, type: 'Article', title: 'Understanding Your Triggers', description: 'Learn to identify the people, places, and feelings that lead to cravings.', link: '/prevention-plan'},
+    { id: 2, type: 'Exercise', title: '5-Minute Mindfulness Meditation', description: 'A simple exercise to ground yourself when you feel overwhelmed or anxious.', link: '/toolkit'},
+    { id: 3, type: 'Guide', title: 'Building a Support Network', description: 'Steps to find and cultivate healthy relationships that support your recovery.', link: '/sober-circle'},
+    { id: 4, type: 'Article', title: 'The Science of Addiction', description: 'Understand how addiction affects your brain and why recovery is a journey.', link: '/our-approach'},
+    { id: 5, type: 'Exercise', title: 'The Gratitude Journal', description: 'A daily practice to shift your focus towards positivity and what you\'re thankful for.', link: '/today'},
+    { id: 6, type: 'Guide', title: 'Navigating Relapse', description: 'A compassionate guide to help you get back on track if you face a setback.', link: '/journey'},
 ];
 
 export const PERSONAS: Persona[] = [

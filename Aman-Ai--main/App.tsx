@@ -72,10 +72,23 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
+
+const NotFoundPage: React.FC = () => (
+  <div style={{background:'#0b0906',color:'#f5ead9',minHeight:'70vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center',padding:'80px 24px',fontFamily:"Georgia,serif"}}>
+    <p style={{fontFamily:'system-ui',fontSize:11,letterSpacing:'.45em',textTransform:'uppercase',color:'#fbbf24'}}>Aman Digital Care</p>
+    <h1 style={{fontSize:'clamp(38px,8vw,64px)',fontWeight:500,margin:'20px 0 14px'}}>This page wandered off.<br/><em style={{color:'#f59e0b'}}>You don't have to.</em></h1>
+    <p style={{fontFamily:'system-ui',color:'#cbbc9f',maxWidth:440,lineHeight:1.7}}>The link may be old or mistyped. Aman is still here — talk, or get support right now.</p>
+    <div style={{display:'flex',gap:12,marginTop:30,flexWrap:'wrap',justifyContent:'center'}}>
+      <a href="/talk" style={{background:'#f59e0b',color:'#1c1206',fontFamily:'system-ui',fontWeight:800,letterSpacing:'.12em',textTransform:'uppercase',fontSize:13,padding:'16px 36px',borderRadius:999,textDecoration:'none'}}>Talk to Aman</a>
+      <a href="/support" style={{border:'1px solid rgba(251,191,36,.5)',color:'#f5ead9',fontFamily:'system-ui',fontWeight:700,fontSize:13,padding:'16px 36px',borderRadius:999,textDecoration:'none'}}>Get Support</a>
+    </div>
+  </div>
+);
+
 const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
     <button
         onClick={onClick}
-        className="fixed bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg flex items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
+        className="fixed bottom-24 lg:bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg flex items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
         aria-label="Crisis Support"
     >
         <span className="font-black text-xl group-hover:animate-bounce">SOS</span>
@@ -157,6 +170,7 @@ const AppContent: React.FC = () => {
             <Route path="/cookie-policy" element={<PageWrapper><CookiePolicyPage /></PageWrapper>} />
             <Route path="/policies" element={<PageWrapper><PoliciesPage /></PageWrapper>} />
             <Route path="/offline" element={<PageWrapper><OfflinePage /></PageWrapper>} />
+            <Route path="*" element={<PageWrapper><NotFoundPage /></PageWrapper>} />
           </Routes>
         </Suspense>
       </main>
