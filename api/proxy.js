@@ -69,6 +69,7 @@ export default async function handler(req, res) {
   // Forward query string (e.g. alt=sse for streaming) minus our slug param.
   const params = new URLSearchParams((req.url || "").split("?")[1] || "");
   params.delete("slug");
+  params.delete("path");
   const qs = params.toString();
 
   try {

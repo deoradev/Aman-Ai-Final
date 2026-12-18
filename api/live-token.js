@@ -60,6 +60,8 @@ export default async function handler(req, res) {
     if (!response.ok || !data.name) {
       return res.status(502).json({
         error: "Aman could not start a voice session. Please try again.",
+        upstreamStatus: response.status,
+        upstreamError: data?.error?.message || null,
       });
     }
     res.setHeader("Cache-Control", "no-store");
