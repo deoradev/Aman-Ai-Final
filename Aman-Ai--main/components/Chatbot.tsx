@@ -183,7 +183,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
     <div className="flex flex-col h-full aman-card rounded-2xl overflow-hidden relative">
       
       {/* Enhanced Header with Persona Selection */}
-      <div className="p-4 text-white shadow-md relative z-20" style={{ background: "linear-gradient(120deg,#7c3aed,#d946ef 60%,#ec4899)" }}>
+      <div className="p-4 text-white shadow-md relative z-20" style={{ background: "linear-gradient(120deg,#b45309,#f59e0b 60%,#10b981)" }}>
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm text-xl text-white">

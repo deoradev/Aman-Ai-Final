@@ -107,52 +107,52 @@ button:active .aman-dock-sos { transform:scale(.9); }
 
 /* ============================================================
    Aman Classy Design System (2026-12-19) — dashboard standard, app-wide.
-   Dark: near-black + purple glass + pink accent. Light: warm ivory glass,
+   Dark: near-black + warm charcoal-green glass + amber/green accent. Light: warm ivory glass,
    yellow/green Aman identity preserved. Shield toggle switches both.
    ============================================================ */
 :root{
   --aman-radius:1.75rem;
-  --aman-accent:#d946ef; --aman-accent-2:#ec4899; --aman-violet:#7c3aed;
+  --aman-accent:#d97706; --aman-accent-2:#10b981; --aman-amber-deep:#b45309;
   --aman-surface-light:rgba(255,255,255,.66);
-  --aman-surface-dark:rgba(139,92,246,.09);
+  --aman-surface-dark:rgba(16,185,129,.09);
   --aman-border-light:rgba(217,119,6,.14);
-  --aman-border-dark:rgba(196,181,253,.16);
-  --aman-shadow:0 18px 44px rgba(30,10,60,.14);
+  --aman-border-dark:rgba(253,230,138,.16);
+  --aman-shadow:0 18px 44px rgba(69,26,3,.14);
   --aman-shadow-dark:0 22px 54px rgba(0,0,0,.5);
 }
 html{scroll-behavior:smooth}
 body{background:#fbf7ee}
 html.dark body{
-  background:#07050f;
-  background-image:radial-gradient(1000px 560px at 12% -8%,rgba(124,58,237,.22),transparent 60%),radial-gradient(900px 520px at 92% -4%,rgba(236,72,153,.12),transparent 55%),radial-gradient(700px 500px at 50% 115%,rgba(16,185,129,.08),transparent 60%);
+  background:#0a0f0a;
+  background-image:radial-gradient(1000px 560px at 12% -8%,rgba(217,119,6,.22),transparent 60%),radial-gradient(900px 520px at 92% -4%,rgba(16,185,129,.12),transparent 55%),radial-gradient(700px 500px at 50% 115%,rgba(16,185,129,.08),transparent 60%);
   background-attachment:fixed;
 }
-::selection{background:rgba(217,70,239,.35)}
+::selection{background:rgba(245,158,11,.35)}
 h1,h2,h3{letter-spacing:-.025em}
 button,a{-webkit-tap-highlight-color:transparent}
 button{transition:transform .35s var(--aman-spring),box-shadow .35s,background-color .3s,color .3s,opacity .3s}
 button:active{transform:scale(.97)}
 input,textarea,select{transition:border-color .3s,box-shadow .3s,background-color .3s}
-input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(217,70,239,.18)}
-.dark input,.dark textarea,.dark select{background-color:rgba(139,92,246,.08);border-color:rgba(196,181,253,.2);color:#f5f3ff}
-.dark input::placeholder,.dark textarea::placeholder{color:rgba(221,214,254,.45)}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+.dark input,.dark textarea,.dark select{background-color:rgba(16,185,129,.08);border-color:rgba(253,230,138,.2);color:#fffbeb}
+.dark input::placeholder,.dark textarea::placeholder{color:rgba(254,243,199,.45)}
 /* Glass surfaces pick up the dashboard tint in dark mode */
 .dark .glass{background:var(--aman-surface-dark);border-color:var(--aman-border-dark);box-shadow:var(--aman-shadow-dark),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
 .dark .glass-card{box-shadow:var(--aman-shadow-dark)}
-.dark .glass-card:hover{box-shadow:0 26px 60px rgba(88,28,135,.45),inset 0 1px 0 rgba(255,255,255,.09)}
-.dark .glass-nav{background:rgba(7,5,15,.72);border-top-color:var(--aman-border-dark)}
-.dark ::-webkit-scrollbar-thumb{background:rgba(167,139,250,.35)}
-.dark ::-webkit-scrollbar-thumb:hover{background:rgba(217,70,239,.5)}
+.dark .glass-card:hover{box-shadow:0 26px 60px rgba(69,26,3,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.dark .glass-nav{background:rgba(10,15,10,.72);border-top-color:var(--aman-border-dark)}
+.dark ::-webkit-scrollbar-thumb{background:rgba(52,211,153,.35)}
+.dark ::-webkit-scrollbar-thumb:hover{background:rgba(245,158,11,.5)}
 /* Dock: dashboard-standard dark glass, SOS untouched */
-.dark .aman-dock{background:linear-gradient(120deg,rgba(124,58,237,.22),rgba(7,5,15,.78) 48%,rgba(236,72,153,.16));border-color:rgba(196,181,253,.22)}
-.dark .aman-dock-pill{background:linear-gradient(135deg,rgba(217,70,239,.34),rgba(255,255,255,.08) 50%,rgba(236,72,153,.3))}
+.dark .aman-dock{background:linear-gradient(120deg,rgba(217,119,6,.22),rgba(10,15,10,.78) 48%,rgba(16,185,129,.16));border-color:rgba(253,230,138,.22)}
+.dark .aman-dock-pill{background:linear-gradient(135deg,rgba(245,158,11,.34),rgba(255,255,255,.08) 50%,rgba(16,185,129,.3))}
 /* Page enter + card lift utilities for page-level polish */
 .aman-page{animation:aman-fade-up .65s var(--aman-spring) both}
 .aman-card{border-radius:var(--aman-radius);border:1px solid var(--aman-border-light);background:var(--aman-surface-light);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:var(--aman-shadow);transition:transform .45s var(--aman-spring),box-shadow .45s}
 .aman-card:hover{transform:translateY(-3px)}
 .dark .aman-card{border-color:var(--aman-border-dark);background:var(--aman-surface-dark);box-shadow:var(--aman-shadow-dark)}
 .aman-eyebrow{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
-.aman-btn-accent{background:linear-gradient(120deg,var(--aman-violet),var(--aman-accent) 55%,var(--aman-accent-2));color:#fff;box-shadow:0 14px 34px rgba(192,38,211,.35)}
+.aman-btn-accent{background:linear-gradient(120deg,var(--aman-amber-deep),var(--aman-accent) 55%,var(--aman-accent-2));color:#fff;box-shadow:0 14px 34px rgba(217,119,6,.35)}
 .aman-btn-accent:hover{transform:translateY(-2px) scale(1.02)}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .aman-page{animation:none} button,.aman-card{transition:none} }
 
@@ -164,40 +164,40 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(2
 .aman-reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
 .aman-reveal.aman-in{opacity:1;transform:none}
 .aman-reveal-d1{transition-delay:.08s}.aman-reveal-d2{transition-delay:.16s}.aman-reveal-d3{transition-delay:.24s}
-/* Gradient headline accent (dashboard violet->pink, AA on dark; deepened on light) */
-.aman-grad-text{background:linear-gradient(100deg,#7c3aed,#c026d3 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dark .aman-grad-text{background:linear-gradient(100deg,#c4b5fd,#f0abfc 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
+/* Gradient headline accent (Aman amber->green, AA on dark; deepened on light) */
+.aman-grad-text{background:linear-gradient(100deg,#b45309,#d97706 55%,#059669);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .aman-grad-text{background:linear-gradient(100deg,#fde68a,#fbbf24 55%,#6ee7b7);-webkit-background-clip:text;background-clip:text}
 /* Button shine sweep */
 .aman-shine{position:relative;overflow:hidden;isolation:isolate}
 .aman-shine::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
 .aman-shine:hover::after,.aman-shine:focus-visible::after{transform:translateX(120%)}
 /* Card glow lift (extends .aman-card/.glass-card) */
 .aman-glow{transition:transform .5s var(--aman-spring),box-shadow .5s}
-.aman-glow:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(124,58,237,.22),0 0 0 1px rgba(217,70,239,.18)}
-.dark .aman-glow:hover{box-shadow:0 28px 64px rgba(88,28,135,.55),0 0 34px rgba(217,70,239,.22),inset 0 1px 0 rgba(255,255,255,.09)}
+.aman-glow:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(217,119,6,.22),0 0 0 1px rgba(245,158,11,.18)}
+.dark .aman-glow:hover{box-shadow:0 28px 64px rgba(69,26,3,.55),0 0 34px rgba(245,158,11,.22),inset 0 1px 0 rgba(255,255,255,.09)}
 /* Hero film frame: gradient ring + ambient glow */
-.aman-hero-frame{position:relative;box-shadow:0 34px 80px rgba(88,28,135,.28),0 0 0 1px rgba(217,70,239,.16),0 0 70px rgba(236,72,153,.14)}
-.dark .aman-hero-frame{box-shadow:0 38px 90px rgba(0,0,0,.6),0 0 0 1px rgba(240,171,252,.22),0 0 90px rgba(217,70,239,.28)}
+.aman-hero-frame{position:relative;box-shadow:0 34px 80px rgba(69,26,3,.28),0 0 0 1px rgba(245,158,11,.16),0 0 70px rgba(16,185,129,.14)}
+.dark .aman-hero-frame{box-shadow:0 38px 90px rgba(0,0,0,.6),0 0 0 1px rgba(240,171,252,.22),0 0 90px rgba(245,158,11,.28)}
 /* Founder band gradient */
-.aman-founder-band{background:linear-gradient(125deg,#4c1d95,#7c3aed 42%,#c026d3 78%,#db2777)}
+.aman-founder-band{background:linear-gradient(125deg,#451a03,#b45309 42%,#d97706 78%,#059669)}
 /* Chat: message enter + typing orb */
 @keyframes aman-msg-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .aman-msg{animation:aman-msg-in .45s var(--aman-spring) both}
-@keyframes aman-orb-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(217,70,239,.45),0 0 22px rgba(217,70,239,.5)}50%{transform:scale(1.16);box-shadow:0 0 0 9px rgba(217,70,239,0),0 0 38px rgba(236,72,153,.75)}}
-.aman-orb{width:26px;height:26px;border-radius:9999px;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 42%,#d946ef 82%);animation:aman-orb-breathe 1.6s ease-in-out infinite}
+@keyframes aman-orb-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,158,11,.45),0 0 22px rgba(245,158,11,.5)}50%{transform:scale(1.16);box-shadow:0 0 0 9px rgba(245,158,11,0),0 0 38px rgba(16,185,129,.75)}}
+.aman-orb{width:26px;height:26px;border-radius:9999px;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 42%,#10b981 88%);animation:aman-orb-breathe 1.6s ease-in-out infinite}
 @keyframes aman-typing-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-.aman-typing-dot{width:6px;height:6px;border-radius:9999px;background:#c026d3;animation:aman-typing-dot 1.2s ease-in-out infinite}
-.dark .aman-typing-dot{background:#f0abfc}
+.aman-typing-dot{width:6px;height:6px;border-radius:9999px;background:#d97706;animation:aman-typing-dot 1.2s ease-in-out infinite}
+.dark .aman-typing-dot{background:#fbbf24}
 /* Voice waveform glow frame */
-.aman-wave-glow{box-shadow:0 0 0 1px rgba(217,70,239,.2),0 0 46px rgba(124,58,237,.28),inset 0 0 34px rgba(217,70,239,.1)}
-.dark .aman-wave-glow{box-shadow:0 0 0 1px rgba(240,171,252,.24),0 0 64px rgba(217,70,239,.34),inset 0 0 40px rgba(124,58,237,.22)}
+.aman-wave-glow{box-shadow:0 0 0 1px rgba(245,158,11,.2),0 0 46px rgba(217,119,6,.28),inset 0 0 34px rgba(245,158,11,.1)}
+.dark .aman-wave-glow{box-shadow:0 0 0 1px rgba(240,171,252,.24),0 0 64px rgba(245,158,11,.34),inset 0 0 40px rgba(217,119,6,.22)}
 /* Weekly rhythm heatmap cells */
 .aman-heat{aspect-ratio:1;border-radius:.45rem;transition:transform .3s var(--aman-spring)}
 .aman-heat:hover{transform:scale(1.22)}
 /* Empty state garden motif */
-.aman-empty{background:radial-gradient(240px 130px at 50% 88%,rgba(16,185,129,.18),transparent 70%),radial-gradient(200px 110px at 50% 8%,rgba(217,70,239,.12),transparent 70%)}
-/* Accessible focus everywhere (pink ring, visible on light + dark) */
-:focus-visible{outline:3px solid rgba(192,38,211,.75);outline-offset:2px;border-radius:.5rem}
+.aman-empty{background:radial-gradient(240px 130px at 50% 88%,rgba(16,185,129,.18),transparent 70%),radial-gradient(200px 110px at 50% 8%,rgba(245,158,11,.12),transparent 70%)}
+/* Accessible focus everywhere (amber ring, visible on light + dark) */
+:focus-visible{outline:3px solid rgba(217,119,6,.75);outline-offset:2px;border-radius:.5rem}
 .dark :focus-visible{outline-color:rgba(240,171,252,.9)}
 /* Dock active icon spring pop */
 @keyframes aman-dock-pop{0%{transform:translateY(0) scale(1)}55%{transform:translateY(-5px) scale(1.24)}100%{transform:translateY(-2px) scale(1.14)}}

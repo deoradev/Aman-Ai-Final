@@ -123,14 +123,14 @@ const AppContent: React.FC = () => {
   
   if (!isLoaded) {
     return (
-      <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#07050f] justify-center items-center">
+      <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#0a0f0a] justify-center items-center">
         <PageLoader />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#07050f] text-base-900 dark:text-purple-50 selection:bg-primary-500/30">
+    <div className="flex flex-col min-h-screen bg-[#fbf7ee] dark:bg-[#0a0f0a] text-base-900 dark:text-amber-50 selection:bg-primary-500/30">
       <div className="animated-gradient-bg"></div>
       <Suspense fallback={null}>
         {showLanguageModal && <LanguageModal onSelectLanguage={handleLanguageSelect} onClose={() => setShowLanguageModal(false)} />}

@@ -30,7 +30,7 @@ const VoiceVisualizer: React.FC<VoiceVisualizerProps> = ({ audioData, isUserSpea
     resizeObserver.observe(canvas);
 
     // Color definitions
-    // Human: Warm, Energetic (Amber/Orange/Pink)
+    // Human: Warm, Energetic (Amber/Orange/Yellow)
     const humanColors = ['rgba(245, 158, 11, 0.8)', 'rgba(236, 72, 153, 0.6)'];
     // AI: Cool, Stable (Teal/Emerald/Blue)
     const aiColors = ['rgba(20, 184, 166, 0.8)', 'rgba(59, 130, 246, 0.6)'];

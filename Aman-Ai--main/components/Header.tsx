@@ -219,7 +219,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-    <header className="bg-[#fbf7ee]/75 dark:bg-[#07050f]/75 backdrop-blur-3xl shadow-soft sticky top-0 z-40 border-b border-amber-600/10 dark:border-purple-300/15 h-20">
+    <header className="bg-[#fbf7ee]/75 dark:bg-[#0a0f0a]/75 backdrop-blur-3xl shadow-soft sticky top-0 z-40 border-b border-amber-600/10 dark:border-amber-300/15 h-20">
       {isTranslating && (
         <div className="absolute top-full left-0 w-full bg-primary-500 text-white text-[9px] font-black py-1 px-4 text-center z-30 uppercase tracking-[0.4em] shadow-lg animate-pulse">
           {t('nav.translating', { lang: targetLanguageName })}
@@ -245,7 +245,7 @@ const Header: React.FC = () => {
               <NavLink
                 key={link.to}
                 to={link.to!}
-                className={({ isActive }) => `px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all ${isActive ? 'text-primary-600 dark:text-fuchsia-300 bg-primary-500/10 dark:bg-fuchsia-500/15' : 'text-base-700 dark:text-purple-100/70 hover:text-primary-600 dark:hover:text-fuchsia-300'}`}
+                className={({ isActive }) => `px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all ${isActive ? 'text-primary-600 dark:text-emerald-300 bg-primary-500/10 dark:bg-emerald-500/15' : 'text-base-700 dark:text-amber-100/70 hover:text-primary-600 dark:hover:text-emerald-300'}`}
               >
                 {link.text}
               </NavLink>
