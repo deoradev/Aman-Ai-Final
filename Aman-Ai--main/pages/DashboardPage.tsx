@@ -114,6 +114,99 @@ const WeekBars: React.FC<{ title: string; values: number[]; max: number; accent:
   </section>
 );
 
+/* Premium extras: quick actions, affirmation, rhythm heatmap, next milestone. */
+const QuickActions: React.FC<{ onJournal: () => void }> = ({ onJournal }) => {
+  const { t } = useLocalization();
+  const items = [
+    { to: '/talk', label: t('dash.qa_talk'), icon: '💬', grad: 'from-violet-600 to-fuchsia-500' },
+    { to: '/live-talk', label: t('dash.qa_voice'), icon: '🎙️', grad: 'from-fuchsia-600 to-pink-500' },
+    { to: '/toolkit', label: t('dash.qa_breathe'), icon: '🌬️', grad: 'from-purple-600 to-violet-500' },
+  ];
+  return (
+    <section aria-label={t('dash.quick_actions')} className="mb-8 grid grid-cols-4 gap-3 sm:gap-4">
+      {items.map((it) => (
+        <NavLink key={it.to} to={it.to} className="aman-glow aman-shine group rounded-[1.5rem] border border-purple-300/15 bg-purple-500/[0.08] p-4 text-center backdrop-blur-2xl">
+          <span className={`mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${it.grad} text-lg shadow-lg transition-transform duration-500 group-hover:scale-110`} aria-hidden="true">{it.icon}</span>
+          <span className="block text-[11px] font-black uppercase tracking-widest text-purple-100/85">{it.label}</span>
+        </NavLink>
+      ))}
+      <button onClick={onJournal} className="aman-glow aman-shine group rounded-[1.5rem] border border-purple-300/15 bg-purple-500/[0.08] p-4 text-center backdrop-blur-2xl">
+        <span className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-500 text-lg shadow-lg transition-transform duration-500 group-hover:scale-110" aria-hidden="true">🌱</span>
+        <span className="block text-[11px] font-black uppercase tracking-widest text-purple-100/85">{t('dash.qa_journal')}</span>
+      </button>
+    </section>
+  );
+};
+
+const AffirmationCard: React.FC = () => {
+  const { t } = useLocalization();
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+  return (
+    <section className="aman-glow relative overflow-hidden rounded-[1.75rem] border border-fuchsia-300/20 bg-gradient-to-br from-violet-900/70 via-purple-800/40 to-fuchsia-900/50 p-6 backdrop-blur-2xl">
+      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-fuchsia-400/25 blur-3xl" />
+      <p className="text-[11px] font-black uppercase tracking-[0.28em] text-fuchsia-200/80">✦ {t('dash.affirmation_today')}</p>
+      <p className="mt-3 text-2xl font-black leading-snug tracking-tight text-white">{t(`garden.affirmation_${(dayOfYear % 5) + 1}`)}</p>
+    </section>
+  );
+};
+
+const RhythmHeatmap: React.FC<{ journals: JournalEntry[]; moods: MoodEntry[] }> = ({ journals, moods }) => {
+  const { t } = useLocalization();
+  const cells = Array.from({ length: 28 }).map((_, i) => {
+    const d = new Date(Date.now() - (27 - i) * 86400000).toISOString().split('T')[0];
+    const hasJournal = journals.some((j) => j.date === d);
+    const mood = moods.find((m) => m.date === d);
+    const score = (hasJournal ? 2 : 0) + (mood ? (mood.mood === 'happy' ? 2 : mood.mood === 'neutral' ? 1 : 1) : 0);
+    return { d, score };
+  });
+  const empty = cells.every((c) => c.score === 0);
+  const bg = (score: number) =>
+    score >= 4 ? 'linear-gradient(145deg,#a21caf,#ec4899)' :
+    score === 3 ? 'linear-gradient(145deg,#7c3aed,#c026d3)' :
+    score === 2 ? 'rgba(167,139,250,.55)' :
+    score === 1 ? 'rgba(167,139,250,.28)' : 'rgba(255,255,255,.06)';
+  return (
+    <section className="aman-glow rounded-[1.75rem] border border-purple-300/15 bg-purple-500/[0.07] p-6 backdrop-blur-2xl">
+      <h3 className="text-[11px] font-black uppercase tracking-[0.24em] text-purple-200/60">{t('dash.rhythm')}</h3>
+      <p className="mt-1 text-xs font-medium text-purple-200/50">{t('dash.rhythm_hint')}</p>
+      {empty ? (
+        <div className="aman-empty mt-5 rounded-2xl px-4 py-8 text-center">
+          <div className="text-4xl" aria-hidden="true">🌱</div>
+          <p className="mx-auto mt-3 max-w-xs text-sm font-semibold text-purple-100/75">{t('dash.rhythm_empty')}</p>
+        </div>
+      ) : (
+        <div className="mt-5 grid grid-cols-7 gap-1.5" role="img" aria-label={t('dash.rhythm_hint')}>
+          {cells.map((c) => (
+            <div key={c.d} className="aman-heat" title={c.d} style={{ background: bg(c.score), boxShadow: c.score >= 3 ? '0 0 12px rgba(217,70,239,.45)' : undefined }} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
+
+const NextMilestoneCard: React.FC<{ currentDay: number }> = ({ currentDay }) => {
+  const { t } = useLocalization();
+  const targets = [7, 14, 30, 60, 90];
+  const next = targets.find((d) => d >= currentDay);
+  const prev = [...targets].reverse().find((d) => d < currentDay) ?? 0;
+  const pct = next ? Math.min(100, ((currentDay - prev) / Math.max(1, next - prev)) * 100) : 100;
+  return (
+    <section className="aman-glow rounded-[1.75rem] border border-purple-300/15 bg-purple-500/[0.07] p-6 backdrop-blur-2xl">
+      <p className="text-[11px] font-black uppercase tracking-[0.24em] text-purple-200/60">🏆 {t('dash.next_milestone')}</p>
+      <p className="mt-3 text-xl font-black tracking-tight text-white">
+        {!next ? t('dash.milestone_done') : next === currentDay ? t('dash.milestone_today', { day: next }) : t('dash.milestone_in', { count: next - currentDay, day: next })}
+      </p>
+      <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-black/40">
+        <div className="h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-400 transition-all duration-1000" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="mt-3 flex justify-between text-[10px] font-black uppercase tracking-widest text-purple-200/50">
+        <span>{t('dash.day')} {prev || 1}</span><span>{t('dash.day')} {next ?? 90}</span>
+      </div>
+    </section>
+  );
+};
+
 const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const { t, language } = useLocalization();
@@ -256,6 +349,8 @@ const DashboardPage: React.FC = () => {
               </div>
             </section>
 
+            <QuickActions onJournal={() => journalSectionRef.current?.scrollIntoView({ behavior: 'smooth' })} />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8">
               <DashboardSidebar />
               <div className="lg:col-span-6 space-y-8 min-w-0">
@@ -347,6 +442,12 @@ const DashboardPage: React.FC = () => {
                             return journalEntries.some((x) => x.date === d) ? 1 : 0;
                         })}
                     />
+                </div>
+
+                <AffirmationCard />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <NextMilestoneCard currentDay={currentDay} />
+                    <RhythmHeatmap journals={journalEntries} moods={moodHistory} />
                 </div>
 
                 <section ref={journalSectionRef} className="bg-purple-500/[0.09] backdrop-blur-3xl p-10 rounded-[2.5rem] glass-card aman-rise aman-rise-3 shadow-soft border border-purple-300/15">

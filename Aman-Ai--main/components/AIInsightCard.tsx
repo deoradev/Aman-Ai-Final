@@ -97,9 +97,11 @@ const SponsorInsightCard: React.FC<SponsorInsightCardProps> = ({ moods, journalE
             <h2 className="text-lg font-black text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-6">{t('insight.heading')}</h2>
             
             {isLoading ? (
-                 <div className="flex flex-col gap-4">
-                    <div className="h-4 bg-base-200 dark:bg-base-800 rounded-full w-3/4 animate-pulse" />
-                    <div className="h-4 bg-base-200 dark:bg-base-800 rounded-full w-full animate-pulse" />
+                 <div className="flex flex-col gap-4" role="status" aria-label={t('common.loading')}>
+                    <div className="flex items-center gap-3"><span className="aman-orb" aria-hidden="true" /><div className="skeleton h-4 w-1/2" /></div>
+                    <div className="skeleton h-4 w-3/4" />
+                    <div className="skeleton h-4 w-full" />
+                    <div className="skeleton h-4 w-2/3" />
                 </div>
             ) : hasError ? (
                 <div className="text-center py-2">

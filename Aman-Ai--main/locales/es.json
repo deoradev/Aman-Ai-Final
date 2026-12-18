@@ -740,7 +740,20 @@
     "encryption": "Cifrado local activo",
     "mood_week": "Ánimo — últimos 7 días",
     "journal_week": "Diario — últimos 7 días",
-    "growth_points": "{count} puntos de crecimiento"
+    "growth_points": "{count} puntos de crecimiento",
+    "quick_actions": "Acciones rápidas",
+    "qa_talk": "Hablar",
+    "qa_voice": "Voz",
+    "qa_breathe": "Respirar",
+    "qa_journal": "Diario",
+    "rhythm": "Ritmo semanal",
+    "rhythm_hint": "Diario + ánimo, últimas 4 semanas",
+    "rhythm_empty": "Tu jardín descansa: un registro planta la primera semilla.",
+    "next_milestone": "Próximo hito",
+    "milestone_in": "{count} días para el día {day}",
+    "milestone_today": "Día {day}: lo lograste",
+    "milestone_done": "90 días completos. El árbol es tuyo.",
+    "affirmation_today": "Afirmación del día"
   },
   "prog": {
     "free_line": "Gratis · A tu ritmo · Sin juicios",

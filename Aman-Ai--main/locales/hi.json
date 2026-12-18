@@ -740,7 +740,20 @@
     "encryption": "लोकल एन्क्रिप्शन चालू है",
     "mood_week": "मूड — पिछले 7 दिन",
     "journal_week": "जर्नल — पिछले 7 दिन",
-    "growth_points": "{count} वृद्धि अंक"
+    "growth_points": "{count} वृद्धि अंक",
+    "quick_actions": "त्वरित क्रियाएँ",
+    "qa_talk": "बात करें",
+    "qa_voice": "आवाज़",
+    "qa_breathe": "साँस लें",
+    "qa_journal": "डायरी",
+    "rhythm": "साप्ताहिक लय",
+    "rhythm_hint": "डायरी + मूड, पिछले 4 हफ़्ते",
+    "rhythm_empty": "आपका बगीचा आराम कर रहा है — एक चेक-इन पहला बीज बोता है।",
+    "next_milestone": "अगला पड़ाव",
+    "milestone_in": "दिन {day} तक {count} दिन",
+    "milestone_today": "दिन {day} — आप पहुँच गए",
+    "milestone_done": "90 दिन पूरे। यह पेड़ आपका है।",
+    "affirmation_today": "आज का संकल्प"
   },
   "prog": {
     "free_line": "मुफ़्त · अपनी रफ़्तार से · कोई जजमेंट नहीं",

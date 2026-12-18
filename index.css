@@ -155,3 +155,56 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(2
 .aman-btn-accent{background:linear-gradient(120deg,var(--aman-violet),var(--aman-accent) 55%,var(--aman-accent-2));color:#fff;box-shadow:0 14px 34px rgba(192,38,211,.35)}
 .aman-btn-accent:hover{transform:translateY(-2px) scale(1.02)}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .aman-page{animation:none} button,.aman-card{transition:none} }
+
+/* ============================================================
+   Premium polish pass (2026-12-19) — micro-interactions, reveals,
+   chat orb, heatmap, focus + contrast. Reduced-motion safe.
+   ============================================================ */
+/* Scroll reveal (Reveal.tsx adds .aman-in via IntersectionObserver) */
+.aman-reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.aman-reveal.aman-in{opacity:1;transform:none}
+.aman-reveal-d1{transition-delay:.08s}.aman-reveal-d2{transition-delay:.16s}.aman-reveal-d3{transition-delay:.24s}
+/* Gradient headline accent (dashboard violet->pink, AA on dark; deepened on light) */
+.aman-grad-text{background:linear-gradient(100deg,#7c3aed,#c026d3 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .aman-grad-text{background:linear-gradient(100deg,#c4b5fd,#f0abfc 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
+/* Button shine sweep */
+.aman-shine{position:relative;overflow:hidden;isolation:isolate}
+.aman-shine::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.aman-shine:hover::after,.aman-shine:focus-visible::after{transform:translateX(120%)}
+/* Card glow lift (extends .aman-card/.glass-card) */
+.aman-glow{transition:transform .5s var(--aman-spring),box-shadow .5s}
+.aman-glow:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(124,58,237,.22),0 0 0 1px rgba(217,70,239,.18)}
+.dark .aman-glow:hover{box-shadow:0 28px 64px rgba(88,28,135,.55),0 0 34px rgba(217,70,239,.22),inset 0 1px 0 rgba(255,255,255,.09)}
+/* Hero film frame: gradient ring + ambient glow */
+.aman-hero-frame{position:relative;box-shadow:0 34px 80px rgba(88,28,135,.28),0 0 0 1px rgba(217,70,239,.16),0 0 70px rgba(236,72,153,.14)}
+.dark .aman-hero-frame{box-shadow:0 38px 90px rgba(0,0,0,.6),0 0 0 1px rgba(240,171,252,.22),0 0 90px rgba(217,70,239,.28)}
+/* Founder band gradient */
+.aman-founder-band{background:linear-gradient(125deg,#4c1d95,#7c3aed 42%,#c026d3 78%,#db2777)}
+/* Chat: message enter + typing orb */
+@keyframes aman-msg-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.aman-msg{animation:aman-msg-in .45s var(--aman-spring) both}
+@keyframes aman-orb-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(217,70,239,.45),0 0 22px rgba(217,70,239,.5)}50%{transform:scale(1.16);box-shadow:0 0 0 9px rgba(217,70,239,0),0 0 38px rgba(236,72,153,.75)}}
+.aman-orb{width:26px;height:26px;border-radius:9999px;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 42%,#d946ef 82%);animation:aman-orb-breathe 1.6s ease-in-out infinite}
+@keyframes aman-typing-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.aman-typing-dot{width:6px;height:6px;border-radius:9999px;background:#c026d3;animation:aman-typing-dot 1.2s ease-in-out infinite}
+.dark .aman-typing-dot{background:#f0abfc}
+/* Voice waveform glow frame */
+.aman-wave-glow{box-shadow:0 0 0 1px rgba(217,70,239,.2),0 0 46px rgba(124,58,237,.28),inset 0 0 34px rgba(217,70,239,.1)}
+.dark .aman-wave-glow{box-shadow:0 0 0 1px rgba(240,171,252,.24),0 0 64px rgba(217,70,239,.34),inset 0 0 40px rgba(124,58,237,.22)}
+/* Weekly rhythm heatmap cells */
+.aman-heat{aspect-ratio:1;border-radius:.45rem;transition:transform .3s var(--aman-spring)}
+.aman-heat:hover{transform:scale(1.22)}
+/* Empty state garden motif */
+.aman-empty{background:radial-gradient(240px 130px at 50% 88%,rgba(16,185,129,.18),transparent 70%),radial-gradient(200px 110px at 50% 8%,rgba(217,70,239,.12),transparent 70%)}
+/* Accessible focus everywhere (pink ring, visible on light + dark) */
+:focus-visible{outline:3px solid rgba(192,38,211,.75);outline-offset:2px;border-radius:.5rem}
+.dark :focus-visible{outline-color:rgba(240,171,252,.9)}
+/* Dock active icon spring pop */
+@keyframes aman-dock-pop{0%{transform:translateY(0) scale(1)}55%{transform:translateY(-5px) scale(1.24)}100%{transform:translateY(-2px) scale(1.14)}}
+.aman-dock-icon-active{animation:aman-dock-pop .5s var(--aman-spring) both}
+@media (prefers-reduced-motion: reduce){
+  .aman-reveal{opacity:1;transform:none;transition:none}
+  .aman-shine::after{display:none}
+  .aman-msg,.aman-orb,.aman-typing-dot,.aman-dock-icon-active{animation:none}
+  .aman-glow,.aman-heat{transition:none}
+}

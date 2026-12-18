@@ -237,9 +237,18 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
       <div className="flex-grow p-4 overflow-y-auto bg-base-100/50 dark:bg-base-950/50" onClick={() => setIsPersonaMenuOpen(false)}>
         <div className="space-y-4" role="log" aria-live="polite">
           {messages.map((msg, index) => (
-            <div key={index} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+            <div key={index} className={`aman-msg flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] px-4 py-2 rounded-2xl ${msg.role === 'user' ? 'bg-base-800 dark:bg-base-700 text-white rounded-br-none shadow-sm' : 'bg-white dark:bg-base-800 text-base-800 dark:text-base-100 border border-base-200 dark:border-base-700 rounded-bl-none shadow-sm'}`}>
-                  <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+                  {msg.role === 'model' && !msg.text && isLoading ? (
+                    <span className="flex items-center gap-2.5 py-1" role="status" aria-label={t('common.loading')}>
+                      <span className="aman-orb" aria-hidden="true" />
+                      <span className="flex gap-1" aria-hidden="true">
+                        <span className="aman-typing-dot" /><span className="aman-typing-dot" style={{animationDelay:'.15s'}} /><span className="aman-typing-dot" style={{animationDelay:'.3s'}} />
+                      </span>
+                    </span>
+                  ) : (
+                    <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+                  )}
                   {msg.isError && index === messages.length - 1 && !isLoading && (
                     <button
                       onClick={() => {
@@ -269,7 +278,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ proactiveMessage, personaId, onPerson
       <div className="p-4 bg-white/80 dark:bg-base-900/80 border-t border-base-200 dark:border-base-800">
         <div className="flex items-center space-x-2">
           <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleSend()} placeholder={t('chatbot.placeholder')} disabled={isLoading || !isOnline} className="flex-grow px-4 py-2 bg-base-100 dark:bg-base-800 border border-base-300 dark:border-base-700 text-base-800 dark:text-base-100 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500" />
-          <button onClick={() => handleSend()} disabled={isLoading || !input.trim() || !isOnline} className="bg-primary-600 dark:bg-primary-500 text-white p-3 rounded-full hover:bg-primary-700 dark:hover:bg-primary-600 transition-colors shadow-md disabled:bg-base-300 dark:disabled:bg-base-800"><svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg></button>
+          <button onClick={() => handleSend()} disabled={isLoading || !input.trim() || !isOnline} className="aman-shine aman-btn-accent text-white p-3 rounded-full hover:bg-primary-700 dark:hover:bg-primary-600 transition-colors shadow-md disabled:bg-base-300 dark:disabled:bg-base-800"><svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg></button>
         </div>
       </div>
       <style>{`

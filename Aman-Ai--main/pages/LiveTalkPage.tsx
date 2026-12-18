@@ -316,7 +316,7 @@ const LiveTalkPage: React.FC = () => {
             <h1 className="text-4xl font-extrabold text-primary-600 dark:text-primary-400">{t('live_talk.title')}</h1>
             <p className="mt-3 text-lg text-base-600 dark:text-base-300">{t('live_talk.subtitle')}</p>
           </div>
-          <div className="aman-card rounded-2xl shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
+          <div className="aman-card aman-wave-glow rounded-[1.75rem] shadow-soft overflow-hidden border border-base-200 dark:border-base-700">
             <div className="p-6 text-center">
                 <VoiceVisualizer audioData={audioData} isUserSpeaking={isUserSpeaking} isAISpeaking={isAISpeaking} />
                 <div className="mt-4">
@@ -361,7 +361,7 @@ const LiveTalkPage: React.FC = () => {
                 )}
                 <div className="mt-6">
                     {!isSessionActive ? (
-                        <button onClick={handleStart} disabled={!isOnline} className="bg-primary-500 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-primary-600 transition-transform hover:scale-105 shadow-soft-lg disabled:bg-base-400 animate-pulse-slow">
+                        <button onClick={handleStart} disabled={!isOnline} className="aman-shine aman-btn-accent font-bold py-3 px-8 rounded-full text-lg transition-transform hover:scale-105 shadow-soft-lg disabled:bg-base-400 animate-pulse-slow">
                             {t('live_talk.start_button')}
                         </button>
                     ) : (

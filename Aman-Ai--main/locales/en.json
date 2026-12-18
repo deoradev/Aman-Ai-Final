@@ -740,7 +740,20 @@
     "encryption": "End-to-End Local Encryption Active",
     "mood_week": "Mood — last 7 days",
     "journal_week": "Journal — last 7 days",
-    "growth_points": "{count} growth points"
+    "growth_points": "{count} growth points",
+    "quick_actions": "Quick actions",
+    "qa_talk": "Talk",
+    "qa_voice": "Voice",
+    "qa_breathe": "Breathe",
+    "qa_journal": "Journal",
+    "rhythm": "Weekly rhythm",
+    "rhythm_hint": "Journal + mood, last 4 weeks",
+    "rhythm_empty": "Your garden is resting — one check-in plants the first seed.",
+    "next_milestone": "Next milestone",
+    "milestone_in": "{count} days to Day {day}",
+    "milestone_today": "Day {day} — you made it",
+    "milestone_done": "90 days complete. The tree is yours.",
+    "affirmation_today": "Affirmation of the day"
   },
   "prog": {
     "free_line": "Free · Self-paced · No judgment",

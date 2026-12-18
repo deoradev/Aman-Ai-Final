@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 import Onboarding from '../components/Onboarding';
 import SEOMeta from '../components/SEOMeta';
 import Logo from '../components/Logo';
+import Reveal from '../components/Reveal';
 
 // Media constants — swap these URLs for preview/production hosting as needed.
 import { HERO_VIDEO, HERO_VIDEO_MOBILE, ORB_VIDEO } from '../videoAssets';
@@ -26,7 +27,7 @@ const SecurityBadge: React.FC = () => { const { t } = useLocalization(); return 
 const HowItWorksSection: React.FC = () => {
     const { t } = useLocalization();
     return (
-        <section className="py-24 bg-base-50 dark:bg-base-950 relative overflow-hidden transition-colors duration-500">
+        <section className="py-24  relative overflow-hidden transition-colors duration-500">
              {/* Decorative Background Blob */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary-100/20 dark:bg-primary-900/10 rounded-full blur-[100px] -z-10"></div>
 
@@ -37,7 +38,7 @@ const HowItWorksSection: React.FC = () => {
                     </span>
                     <h2 className="text-4xl md:text-6xl font-black text-base-900 dark:text-white mt-8 tracking-tighter">
                         {t('home2.holistic1')} <br/>
-                        <span className="text-primary-500">{t('home2.holistic2')}</span>
+                        <span className="aman-grad-text">{t('home2.holistic2')}</span>
                     </h2>
                 </div>
 
@@ -83,7 +84,7 @@ const HowItWorksSection: React.FC = () => {
 };
 
 const FounderQuoteSection: React.FC = () => { const { t } = useLocalization(); return (
-    <section className="bg-primary-500 text-white py-24 px-6 relative overflow-hidden">
+    <section className="aman-founder-band text-white py-24 px-6 relative overflow-hidden">
         <div className="container mx-auto max-w-4xl text-center relative z-10">
             <p className="text-xs font-black uppercase tracking-[0.4em] mb-12 text-primary-100 opacity-90 animate-on-scroll">
                 {t('home2.spark')}
@@ -117,11 +118,11 @@ const ComparisonSection: React.FC = () => {
     );
 
     return (
-        <section className="py-24 bg-base-50 dark:bg-base-950 px-4 transition-colors duration-500">
+        <section className="py-24  px-4 transition-colors duration-500">
             <div className="container mx-auto max-w-2xl text-center">
                 <p className="text-primary-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4">{t('home2.better_kicker')}</p>
                 <h2 className="text-4xl md:text-6xl font-black mb-16 tracking-tighter text-base-900 dark:text-white leading-[0.9]">
-                    {t('home2.better1')} <br /><span className="text-primary-500">{t('home2.better2')}</span>
+                    {t('home2.better1')} <br /><span className="aman-grad-text">{t('home2.better2')}</span>
                 </h2>
                 
                 <div className="bg-base-50 dark:bg-base-900 border border-base-200 dark:border-base-800 rounded-[2.5rem] shadow-soft-xl overflow-hidden">
@@ -196,7 +197,7 @@ const HomePage: React.FC = () => {
     <>
     {showOnboarding && <Onboarding onClose={() => setShowOnboarding(false)} />}
     <SEOMeta title={t('seo.home.title')} description={t('seo.home.description')} />
-    <div className="bg-base-50 dark:bg-base-950 transition-colors duration-500">
+    <div className="transition-colors duration-500">
         {/* Hero Section */}
         <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-20">
             {/* Background Atmosphere */}
@@ -209,7 +210,7 @@ const HomePage: React.FC = () => {
                 <SecurityBadge />
 
                 <h1 className="text-6xl md:text-[8rem] font-black tracking-tighter leading-[0.85] text-base-900 dark:text-white mb-8 animate-fade-in-up">
-                    <span className="text-primary-500">{t('home2.healing')}</span> <br /> 
+                    <span className="aman-grad-text">{t('home2.healing')}</span> <br /> 
                     {t('home2.starts')}
                 </h1>
                 
@@ -218,7 +219,7 @@ const HomePage: React.FC = () => {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-in-up animation-delay-500 w-full sm:w-auto">
-                    <NavLink to="/dashboard" className="w-full sm:w-auto bg-primary-500 text-white font-black py-5 px-12 rounded-[2rem] text-xl hover:scale-105 transition-all shadow-2xl shadow-primary-500/30 uppercase tracking-widest active:scale-95">
+                    <NavLink to="/dashboard" className="w-full sm:w-auto aman-shine aman-btn-accent font-black py-5 px-12 rounded-[2rem] text-xl hover:scale-105 transition-all shadow-2xl shadow-primary-500/30 uppercase tracking-widest active:scale-95">
                         {t('home.hero.button')}
                     </NavLink>
                     <NavLink to="/about" className="w-full sm:w-auto bg-base-100 dark:bg-base-800 text-base-900 dark:text-base-100 border border-base-200 dark:border-base-700 font-black py-5 px-12 rounded-[2rem] text-xl hover:bg-base-200 dark:hover:bg-base-700 transition-all uppercase tracking-widest active:scale-95">
@@ -227,7 +228,7 @@ const HomePage: React.FC = () => {
                 </div>
 
                 <div className="relative mt-16 mb-14 w-full max-w-4xl aman-rise aman-rise-3">
-                    <div className="glass glass-card overflow-hidden p-2">
+                    <div className="glass glass-card aman-hero-frame overflow-hidden p-2">
                         <div className="relative w-full aspect-video rounded-[1.4rem] overflow-hidden bg-gradient-to-br from-amber-200 via-orange-100 to-emerald-100">
                             <img src={HERO_POSTER} alt={t('home_extra.alt_hero')} className="absolute inset-0 w-full h-full object-cover" />
                             <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline poster={HERO_POSTER} onError={(e)=>{(e.target as HTMLVideoElement).style.display='none'}} aria-label={t('home_extra.alt_hero')}>
@@ -245,7 +246,7 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* 2 AM story */}
-        <section className="px-4 pb-4 bg-base-50 dark:bg-base-950">
+        <Reveal><section className="px-4 pb-4">
             <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden grid md:grid-cols-2">
                 <img src={PHOTO_NIGHT} alt={t('home_extra.alt_night')} loading="lazy" className="w-full h-72 md:h-full object-cover bg-gradient-to-br from-slate-800 to-amber-900" />
                 <figcaption className="p-10 md:p-14 flex flex-col justify-center">
@@ -254,38 +255,38 @@ const HomePage: React.FC = () => {
                     <p className="text-lg text-base-600 dark:text-base-400 font-medium leading-relaxed">{t('home2.night_p')}</p>
                 </figcaption>
             </figure>
-        </section>
+        </section></Reveal>
 
-        <HowItWorksSection />
+        <Reveal><HowItWorksSection /></Reveal>
 
-        <ComparisonSection />
+        <Reveal><ComparisonSection /></Reveal>
 
-        <section className="px-4 pb-24 bg-base-50 dark:bg-base-950">
+        <section className="px-4 pb-24 ">
             <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden grid md:grid-cols-2">
                 <figcaption className="p-10 md:p-14 flex flex-col justify-center order-2 md:order-1">
                     <p className="text-primary-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4">{t('home2.human_kicker')}</p>
                     <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-base-900 dark:text-white mb-5 leading-[0.95]">{t('home2.human_h')}</h2>
                     <p className="text-lg text-base-600 dark:text-base-400 font-medium leading-relaxed">{t('home2.human_p')}</p>
-                    <NavLink to="/support" className="mt-8 inline-block w-fit bg-primary-500 text-white font-black py-4 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">{t('home2.get_support')}</NavLink>
+                    <NavLink to="/support" className="mt-8 inline-block w-fit aman-shine aman-btn-accent font-black py-4 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">{t('home2.get_support')}</NavLink>
                 </figcaption>
                 <img src={PHOTO_COUNSELLOR} alt={t('home_extra.alt_counsellor')} loading="lazy" className="w-full h-72 md:h-full object-cover order-1 md:order-2 bg-gradient-to-br from-amber-100 to-emerald-100" />
             </figure>
         </section>
 
-        <FounderQuoteSection />
+        <Reveal><FounderQuoteSection /></Reveal>
 
         {/* Feature Bento Grid (Simplified) */}
-        <section className="py-24 px-4 bg-base-50 dark:bg-base-950 transition-colors duration-500">
+        <section className="py-24 px-4  transition-colors duration-500">
             <div className="container mx-auto max-w-6xl">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="glass glass-card p-10 flex flex-col justify-between min-h-[300px] group">
+                    <div className="glass glass-card aman-glow p-10 flex flex-col justify-between min-h-[300px] group">
                         <div className="w-16 h-16 bg-primary-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">💬</div>
                         <div>
                             <h3 className="text-3xl font-black tracking-tight mb-4 text-base-900 dark:text-white">{t('home2.companion_t')}</h3>
                             <p className="text-lg text-base-600 dark:text-base-400 font-medium">{t('home2.companion_d')}</p>
                         </div>
                     </div>
-                    <div className="glass glass-card text-base-900 dark:text-base-100 p-10 flex flex-col justify-between min-h-[300px] relative overflow-hidden group">
+                    <div className="glass glass-card aman-glow text-base-900 dark:text-base-100 p-10 flex flex-col justify-between min-h-[300px] relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:opacity-20 transition-opacity">
                             <Logo size="large" />
                         </div>
@@ -299,7 +300,7 @@ const HomePage: React.FC = () => {
             </div>
         </section>
 
-        <section className="px-4 bg-base-50 dark:bg-base-950">
+        <section className="px-4 ">
             <figure className="container mx-auto max-w-6xl glass glass-card overflow-hidden relative">
                 <img src={PHOTO_SUNRISE} alt={t('home_extra.alt_sunrise')} loading="lazy" className="w-full h-[420px] object-cover bg-gradient-to-br from-amber-200 to-orange-100" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-black/55 to-transparent">
@@ -309,7 +310,7 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* Final CTA */}
-        <section className="py-32 text-center px-4 bg-base-50 dark:bg-base-950 transition-colors duration-500">
+        <section className="py-32 text-center px-4  transition-colors duration-500">
              <div className="max-w-4xl mx-auto">
                 <h2 className="text-5xl md:text-7xl font-black text-base-900 dark:text-white tracking-tighter mb-8 leading-[0.9]">
                     {t('home2.ready')}
@@ -317,7 +318,7 @@ const HomePage: React.FC = () => {
                 <p className="text-base-600 dark:text-base-400 text-xl font-medium mb-12 max-w-xl mx-auto">
                     {t('home2.ready_p')}
                 </p>
-                <NavLink to="/programs" className="inline-block bg-primary-500 text-white font-black py-6 px-16 rounded-[2.5rem] text-2xl hover:scale-105 transition-all shadow-2xl uppercase tracking-widest active:scale-95 shadow-primary-500/30">
+                <NavLink to="/programs" className="inline-block aman-shine aman-btn-accent font-black py-6 px-16 rounded-[2.5rem] text-2xl hover:scale-105 transition-all shadow-2xl uppercase tracking-widest active:scale-95 shadow-primary-500/30">
                     {t('home2.claim')}
                 </NavLink>
             </div>
