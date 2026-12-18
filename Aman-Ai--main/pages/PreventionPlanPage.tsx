@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { LiveServerMessage, Modality, Type, FunctionDeclaration } from '@google/genai';
 import { ai } from '../services/geminiService';
 import { buildPreventionPlanSystemInstruction, createBlob, decode, decodeAudioData } from '../utils';
+import { safeParse } from '../safeParse';
 import { PreventionPlan } from '../types';
 import SEOMeta from '../components/SEOMeta';
 import TranscriptionBubble from '../components/TranscriptionBubble';
@@ -83,7 +84,7 @@ const PreventionPlanPage: React.FC = () => {
     useEffect(() => {
         const storedPlan = localStorage.getItem(getScopedKey('prevention-plan'));
         if (storedPlan) {
-            setPlan(JSON.parse(storedPlan));
+            setPlan(safeParse(storedPlan, null));
         }
     }, [getScopedKey]);
 

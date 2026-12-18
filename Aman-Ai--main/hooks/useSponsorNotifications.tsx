@@ -3,6 +3,7 @@ import { useAuth } from './useAuth';
 import { usePushNotifications } from './usePushNotifications';
 import { generateNotificationMessage } from '../services/geminiService';
 import { getUserContext } from '../utils';
+import { safeParse } from '../safeParse';
 import { JournalEntry } from '../types';
 
 const NOTIFICATION_COOLDOWN_HOURS = 8;
@@ -44,7 +45,7 @@ export const useSponsorNotifications = () => {
                 notificationType = 'morning';
                 localStorage.setItem(getScopedKey(lastMorningKey), 'true');
             } else if (hour >= EVENING_HOUR && hour < 23 && !localStorage.getItem(getScopedKey(lastNudgeKey))) {
-                const journals: JournalEntry[] = JSON.parse(localStorage.getItem(getScopedKey('journal-entries')) || '[]');
+                const journals: JournalEntry[] = safeParse(localStorage.getItem(getScopedKey('journal-entries')), []);
                 const todayStr = now.toISOString().split('T')[0];
                 const hasJournaledToday = journals.some(j => j.date === todayStr);
                 if (!hasJournaledToday) {

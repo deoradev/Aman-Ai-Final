@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { safeParse } from '../safeParse';
 import { useLocalization } from '../hooks/useLocalization';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { useAuth } from '../hooks/useAuth';
@@ -262,7 +263,7 @@ const FeedbackScreen: React.FC<{ onRestart: () => void }> = ({ onRestart }) => {
 
     useEffect(() => {
         const fetchFeedback = async () => {
-            const transcript: ChatMessage[] = JSON.parse(sessionStorage.getItem('temp-transcript') || '[]');
+            const transcript: ChatMessage[] = safeParse(sessionStorage.getItem('temp-transcript'), []);
             const scenarioTitle = sessionStorage.getItem('temp-scenario') || '';
             const personaName = sessionStorage.getItem('temp-persona') || '';
             

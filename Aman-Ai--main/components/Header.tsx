@@ -7,6 +7,7 @@ import { useTheme } from '../hooks/useTheme';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { ALL_LANGUAGES } from '../constants';
 import { getUserName, calculateJournalStreak } from '../utils';
+import { safeParse } from '../safeParse';
 import { JournalEntry } from '../types';
 import LanguageModal from './LanguageModal';
 
@@ -71,6 +72,38 @@ const Dropdown: React.FC<{ item: NavItem }> = ({ item }) => {
     )
 }
 
+/** Shield theme toggle: yellow shield by day, green shield by night (original Aman palette). */
+const ShieldThemeToggle: React.FC<{ theme: string; onToggle: () => void; className?: string }> = ({ theme, onToggle, className = '' }) => {
+  const dark = theme !== 'light';
+  return (
+    <button
+      onClick={onToggle}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`glass rounded-2xl p-2 cursor-pointer active:scale-90 hover:scale-105 ${className}`}
+      style={{ transition: 'transform .45s cubic-bezier(0.22,1.2,0.36,1), background .6s ease, box-shadow .6s ease' }}
+    >
+      <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true"
+        style={{ transition: 'transform .6s cubic-bezier(0.22,1.2,0.36,1), filter .6s ease', transform: dark ? 'rotate(-8deg) scale(1.04)' : 'rotate(0deg) scale(1)', filter: dark ? 'drop-shadow(0 2px 8px rgba(16,185,129,.55))' : 'drop-shadow(0 2px 8px rgba(245,158,11,.55))' }}>
+        <defs>
+          <linearGradient id="aman-shield-day" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fde68a" /><stop offset="55%" stopColor="#f59e0b" /><stop offset="100%" stopColor="#d97706" />
+          </linearGradient>
+          <linearGradient id="aman-shield-night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#6ee7b7" /><stop offset="55%" stopColor="#10b981" /><stop offset="100%" stopColor="#047857" />
+          </linearGradient>
+        </defs>
+        <path d="M12 2.2 4.5 5v6.2c0 4.9 3.2 8.4 7.5 10.6 4.3-2.2 7.5-5.7 7.5-10.6V5L12 2.2z"
+          fill={dark ? 'url(#aman-shield-night)' : 'url(#aman-shield-day)'}
+          stroke="rgba(255,255,255,.75)" strokeWidth="1.1" style={{ transition: 'fill .6s ease' }} />
+        {dark
+          ? <path d="M15.6 8.2a3.4 3.4 0 1 0 1.5 4.6 4.1 4.1 0 0 1-1.5-4.6z" fill="#ecfdf5" />
+          : <circle cx="12" cy="10.6" r="2.7" fill="#fffbeb" />}
+      </svg>
+    </button>
+  );
+};
+
 const Header: React.FC = () => {
   const { t, isTranslating, language, setLanguage } = useLocalization();
   const { currentUser, getScopedKey } = useAuth();
@@ -123,7 +156,7 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     if (currentUser) {
-        const journals: JournalEntry[] = JSON.parse(localStorage.getItem(getScopedKey('journal-entries')) || '[]');
+        const journals: JournalEntry[] = safeParse(localStorage.getItem(getScopedKey('journal-entries')), []);
         setStreak(calculateJournalStreak(journals));
     }
   }, [currentUser, getScopedKey]);
@@ -295,13 +328,7 @@ const Header: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{currentUser ? getUserName(currentUser) : t('nav.login')}</span>
             </NavLink>
             
-            <button onClick={toggleTheme} className="p-2.5 rounded-2xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 hover:text-primary-500 transition-all border border-base-200 dark:border-base-700 active:scale-90 shadow-sm cursor-pointer">
-              {theme === 'light' ? (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-              ) : (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-              )}
-            </button>
+            <ShieldThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
 
           <div className="lg:hidden flex items-center gap-3">
@@ -315,10 +342,8 @@ const Header: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest">{currentLangObject.code}</span>
              </button>
 
-             <button onClick={toggleTheme} className="p-2 rounded-xl bg-base-100 dark:bg-base-800 text-base-600 dark:text-base-400 cursor-pointer">
-                {theme === 'light' ? <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" /></svg> : <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 14.464A1 1 0 106.465 13.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm-1.414-2.12a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z" clipRule="evenodd" /></svg>}
-             </button>
-             <button onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white cursor-pointer">
+             <ShieldThemeToggle theme={theme} onToggle={toggleTheme} />
+             <button aria-label="Open menu" onClick={() => setMobileMenuOpen(true)} className="p-2 text-base-950 dark:text-white cursor-pointer">
                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
              </button>
           </div>

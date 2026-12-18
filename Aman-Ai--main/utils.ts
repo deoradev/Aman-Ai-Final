@@ -3,6 +3,8 @@ import { JournalEntry, Program, Persona, Milestone, MoodEntry, Goal, ChatMessage
 import { type Blob as GenAIBlob } from '@google/genai';
 import { PERSONAS } from './constants';
 import { summarizeRecentJournals, summarizeChatHistory } from './services/geminiService';
+import { safeParse } from './safeParse';
+export { safeParse } from './safeParse';
 
 export const safeLocalStorage = {
   getItem: (key: string): string | null => {
@@ -37,6 +39,8 @@ export const safeLocalStorage = {
     }
   }
 };
+
+
 
 export function urlBase64ToUint8Array(base64String: string) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);
@@ -122,7 +126,7 @@ export const getUserContext = (): UserContext | null => {
         return { program: 'Getting started', day: 1, language, personaId, age: storedAge ? parseInt(storedAge, 10) : null, gender: storedGender || null };
     }
     try {
-        const program: Program = JSON.parse(storedProgram);
+        const program: Program = safeParse(storedProgram, null as unknown as Program);
         const startDate = new Date(enrollmentDate);
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - startDate.getTime());

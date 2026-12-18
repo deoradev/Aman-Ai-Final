@@ -1,5 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense, useCallback } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
 import { LocalizationProvider, useLocalization } from './hooks/useLocalization';
 import { AuthProvider } from './hooks/useAuth';
 import { ThemeProvider } from './hooks/useTheme';
@@ -62,12 +62,25 @@ const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 };
 
 const PageLoader: React.FC = () => (
-  <div className="flex-grow flex items-center justify-center min-h-[calc(100vh-8rem)]">
-    <div className="relative">
-      <div className="w-12 h-12 border-4 border-primary-100 border-t-primary-500 rounded-full animate-spin"></div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></div>
+  <div className="flex-grow w-full max-w-4xl mx-auto px-4 py-10 space-y-5" role="status" aria-label="Loading">
+    <div className="skeleton h-10 w-2/3" />
+    <div className="skeleton h-44 w-full" />
+    <div className="grid grid-cols-2 gap-5"><div className="skeleton h-32" /><div className="skeleton h-32" /></div>
+    <div className="skeleton h-24 w-full" />
+  </div>
+);
+
+const NotFoundPage: React.FC = () => (
+  <div className="flex-grow flex items-center justify-center px-4 py-24 text-center">
+    <div className="glass glass-card max-w-md w-full p-10 aman-rise">
+      <div className="w-20 h-20 mx-auto mb-6 rounded-full" style={{background:'radial-gradient(circle at 35% 30%,#ffe9b8,#f59e0b 55%,#0f766e 110%)'}} aria-hidden="true" />
+      <h1 className="text-3xl font-black tracking-tight text-base-900 dark:text-white mb-3">This page wandered off.</h1>
+      <p className="text-base-600 dark:text-base-400 font-medium mb-8">No worries — Aman is still here. Head back, or talk for a while.</p>
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <NavLink to="/" className="bg-primary-500 text-white font-black py-3.5 px-8 rounded-full hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-primary-500/30">Go Home</NavLink>
+        <NavLink to="/talk" className="glass font-black py-3.5 px-8 rounded-full text-base-900 dark:text-white hover:scale-105 active:scale-95 transition-transform">Talk to Aman</NavLink>
       </div>
+      <p className="mt-8 text-sm text-base-500">Need help now? Call <a className="font-bold underline" href="tel:112">112</a> or Tele-MANAS <a className="font-bold underline" href="tel:14416">14416</a>.</p>
     </div>
   </div>
 );
@@ -75,7 +88,7 @@ const PageLoader: React.FC = () => (
 const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
     <button
         onClick={onClick}
-        className="fixed bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg flex items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
+        className="fixed bottom-24 lg:bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg flex items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
         aria-label="Crisis Support"
     >
         <span className="font-black text-xl group-hover:animate-bounce">SOS</span>
@@ -157,6 +170,7 @@ const AppContent: React.FC = () => {
             <Route path="/cookie-policy" element={<PageWrapper><CookiePolicyPage /></PageWrapper>} />
             <Route path="/policies" element={<PageWrapper><PoliciesPage /></PageWrapper>} />
             <Route path="/offline" element={<PageWrapper><OfflinePage /></PageWrapper>} />
+            <Route path="*" element={<PageWrapper><NotFoundPage /></PageWrapper>} />
           </Routes>
         </Suspense>
       </main>

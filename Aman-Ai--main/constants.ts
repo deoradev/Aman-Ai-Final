@@ -130,12 +130,12 @@ export const ALL_LANGUAGES: { code: string; name: string }[] = [
 ];
 
 export const RESOURCES: Resource[] = [
-    { id: 1, type: 'Article', title: 'Understanding Your Triggers', description: 'Learn to identify the people, places, and feelings that lead to cravings.', link: '#'},
-    { id: 2, type: 'Exercise', title: '5-Minute Mindfulness Meditation', description: 'A simple exercise to ground yourself when you feel overwhelmed or anxious.', link: '#'},
-    { id: 3, type: 'Guide', title: 'Building a Support Network', description: 'Steps to find and cultivate healthy relationships that support your recovery.', link: '#'},
-    { id: 4, type: 'Article', title: 'The Science of Addiction', description: 'Understand how addiction affects your brain and why recovery is a journey.', link: '#'},
-    { id: 5, type: 'Exercise', title: 'The Gratitude Journal', description: 'A daily practice to shift your focus towards positivity and what you\'re thankful for.', link: '#'},
-    { id: 6, type: 'Guide', title: 'Navigating Relapse', description: 'A compassionate guide to help you get back on track if you face a setback.', link: '#'},
+    { id: 1, type: 'Article', title: 'Understanding Your Triggers', description: 'Learn to identify the people, places, and feelings that lead to cravings.', link: '/prevention-plan'},
+    { id: 2, type: 'Exercise', title: '5-Minute Mindfulness Meditation', description: 'A simple exercise to ground yourself when you feel overwhelmed or anxious.', link: '/toolkit'},
+    { id: 3, type: 'Guide', title: 'Building a Support Network', description: 'Steps to find and cultivate healthy relationships that support your recovery.', link: '/sober-circle'},
+    { id: 4, type: 'Article', title: 'The Science of Addiction', description: 'Understand how addiction affects your brain and why recovery is a journey.', link: '/our-approach'},
+    { id: 5, type: 'Exercise', title: 'The Gratitude Journal', description: 'A daily practice to shift your focus towards positivity and what you\'re thankful for.', link: '/today'},
+    { id: 6, type: 'Guide', title: 'Navigating Relapse', description: 'A compassionate guide to help you get back on track if you face a setback.', link: '/journey'},
 ];
 
 export const PERSONAS: Persona[] = [
@@ -245,43 +245,191 @@ export const CONVERSATION_SCENARIOS: ConversationPracticeScenario[] = [
     }
 ];
 
+const mindfulnessMasteryTasks: string[] = [
+  "Practice 5 minutes of slow breathing. Notice the breath without judging it.",
+  "Eat one meal or snack slowly, noticing taste, texture and temperature.",
+  "Take a 10-minute walk and name five things you can see, four you can hear.",
+  "Do a 5-minute body scan from head to toes, relaxing each area as you go.",
+  "Sit quietly for 3 minutes and label each thought as 'thinking', then return to the breath.",
+  "Drink a glass of water slowly, noticing every sip.",
+  "Stretch gently for 5 minutes, paying attention to each movement.",
+  "Listen to one song fully, without doing anything else.",
+  "Write down three sensations you notice in your body right now.",
+  "Practice box breathing: inhale 4, hold 4, exhale 4, hold 4, for 2 minutes.",
+  "Step outside and notice the sky, air and sounds for 3 minutes.",
+  "Do one routine task (washing, cleaning) with full attention to each step.",
+  "Notice an urge or craving, name it, and watch it rise and fall for 5 minutes without acting.",
+  "Practice gratitude: name three small things from today, slowly.",
+  "Hold something warm (tea, coffee) and focus only on its warmth and smell.",
+  "Count your breaths to 20; if you lose count, gently start again.",
+  "Notice your posture and adjust it kindly; check in three times today.",
+  "Spend 5 minutes in nature or near a plant, observing details.",
+  "Write a short note to yourself about how you feel right now, without editing.",
+  "Practice listening: in one conversation, only listen, do not plan replies.",
+  "Do a 5-minute guided relaxation or imagine a calm place in detail.",
+  "Notice sounds around you for 2 minutes, near and far, without naming them good or bad.",
+  "Take three slow breaths before each meal today.",
+  "Observe your hands while doing a task; notice movement and touch.",
+  "Name your current emotion in one word, three times during the day.",
+  "Walk slowly for 5 minutes, feeling each step touch the ground.",
+  "Look at a familiar object as if seeing it for the first time, for 2 minutes.",
+  "Practice self-compassion: say one kind sentence to yourself, out loud if you can.",
+  "End the day with 3 minutes of quiet breathing before sleep.",
+  "Review the month: write what mindfulness practice helped you most, and why."
+];
 const mindfulnessMasteryChallenges: DailyChallenge[] = Array.from({ length: 90 }, (_, i) => {
     const day = i + 1;
+    const cycle = Math.floor(i / 30); // 0 learn, 1 deepen, 2 sustain
+    const base = mindfulnessMasteryTasks[i % 30];
+    const task = cycle === 0 ? base
+        : cycle === 1 ? `${base} This time, notice what feels different from last month.`
+        : `${base} Afterwards, write one line you could share to encourage someone starting out.`;
     return {
         day,
-        title: `Mindful Moment`,
-        description: `Day ${day} focuses on integrating mindfulness into your daily routine to manage stress and cravings.`,
-        task: `Practice a 5-minute breathing meditation. Focus on the sensation of your breath without judgment. Notice how you feel before and after.`
+        title: `Mindful Moment — Day ${day}`,
+        description: `Integrating mindfulness into your daily routine to manage stress and cravings.`,
+        task
     };
 });
 
+const cbtFoundationsTasks: string[] = [
+  "Write one automatic negative thought from today and a more balanced alternative.",
+  "List evidence for and against one worrying thought.",
+  "Name the emotion behind a difficult moment today; rate its intensity 1-10.",
+  "Catch one 'all-or-nothing' thought and rewrite it in shades of grey.",
+  "Write what you would say to a friend who had your exact thought today.",
+  "Identify one trigger today and the thought that followed it.",
+  "Track one craving: situation, thought, feeling, action. No judgment.",
+  "Challenge one 'should' statement; rewrite it as a preference.",
+  "Write three facts about today that went okay, however small.",
+  "Notice mind-reading ('they think I'm...'); write two other explanations.",
+  "Break one avoided task into the smallest first step and do only that.",
+  "Write a coping statement you can use when a craving comes.",
+  "List your personal warning signs and one action for each.",
+  "Reframe one setback as information: what did it teach you?",
+  "Schedule one pleasant, substance-free activity for tomorrow.",
+  "Identify one core belief ('I am...') and one piece of evidence against it.",
+  "Write the pros and cons of an old habit, honestly, both columns.",
+  "Practice problem-solving: define one problem, list options, pick one small step.",
+  "Notice catastrophising; write the most likely outcome instead of the worst.",
+  "Record one moment you handled better than you would have before.",
+  "Write a letter to your future self about why you are doing this.",
+  "Identify one thought that fuels urges and prepare a reply to it in advance.",
+  "Rate your confidence to stay on track today 1-10; write what raises it by one point.",
+  "List people, places and routines that support your recovery; plan one contact.",
+  "Write down one fear and a gentle, safe way to test it this week.",
+  "Review a past difficult day you got through; note what helped.",
+  "Make a simple if-then plan: 'If craving comes at night, then I will...'",
+  "Write three values that matter to you and one action matching each.",
+  "Notice one positive change in your thinking this month; write it down.",
+  "Review the month: which thought tools helped most? Keep those close."
+];
 const cbtFoundationsChallenges: DailyChallenge[] = Array.from({ length: 90 }, (_, i) => {
     const day = i + 1;
+    const cycle = Math.floor(i / 30); // 0 learn, 1 deepen, 2 sustain
+    const base = cbtFoundationsTasks[i % 30];
+    const task = cycle === 0 ? base
+        : cycle === 1 ? `${base} This time, notice what feels different from last month.`
+        : `${base} Afterwards, write one line you could share to encourage someone starting out.`;
     return {
         day,
-        title: `Thought Reframing`,
-        description: `On day ${day}, you'll learn to identify and challenge negative thought patterns using CBT techniques.`,
-        task: `Identify one automatic negative thought you had today. Write it down, and then write a more balanced, alternative thought.`
+        title: `Thought Reframing — Day ${day}`,
+        description: `Identifying and challenging negative thought patterns using CBT techniques.`,
+        task
     };
 });
 
+const connectionPathwaysTasks: string[] = [
+  "Message one supportive person just to check in, no agenda.",
+  "Thank someone who has helped you, specifically and sincerely.",
+  "Share one honest feeling with a trusted person today.",
+  "Ask someone how they are — and really listen to the answer.",
+  "Write a list of people you can call on a hard day; keep it visible.",
+  "Apologise for one small thing you have been meaning to, if it is safe to do so.",
+  "Spend 15 minutes with family or a friend, phone away.",
+  "Offer help to someone in a small, concrete way.",
+  "Join or look up one support meeting or community group near you.",
+  "Tell one person about a goal you are working on.",
+  "Practice saying no kindly to one thing that does not serve your recovery.",
+  "Write an unsent letter expressing something you have held back.",
+  "Reconnect with one person from a healthier chapter of your life.",
+  "Ask a trusted person what they notice has changed in you.",
+  "Share a meal with someone instead of eating alone.",
+  "Compliment someone genuinely today.",
+  "Set one clear boundary and communicate it calmly.",
+  "Listen to someone's story without interrupting for 5 minutes.",
+  "Plan a substance-free outing with a friend or family member.",
+  "Write down what a good support person looks like for you.",
+  "Reach out before you need help — a practice check-in call.",
+  "Forgive one small grudge, for your own peace; write about it.",
+  "Ask for help with one small thing instead of carrying it alone.",
+  "Share one win from your recovery with someone who will celebrate it.",
+  "Learn one new thing about a person close to you by asking questions.",
+  "Remove or mute one contact or group that pulls you toward old habits.",
+  "Write a thank-you note to your future support circle.",
+  "Have one conversation without mentioning problems — just enjoy company.",
+  "Tell your counsellor or a trusted person one thing you usually hide.",
+  "Review the month: who strengthened you? Plan how to stay connected."
+];
 const connectionPathwaysChallenges: DailyChallenge[] = Array.from({ length: 90 }, (_, i) => {
     const day = i + 1;
+    const cycle = Math.floor(i / 30); // 0 learn, 1 deepen, 2 sustain
+    const base = connectionPathwaysTasks[i % 30];
+    const task = cycle === 0 ? base
+        : cycle === 1 ? `${base} This time, notice what feels different from last month.`
+        : `${base} Afterwards, write one line you could share to encourage someone starting out.`;
     return {
         day,
-        title: `Building Support`,
-        description: `Day ${day} is about strengthening your support system and fostering healthy connections.`,
-        task: `Reach out to one supportive friend or family member today, just to check in. No agenda needed.`
+        title: `Building Support — Day ${day}`,
+        description: `Strengthening your support system and fostering healthy connections.`,
+        task
     };
 });
 
+const lifestyleBalanceTasks: string[] = [
+  "Take a 15-minute walk at a comfortable pace.",
+  "Drink water regularly today; keep a bottle nearby.",
+  "Eat one balanced meal with vegetables or fruit.",
+  "Set a regular wake-up time and keep it today.",
+  "Stretch for 10 minutes in the morning.",
+  "Prepare a simple, nourishing meal or snack yourself.",
+  "Take a 20-minute walk, ideally in daylight.",
+  "Wind down without screens for 30 minutes before bed.",
+  "Tidy one small area of your space for 10 minutes.",
+  "Do 10 minutes of gentle movement you enjoy (dance, yoga, cycling).",
+  "Eat breakfast or a first meal with protein.",
+  "Get sunlight for at least 10 minutes today.",
+  "Plan tomorrow's meals simply; shop or prepare one item.",
+  "Practice a calming bedtime routine: shower, dim lights, slow breathing.",
+  "Take the stairs or walk a short trip instead of riding, if able.",
+  "Drink one less sugary or caffeinated drink than usual; notice the effect.",
+  "Do a short strength routine: squats, wall push-ups, as able.",
+  "Spend 15 minutes on a hobby that does not involve substances.",
+  "Check your posture and take movement breaks every hour today.",
+  "Eat slowly and stop when comfortably full at one meal.",
+  "Go to bed 30 minutes earlier than usual.",
+  "Walk with a friend or family member for 20 minutes.",
+  "Prepare a healthy snack to have ready when cravings come.",
+  "Do 10 minutes of balance or flexibility exercises.",
+  "Review your sleep: write what helps and what disturbs it.",
+  "Cook or assemble a colourful plate — aim for variety.",
+  "Spend time outdoors doing something active and enjoyable.",
+  "Set one small health appointment or check you have been postponing, if needed.",
+  "Notice energy levels through the day; write what lifts them.",
+  "Review the month: which habit helped most? Make it your anchor."
+];
 const lifestyleBalanceChallenges: DailyChallenge[] = Array.from({ length: 90 }, (_, i) => {
     const day = i + 1;
+    const cycle = Math.floor(i / 30); // 0 learn, 1 deepen, 2 sustain
+    const base = lifestyleBalanceTasks[i % 30];
+    const task = cycle === 0 ? base
+        : cycle === 1 ? `${base} This time, notice what feels different from last month.`
+        : `${base} Afterwards, write one line you could share to encourage someone starting out.`;
     return {
         day,
-        title: `Healthy Habit`,
-        description: `Today, on day ${day}, you'll focus on building a healthy lifestyle that supports your long-term recovery.`,
-        task: `Engage in 15 minutes of light physical activity, like a walk. Notice how your body and mind feel afterwards.`
+        title: `Healthy Habit — Day ${day}`,
+        description: `Building a healthy lifestyle that supports your long-term recovery.`,
+        task
     };
 });
 

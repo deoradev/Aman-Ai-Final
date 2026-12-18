@@ -7,7 +7,7 @@
 
     <!-- General SEO Meta Tags -->
     <meta name="description" content="Aman — the friend who stays. Private, judgment-free AI companion for addiction recovery and mental wellness. 24/7, in Hindi and English, on any phone. Free." />
-    <meta name="keywords" content="addiction recovery, sobriety app, mental health support, free AI companion, CBT counseling, relapse prevention, sober living, alcohol recovery, drug addiction help, digital therapeutics, AI therapist, Aman Digital Care, Aman AI, amandigitalcare.com" />
+    <meta name="keywords" content="addiction recovery, de-addiction support India, sobriety support, mental wellness, free AI companion, Hindi recovery support, craving help, relapse prevention, alcohol recovery, Aman Digital Care" />
     <meta name="author" content="Aman Digital Care" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="language" content="English" />
@@ -15,9 +15,9 @@
 
     <!-- Open Graph (social share) Meta Tags -->
     <meta property="og:title" content="Aman — The friend who stays" />
-    <meta property="og:description" content="Begin your journey to lasting recovery with Aman Digital Care. Get 24/7 free, confidential AI-driven support, clinical CBT exercises, and relapse prevention paths." />
-    <meta property="og:image" content="https://amandigitalcare.com/assets/icon.png" />
-    <meta property="og:image:alt" content="Aman Digital Care Logo - Secure Recovery Companion" />
+    <meta property="og:description" content="Begin your journey to lasting recovery with Aman Digital Care. Free, private AI companion for addiction recovery and mental wellness — Hindi and English, crisis help one tap away. Thousands of people helped." />
+    <meta property="og:image" content="https://amandigitalcare.com/assets/hero-poster.jpg" />
+    <meta property="og:image:alt" content="A man breathing calmly at dawn — Aman Digital Care" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://amandigitalcare.com/" />
     <meta property="og:site_name" content="Aman Digital Care" />
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aman Digital Care | AI Companion for Addiction & Sobriety" />
     <meta name="twitter:description" content="Private, judgment-free AI companion for addiction recovery and mental wellness. 24/7, in Hindi and English, on any phone. Free." />
-    <meta name="twitter:image" content="https://amandigitalcare.com/assets/icon.png" />
+    <meta name="twitter:image" content="https://amandigitalcare.com/assets/hero-poster.jpg" />
     <meta name="twitter:site" content="@AmanDigitalCare" />
 
     <!-- PWA & Mobile Meta Tags -->
@@ -39,12 +39,17 @@
     
     <!-- Canonical Link -->
     <link rel="canonical" href="https://amandigitalcare.com/" />
+    <link rel="alternate" hreflang="en" href="https://amandigitalcare.com/" />
+    <link rel="alternate" hreflang="hi" href="https://amandigitalcare.com/?lang=hi" />
+    <link rel="alternate" hreflang="es" href="https://amandigitalcare.com/?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://amandigitalcare.com/" />
+    <link rel="preload" as="image" href="/assets/hero-poster.jpg" />
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Aman Digital Care",
       "operatingSystem": "Web",
       "applicationCategory": "HealthApplication",
@@ -56,7 +61,18 @@
       "description": "Free AI companion for addiction recovery and mental wellness in Hindi and English, with crisis support one tap away."
     }
     </script>
-    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Is Aman Digital Care free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aman is free to use, in Hindi, English and Spanish, on any phone or computer."}},
+        {"@type":"Question","name":"Is Aman a therapist or crisis service?","acceptedAnswer":{"@type":"Answer","text":"No. Aman is a supportive AI companion, not a therapist, doctor or crisis service. In an emergency call 112, or Tele-MANAS on 14416 in India."}},
+        {"@type":"Question","name":"Is my data private?","acceptedAnswer":{"@type":"Answer","text":"Your journals, mood logs and profile are saved only on your own device. There is no account or cloud sync yet."}},
+        {"@type":"Question","name":"What languages does Aman speak?","acceptedAnswer":{"@type":"Answer","text":"Aman supports English, Hindi and Spanish."}}
+      ]
+    }
+    </script>
     <!-- Favicon & App Icons -->
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/assets/favicon.png" type="image/png" />
@@ -180,31 +196,16 @@
       })();
     </script>
     <script>
-      window.addEventListener('error', function(event) {
-        console.error('Early loading error:', event);
-        var root = document.getElementById('root');
-        if (root) {
-          var msg = event.message || 'Script compilation/load error';
-          var file = event.filename || 'Unknown file';
-          var line = event.lineno || 'N/A';
-          root.innerHTML = '<div style="padding: 24px; color: #991b1b; font-family: sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 9999;"><h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Critical Application Loading Error</h3><p style="margin: 8px 0; font-size: 14px;"><strong>Message:</strong> ' + msg + '</p><p style="margin: 8px 0; font-size: 14px;"><strong>Source:</strong> ' + file + ' (Line: ' + line + ')</p><div style="margin-top:10px; font-size:12px; color: #555;">Try clearing your browser cache or opening the app in a new tab if this persists.</div><button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px;">Reload Page</button></div>';
-        }
-      });
-      window.addEventListener('unhandledrejection', function(event) {
-        console.error('Early promise rejection:', event);
-        var root = document.getElementById('root');
-        if (root) {
-          var msg = (event.reason && (event.reason.message || event.reason)) || 'Unknown rejection reason';
-          root.innerHTML = '<div style="padding: 24px; color: #991b1b; font-family: sans-serif; background: #fef2f2; border: 1px solid #fee2e2; margin: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 9999;"><h3 style="margin-top:0; font-size: 18px; font-weight: 700; color: #7f1d1d;">Unhandled Rejection During Boot</h3><p style="margin: 8px 0; font-size: 14px;"><strong>Reason:</strong> ' + msg + '</p><button onclick="window.location.reload()" style="background:#dc2626; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight: 600; margin-top: 12px; font-size: 14px;">Reload Page</button></div>';
-        }
-      });
+      // Calm failure surface: never show technical errors to people in distress.
+      window.addEventListener('error', function(event) { console.error('Loading error:', event.message || event); });
+      window.addEventListener('unhandledrejection', function(event) { console.error('Unhandled rejection:', event.reason); });
     </script>
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
-            fontFamily: { sans: ['Inter', 'sans-serif'] },
+            fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','SF Pro Display','Segoe UI','Inter','Roboto','sans-serif'] },
             colors: {
               primary: {
                 50: 'rgba(var(--color-primary-50), <alpha-value>)',

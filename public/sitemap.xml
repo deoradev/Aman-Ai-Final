@@ -10,4 +10,11 @@
   <url><loc>https://amandigitalcare.com/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://amandigitalcare.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://amandigitalcare.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://amandigitalcare.com/programs</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/community</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/group-session</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/sober-circle</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/prevention-plan</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/terms-of-service</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://amandigitalcare.com/cookie-policy</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
