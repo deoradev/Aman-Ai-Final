@@ -17,6 +17,7 @@ import ConfirmModal from '../components/ConfirmModal';
 
 const getGreeting = (t: (key: string) => string) => {
   const hour = new Date().getHours();
+  if (hour < 5 || hour >= 22) return t('dashboard.greeting.night');
   if (hour < 12) return t('dashboard.greeting.morning');
   if (hour < 18) return t('dashboard.greeting.afternoon');
   return t('dashboard.greeting.evening');

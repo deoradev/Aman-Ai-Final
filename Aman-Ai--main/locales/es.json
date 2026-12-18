@@ -251,7 +251,8 @@
     "greeting": {
       "morning": "Buenos Días",
       "afternoon": "Buenas Tardes",
-      "evening": "Buenas Noches"
+      "evening": "Buenas Noches",
+      "night": "¿Despierto? Aman está aquí"
     },
     "persona": {
       "title": "Seleccionar Voz de IA"
