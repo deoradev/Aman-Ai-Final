@@ -171,7 +171,7 @@
       (function() {
         try {
           const theme = localStorage.getItem('amandigitalcare-theme');
-          if (theme === 'dark') {
+          if (theme !== 'light') { /* Aman V2: cinematic dark is the default identity */
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');

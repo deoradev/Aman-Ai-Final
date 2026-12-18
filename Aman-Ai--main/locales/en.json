@@ -33,7 +33,7 @@
   },
   "community": {
     "title": "Community Wall",
-    "subtitle": "Share your journey anonymously. You are not alone.",
+    "subtitle": "Your private reflection wall — saved only on this device for now. Shared community coming soon.",
     "placeholder": "Share a thought, a win, or just say hi...",
     "hi_button": "Say Hi",
     "record_voice_note": "Voice Note",
@@ -482,7 +482,7 @@
   },
   "group_session": {
     "title": "Group Sessions",
-    "subtitle": "Participate in anonymous, AI-moderated support circles.",
+    "subtitle": "Practice circles with AI-simulated peers — a safe rehearsal, not real people.",
     "select_topic_title": "Choose a Topic",
     "author_moderator": "Moderator (Aman AI)",
     "author_you": "You",
