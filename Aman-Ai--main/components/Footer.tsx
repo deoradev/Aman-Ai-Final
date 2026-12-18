@@ -6,7 +6,7 @@ import Logo from './Logo';
 const Footer: React.FC = () => {
     const { t } = useLocalization();
     return (
-        <footer className="bg-base-50 dark:bg-base-950 border-t border-base-200 dark:border-base-800 pb-[env(safe-area-inset-bottom)] relative z-10 transition-colors duration-500">
+        <footer className="bg-base-50 dark:bg-base-950 border-t border-base-200 dark:border-base-800 pb-32 lg:pb-[env(safe-area-inset-bottom)] relative z-10 transition-colors duration-500">
             <div className="container mx-auto py-16 px-4 sm:px-6 lg:px-8">
                 <div className="text-center">
                     <div className="flex justify-center mb-8 opacity-90 grayscale hover:grayscale-0 transition-all duration-700">

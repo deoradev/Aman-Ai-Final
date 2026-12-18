@@ -29,7 +29,8 @@
     "account": "Cuenta",
     "open_menu": "Abrir menú",
     "translating": "Traduciendo a {lang}...",
-    "spaces": "Espacios de Aman"
+    "spaces": "Espacios de Aman",
+    "sos_help": "SOS — ayuda en crisis"
   },
   "header": {
     "welcome_user": "Bienvenido, {name}",

@@ -29,7 +29,8 @@
     "account": "Account",
     "open_menu": "Open menu",
     "translating": "Translating to {lang}...",
-    "spaces": "Aman spaces"
+    "spaces": "Aman spaces",
+    "sos_help": "SOS — crisis help"
   },
   "header": {
     "welcome_user": "Welcome, {name}",

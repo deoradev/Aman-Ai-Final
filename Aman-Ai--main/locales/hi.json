@@ -29,7 +29,8 @@
     "account": "खाता",
     "open_menu": "मेनू खोलें",
     "translating": "{lang} में अनुवाद हो रहा है...",
-    "spaces": "Aman के स्थान"
+    "spaces": "Aman के स्थान",
+    "sos_help": "SOS — संकट सहायता"
   },
   "header": {
     "welcome_user": "स्वागत है, {name}",

@@ -88,7 +88,7 @@ const NotFoundPage: React.FC = () => { const { t } = useLocalization(); return (
 const CrisisButton: React.FC<{ onClick: () => void }> = ({ onClick }) => (
     <button
         onClick={onClick}
-        className="fixed bottom-24 lg:bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg flex items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
+        className="hidden lg:flex fixed bottom-6 right-6 bg-warning-500 text-white w-16 h-16 rounded-full shadow-soft-lg items-center justify-center z-50 transform hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-warning-300 group"
         aria-label="Crisis Support"
     >
         <span className="font-black text-xl group-hover:animate-bounce">SOS</span>
@@ -139,7 +139,7 @@ const AppContent: React.FC = () => {
       <Suspense fallback={<div className="h-16" />}>
         <Header />
       </Suspense>
-      <main className="flex-grow flex flex-col z-10 relative pb-20 lg:pb-0">
+      <main className="flex-grow flex flex-col z-10 relative pb-28 lg:pb-0">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
@@ -177,7 +177,7 @@ const AppContent: React.FC = () => {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
-      <CalmNav />
+      <CalmNav onOpenLanguage={() => setShowLanguageModal(true)} onSOS={() => setShowCrisisModal(true)} />
       <CrisisButton onClick={() => setShowCrisisModal(true)} />
       <style>{`
         .animated-gradient-bg {
