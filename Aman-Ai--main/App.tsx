@@ -133,7 +133,7 @@ const AppContent: React.FC = () => {
     <div className="flex flex-col min-h-screen bg-base-50 dark:bg-base-950 text-base-900 dark:text-base-50 selection:bg-primary-500/30">
       <div className="animated-gradient-bg"></div>
       <Suspense fallback={null}>
-        {showLanguageModal && <LanguageModal onSelectLanguage={handleLanguageSelect} />}
+        {showLanguageModal && <LanguageModal onSelectLanguage={handleLanguageSelect} onClose={() => setShowLanguageModal(false)} />}
         {showCrisisModal && <CrisisSupportModal onClose={() => setShowCrisisModal(false)} />}
       </Suspense>
       <Suspense fallback={<div className="h-16" />}>

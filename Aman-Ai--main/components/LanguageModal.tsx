@@ -2,12 +2,14 @@ import React, { useState, useMemo } from 'react';
 import { ALL_LANGUAGES } from '../constants';
 import Logo from './Logo';
 import { useLocalization } from '../hooks/useLocalization';
+import ModalShell from './ModalShell';
 
 interface LanguageModalProps {
   onSelectLanguage: (language: string) => void;
+  onClose?: () => void;
 }
 
-const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
+const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage, onClose }) => {
   const { t, language } = useLocalization();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -23,8 +25,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
   }, [searchTerm]);
 
   return (
-    <div className="fixed inset-0 bg-base-900 bg-opacity-80 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-16" role="dialog" aria-modal="true" aria-labelledby="language-modal-title">
-      <div className="glass aman-lang-panel rounded-[2rem] shadow-soft-lg w-full max-w-2xl m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter flex flex-col max-h-[90vh]">
+    <ModalShell onClose={onClose} labelledBy="language-modal-title" backdropClass="bg-base-900/80 backdrop-blur-sm" panelClassName="glass aman-lang-panel rounded-[2rem] shadow-soft-lg max-w-2xl flex flex-col">
         <div className="p-6 md:p-8 text-center border-b border-base-200 dark:border-base-700">
           <div className="flex justify-center mb-4">
             <Logo size="large" />
@@ -64,17 +65,7 @@ const LanguageModal: React.FC<LanguageModalProps> = ({ onSelectLanguage }) => {
             )}
           </div>
         </div>
-      </div>
-      <style>{`
-        @keyframes enter {
-          from { transform: scale(0.95); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        .animate-enter {
-          animation: enter 0.3s ease-out forwards;
-        }
-      `}</style>
-    </div>
+    </ModalShell>
   );
 };
 

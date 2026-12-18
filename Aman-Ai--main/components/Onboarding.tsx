@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLocalization } from '../hooks/useLocalization';
 import Logo from './Logo';
+import ModalShell from './ModalShell';
 
 interface OnboardingProps {
   onClose: () => void;
@@ -56,8 +57,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onClose }) => {
   const currentStepData = steps[step];
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-16 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-      <div className="bg-white dark:bg-base-800 rounded-2xl shadow-soft-lg w-full max-w-md m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter">
+    <ModalShell onClose={onClose} labelledBy="onboarding-title" panelClassName="bg-white dark:bg-base-800 rounded-2xl shadow-soft-lg max-w-md">
         <div className="p-8 text-center">
             <div className="flex justify-center items-center h-24 text-primary-500 mb-6">
               {currentStepData.icon}
@@ -100,18 +100,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onClose }) => {
                 {step === steps.length - 1 ? t('onboarding.button.finish') : t('onboarding.button.skip')}
             </button>
         </div>
-
-      </div>
-      <style>{`
-        @keyframes enter {
-          from { transform: scale(0.95); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        .animate-enter {
-          animation: enter 0.3s ease-out forwards;
-        }
-      `}</style>
-    </div>
+    </ModalShell>
   );
 };
 

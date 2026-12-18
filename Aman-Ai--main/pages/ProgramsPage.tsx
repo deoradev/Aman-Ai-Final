@@ -6,6 +6,7 @@ import { PROGRAMS } from '../constants';
 import { Program } from '../types';
 import SEOMeta from '../components/SEOMeta';
 import { getUserName } from '../utils';
+import ModalShell from '../components/ModalShell';
 
 const UPI_ID = '8800685335@pthdfc';
 const QR_CODE_URL = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=${UPI_ID}&pn=AMAN%20AI%20Foundation&cu=INR`;
@@ -25,23 +26,12 @@ const Modal: React.FC<{
     onClose: () => void;
     children: React.ReactNode;
 }> = ({ onClose, children }) => (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true">
-        <div className="bg-base-50 dark:bg-base-900 rounded-2xl shadow-soft-lg max-w-md w-full relative m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter border border-base-200 dark:border-base-800">
+    <ModalShell onClose={onClose} panelClassName="bg-base-50 dark:bg-base-900 rounded-2xl shadow-soft-lg max-w-md relative border border-base-200 dark:border-base-800">
             <button onClick={onClose} className="absolute top-3 right-3 p-1 text-base-400 hover:text-base-600 dark:hover:text-base-200" aria-label="Close modal">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
             </button>
             {children}
-        </div>
-         <style>{`
-            @keyframes enter {
-              from { transform: scale(0.95); opacity: 0; }
-              to { transform: scale(1); opacity: 1; }
-            }
-            .animate-enter {
-              animation: enter 0.3s ease-out forwards;
-            }
-      `}</style>
-    </div>
+    </ModalShell>
 );
 
 const DonationContent: React.FC<{ onDonated: (method: 'UPI' | 'Crypto') => void, onSkip: () => void }> = ({ onDonated, onSkip }) => {

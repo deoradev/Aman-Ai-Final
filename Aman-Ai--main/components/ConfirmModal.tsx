@@ -1,5 +1,6 @@
 import React from 'react';
 import Logo from './Logo';
+import ModalShell from './ModalShell';
 
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -24,8 +25,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ isOpen, onClose, onConfirm,
     : 'text-primary-500';
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start justify-center z-[150] p-4 pt-16" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
-      <div className="bg-base-50 dark:bg-base-800 rounded-2xl shadow-soft-lg w-full max-w-sm animate-enter">
+    <ModalShell onClose={onClose} role="alertdialog" labelledBy="confirm-dialog-title" zClass="z-[150]" panelClassName="bg-base-50 dark:bg-base-800 rounded-2xl shadow-soft-lg max-w-sm">
         <div className="p-6">
           <div className="flex justify-center mb-4"><Logo /></div>
           <h2 id="confirm-dialog-title" className={`text-xl font-bold ${titleColor} mb-4 text-center`}>{title}</h2>
@@ -39,12 +39,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ isOpen, onClose, onConfirm,
             </button>
           </div>
         </div>
-      </div>
-      <style>{`
-        @keyframes enter { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .animate-enter { animation: enter 0.3s ease-out forwards; }
-      `}</style>
-    </div>
+    </ModalShell>
   );
 };
 

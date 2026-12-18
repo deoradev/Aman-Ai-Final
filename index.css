@@ -83,3 +83,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe 
 .aman-dock-sos { display:flex; padding:.28rem; border-radius:9999px; color:#fff; background:linear-gradient(145deg,#f59e0b,#dc2626); box-shadow:0 6px 16px rgba(220,38,38,.38),inset 0 1px 0 rgba(255,255,255,.45); transition:transform .35s var(--aman-spring); }
 button:active .aman-dock-sos { transform:scale(.9); }
 @media (prefers-reduced-motion: reduce){ .aman-dock{animation:none} .aman-dock-pill,.aman-dock-icon,.aman-dock-sos{transition:none} }
+
+/* Modal enter (shared by ModalShell panels) */
+@keyframes aman-modal-enter { from{transform:scale(.95) translateY(10px);opacity:0} to{transform:none;opacity:1} }
+.animate-enter { animation:aman-modal-enter .3s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion: reduce){ .animate-enter{animation:none} }

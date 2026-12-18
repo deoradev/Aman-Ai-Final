@@ -3,6 +3,7 @@ import { useLocalization } from '../hooks/useLocalization';
 import { getClinicalDoctorReport } from '../services/geminiService';
 import { MoodEntry, JournalEntry, DoctorReport } from '../types';
 import SimpleMarkdownRenderer from './SimpleMarkdownRenderer';
+import ModalShell from './ModalShell';
 
 interface ClinicalSyncCardProps {
     moods: MoodEntry[];
@@ -69,8 +70,7 @@ const ClinicalSyncCard: React.FC<ClinicalSyncCardProps> = ({ moods, journals, pr
             )}
 
             {isOpen && report && (
-                <div className="fixed inset-0 z-[200] bg-base-900/90 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="bg-white dark:bg-base-800 w-full max-w-2xl max-h-[90vh] rounded-[3rem] overflow-hidden flex flex-col shadow-2xl animate-enter">
+                <ModalShell onClose={() => setIsOpen(false)} zClass="z-[200]" backdropClass="bg-base-900/90 backdrop-blur-md" panelClassName="bg-white dark:bg-base-800 max-w-2xl rounded-[3rem] flex flex-col shadow-2xl">
                         <div className="p-8 border-b border-base-100 dark:border-base-700 flex justify-between items-center">
                             <div>
                                 <h3 className="text-2xl font-black text-base-900 dark:text-white">Patient Progress Report</h3>
@@ -121,8 +121,7 @@ const ClinicalSyncCard: React.FC<ClinicalSyncCardProps> = ({ moods, journals, pr
                         <div className="p-8 bg-base-100 dark:bg-base-950/50 text-center">
                             <p className="text-[9px] font-bold text-base-500 uppercase tracking-widest">Confidential Report for Professional Use Only</p>
                         </div>
-                    </div>
-                </div>
+                </ModalShell>
             )}
         </section>
     );

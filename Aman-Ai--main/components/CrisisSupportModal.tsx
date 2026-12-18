@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLocalization } from '../hooks/useLocalization';
 import ProfessionalHelpCard from './ProfessionalHelpCard';
 import Logo from './Logo';
+import ModalShell from './ModalShell';
 
 interface CrisisSupportModalProps {
     onClose: () => void;
@@ -62,8 +63,7 @@ const CrisisSupportModal: React.FC<CrisisSupportModalProps> = ({ onClose }) => {
     ];
 
     return (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-start justify-center z-[100] p-4 pt-16" role="dialog" aria-modal="true" aria-labelledby="crisis-modal-title">
-            <div className="bg-base-50 dark:bg-base-800 rounded-2xl shadow-soft-lg w-full max-w-lg m-4 transform transition-all duration-300 scale-95 opacity-0 animate-enter max-h-[90vh] flex flex-col">
+        <ModalShell onClose={onClose} labelledBy="crisis-modal-title" zClass="z-[100]" backdropClass="bg-black/70 backdrop-blur-sm" panelClassName="bg-base-50 dark:bg-base-800 rounded-2xl shadow-soft-lg max-w-lg flex flex-col">
                 <div className="p-6 text-center border-b border-base-200 dark:border-base-700 relative">
                     <div className="flex justify-center mb-4"><Logo /></div>
                     <button onClick={onClose} className="absolute top-4 right-4 text-base-400 hover:text-base-600 dark:hover:text-base-200" aria-label={t('crisis.close')}>
@@ -86,12 +86,7 @@ const CrisisSupportModal: React.FC<CrisisSupportModalProps> = ({ onClose }) => {
                         ))}
                     </div>
                 </div>
-            </div>
-             <style>{`
-                @keyframes enter { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-                .animate-enter { animation: enter 0.3s ease-out forwards; }
-            `}</style>
-        </div>
+    </ModalShell>
     );
 };
 

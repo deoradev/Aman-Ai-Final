@@ -10,6 +10,7 @@ import { getUserName, calculateJournalStreak } from '../utils';
 import { safeParse } from '../safeParse';
 import { JournalEntry } from '../types';
 import LanguageModal from './LanguageModal';
+import { createPortal } from 'react-dom';
 
 interface NavItem {
     to?: string;
@@ -163,11 +164,17 @@ const Header: React.FC = () => {
   }, [currentUser, getScopedKey]);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isMobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
   }, [isMobileMenuOpen]);
   
   const targetLanguageName = useMemo(() => {
@@ -353,8 +360,8 @@ const Header: React.FC = () => {
     </header>
 
     {/* Mobile Sidebar Overlay */}
-    {isMobileMenuOpen && (
-      <div className="fixed inset-0 z-[999] lg:hidden">
+    {isMobileMenuOpen && createPortal(
+      <div className="fixed inset-0 z-[999] lg:hidden" role="dialog" aria-modal="true">
         {/* Backdrop */}
         <div 
           className="absolute inset-0 bg-base-950/40 backdrop-blur-sm transition-opacity"
@@ -459,15 +466,17 @@ const Header: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
     )}
 
     {showFullLanguageModal && (
-      <LanguageModal 
+      <LanguageModal
         onSelectLanguage={(lang) => {
           setLanguage(lang);
           setShowFullLanguageModal(false);
-        }} 
+        }}
+        onClose={() => setShowFullLanguageModal(false)}
       />
     )}
 

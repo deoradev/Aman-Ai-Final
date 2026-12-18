@@ -6,12 +6,12 @@ import { usePushNotifications } from '../hooks/usePushNotifications';
 import SEOMeta from '../components/SEOMeta';
 import { getAllUserData, deleteAllUserData } from '../utils';
 import Logo from '../components/Logo';
+import ModalShell from '../components/ModalShell';
 
 const ExportModal: React.FC<{ onConfirm: () => void; onClose: () => void; }> = ({ onConfirm, onClose }) => {
     const { t } = useLocalization();
     return (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-16">
-            <div className="bg-base-50 dark:bg-base-950 rounded-2xl shadow-soft-lg max-w-md w-full border border-base-200 dark:border-base-800">
+        <ModalShell onClose={onClose} panelClassName="bg-base-50 dark:bg-base-950 rounded-2xl shadow-soft-lg max-w-md border border-base-200 dark:border-base-800">
                 <div className="p-6">
                     <div className="flex justify-center mb-4"><Logo /></div>
                     <h2 className="text-2xl font-bold text-primary-500 mb-4">{t('profile.export.modal.title')}</h2>
@@ -25,8 +25,7 @@ const ExportModal: React.FC<{ onConfirm: () => void; onClose: () => void; }> = (
                         </button>
                     </div>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 };
 
@@ -50,8 +49,7 @@ const DeleteModal: React.FC<{
     };
 
     return (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-16">
-            <div className="bg-base-50 dark:bg-base-950 rounded-2xl shadow-soft-lg max-w-md w-full border border-base-200 dark:border-base-800">
+        <ModalShell onClose={onClose} panelClassName="bg-base-50 dark:bg-base-950 rounded-2xl shadow-soft-lg max-w-md border border-base-200 dark:border-base-800">
                 <div className="p-6">
                     <div className="flex justify-center mb-4"><Logo /></div>
                     <h2 className="text-2xl font-bold text-warning-500 mb-4">{t('profile.delete.modal.title')}</h2>
@@ -73,8 +71,7 @@ const DeleteModal: React.FC<{
                         </button>
                     </div>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 };
 
