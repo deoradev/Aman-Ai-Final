@@ -48,11 +48,11 @@ export default async function handler(req, res) {
           expireTime: new Date(now + 30 * 60_000).toISOString(),
           newSessionExpireTime: new Date(now + 2 * 60_000).toISOString(),
           bidiGenerateContentSetup: {
-            setup: { model: `models/${LIVE_MODEL}` },
+            model: `models/${LIVE_MODEL}`,
           },
           // Lock only the model (set above); voice, system instruction,
           // tools and transcription stay client-configurable per session.
-          fieldMask: [],
+          fieldMask: "model",
         }),
       }
     );
